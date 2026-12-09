@@ -1,0 +1,6 @@
+# transfer test of ESOD (Table 6): UAVDT test set in the ESOD data layout, VisDrone class indices (masks from tools/transfer/esod_masks.py)
+train: ext/esod_data/uavdt/test.txt
+val: ext/esod_data/uavdt/test.txt
+test: ext/esod_data/uavdt/test.txt
+nc: 10
+names: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']

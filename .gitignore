@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.onnx
+*.engine
+/runs/
+/datasets/
+*.egg-info/
+paper/

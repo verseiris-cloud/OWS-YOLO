@@ -1,0 +1,158 @@
+[
+  {
+    "tag": "vis_halo2_s0",
+    "protocol": "paper transfer (xds_conv: car+van->car, truck, bus; merge NMS 0.7; ignore; max_det 500)",
+    "AP70_python": 35.55,
+    "official_devkit_AP70": 35.55,
+    "iou_curve": {
+      "AP50": 68.649,
+      "AP55": 62.965,
+      "AP60": 55.099,
+      "AP65": 45.735,
+      "AP70": 35.546,
+      "AP75": 24.581
+    },
+    "conv_stats": {
+      "in": "runs/uavdt/stage/vis_halo2_s0/predictions.json",
+      "raw": 7578058,
+      "mapped": 4639504,
+      "ignored": 2249329,
+      "merge_nms_or_cap": 499740,
+      "kept": 1890435,
+      "images_with_dets": 16592,
+      "uavdt_AP70": 0.3555,
+      "n_gt": 375884
+    },
+    "devkit_txt_dir": "runs/uavdt/devkit_txts/vis_halo2_s0"
+  },
+  {
+    "tag": "vis_halo2_s1",
+    "protocol": "paper transfer (xds_conv: car+van->car, truck, bus; merge NMS 0.7; ignore; max_det 500)",
+    "AP70_python": 35.6,
+    "official_devkit_AP70": 35.6,
+    "iou_curve": {
+      "AP50": 68.189,
+      "AP55": 62.7,
+      "AP60": 54.994,
+      "AP65": 45.788,
+      "AP70": 35.605,
+      "AP75": 24.629
+    },
+    "conv_stats": {
+      "in": "runs/uavdt/stage/vis_halo2_s1/predictions.json",
+      "raw": 7577206,
+      "mapped": 4719327,
+      "ignored": 2328923,
+      "merge_nms_or_cap": 472101,
+      "kept": 1918303,
+      "images_with_dets": 16592,
+      "uavdt_AP70": 0.356,
+      "n_gt": 375884
+    },
+    "devkit_txt_dir": "runs/uavdt/devkit_txts/vis_halo2_s1"
+  },
+  {
+    "tag": "vis_halo2_s2",
+    "protocol": "paper transfer (xds_conv: car+van->car, truck, bus; merge NMS 0.7; ignore; max_det 500)",
+    "AP70_python": 35.0,
+    "official_devkit_AP70": 35.0,
+    "iou_curve": {
+      "AP50": 68.771,
+      "AP55": 62.725,
+      "AP60": 54.492,
+      "AP65": 44.999,
+      "AP70": 35.0,
+      "AP75": 24.174
+    },
+    "conv_stats": {
+      "in": "runs/uavdt/stage/vis_halo2_s2/predictions.json",
+      "raw": 7657069,
+      "mapped": 4796691,
+      "ignored": 2369304,
+      "merge_nms_or_cap": 512518,
+      "kept": 1914869,
+      "images_with_dets": 16592,
+      "uavdt_AP70": 0.35,
+      "n_gt": 375884
+    },
+    "devkit_txt_dir": "runs/uavdt/devkit_txts/vis_halo2_s2"
+  },
+  {
+    "tag": "vis_iou_aw_s0",
+    "protocol": "paper transfer (xds_conv: car+van->car, truck, bus; merge NMS 0.7; ignore; max_det 500)",
+    "AP70_python": 36.3,
+    "official_devkit_AP70": 36.3,
+    "iou_curve": {
+      "AP50": 68.131,
+      "AP55": 62.547,
+      "AP60": 54.973,
+      "AP65": 46.022,
+      "AP70": 36.301,
+      "AP75": 25.64
+    },
+    "conv_stats": {
+      "in": "runs/uavdt/stage/vis_iou_aw_s0/predictions.json",
+      "raw": 8296000,
+      "mapped": 4849266,
+      "ignored": 2253752,
+      "merge_nms_or_cap": 601599,
+      "kept": 1993915,
+      "images_with_dets": 16592,
+      "uavdt_AP70": 0.363,
+      "n_gt": 375884
+    },
+    "devkit_txt_dir": "runs/uavdt/devkit_txts/vis_iou_aw_s0"
+  },
+  {
+    "tag": "vis_iou_aw_s1",
+    "protocol": "paper transfer (xds_conv: car+van->car, truck, bus; merge NMS 0.7; ignore; max_det 500)",
+    "AP70_python": 36.64,
+    "official_devkit_AP70": 36.65,
+    "iou_curve": {
+      "AP50": 68.736,
+      "AP55": 63.245,
+      "AP60": 55.714,
+      "AP65": 46.727,
+      "AP70": 36.641,
+      "AP75": 25.309
+    },
+    "conv_stats": {
+      "in": "runs/uavdt/stage/vis_iou_aw_s1/predictions.json",
+      "raw": 8296000,
+      "mapped": 5016769,
+      "ignored": 2322721,
+      "merge_nms_or_cap": 587489,
+      "kept": 2106559,
+      "images_with_dets": 16592,
+      "uavdt_AP70": 0.3664,
+      "n_gt": 375884
+    },
+    "devkit_txt_dir": "runs/uavdt/devkit_txts/vis_iou_aw_s1"
+  },
+  {
+    "tag": "vis_iou_aw_s2",
+    "protocol": "paper transfer (xds_conv: car+van->car, truck, bus; merge NMS 0.7; ignore; max_det 500)",
+    "AP70_python": 36.31,
+    "official_devkit_AP70": 36.32,
+    "iou_curve": {
+      "AP50": 69.587,
+      "AP55": 63.954,
+      "AP60": 56.151,
+      "AP65": 46.657,
+      "AP70": 36.315,
+      "AP75": 25.081
+    },
+    "conv_stats": {
+      "in": "runs/uavdt/stage/vis_iou_aw_s2/predictions.json",
+      "raw": 8296000,
+      "mapped": 5077779,
+      "ignored": 2345993,
+      "merge_nms_or_cap": 570654,
+      "kept": 2161132,
+      "images_with_dets": 16592,
+      "uavdt_AP70": 0.3631,
+      "n_gt": 375884
+    },
+    "devkit_txt_dir": "runs/uavdt/devkit_txts/vis_iou_aw_s2"
+  }
+]

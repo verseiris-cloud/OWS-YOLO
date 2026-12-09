@@ -1,0 +1,23 @@
+item,content,status,source files (relative to results/),generating script,note
+tab:datasets (Table 1),"dataset sizes, resolutions, epochs, max detections, object statistics",located,"reevaluation/sizes_{vis,aitod,tt100k}.json; configs/data/*.yaml (repository)",tools/data/dataset_stats.py; tools/data/dataset_overview.py,counts are dataset facts; object-size percentages from sizes_*.json
+tab:window (Table 11a),window coverage at r=0.25,located,"reevaluation/gen_{vis,aitod,tt100k}.csv",tools/reeval/gen_preds.py,"FP16 exports, three seeds; the Recall column of Table 9 is the <16 px coverage of the same files"
+tab:budget_levels (Table 11b),distribution of per-image budgets,located,budget/per_image/validation.json (evaluation_geometry),tools/latency/budget_summary.py,
+tab:adaptive (Table 11c),per-image vs fixed budget,located,reevaluation/gen_{vis,aitod,tt100k}.csv (mean_level); budget/r_sweep_eval/*.csv; main_tables/gflops/gflops_uthop.json (r sweep GFLOPs),tools/latency/budget_summary.py,GFLOPs at the mean r interpolated on the measured r sweep
+tab:external QueryDet row (Table 5),"QueryDet, official configuration, three seeds",checked by hand,experiments/querydet/official/report.md and its three metrics.json,official QueryDet code and configuration (configurations saved next to the outputs); tools/eval/tiny_metrics_report.py,the three seeds are scored together in report.md; Params of TPH-YOLOv5 / ESOD / QueryDet from the respective model summaries
+tab:transfer TPH-YOLOv5 Tiny AP50 (Table 6b),official TinyBenchmark AP,located,transfer/tinybenchmark/*/tph_s*/official.json,tools/transfer/tinybench_official_eval.py,
+tab:capacity / tab:selectors Recall column (Table 9),coverage of objects below 16 px,located,reevaluation/gen_vis.csv,tools/reeval/gen_preds.py,the random / occupancy mAP and NA-AP cells come from reevaluation/metrics/vis/ (selector-swap runs)
+Figure 1,occupied windows on an example image and the distribution of the occupied-window fraction on three test sets,located,dataset labels (ground truth only),tools/eval/occupancy_stats.py,
+Figure 2,architecture diagram,drawing,-,-,
+Figure 3,OSHP module diagram,drawing,-,-,
+Figure 4,NA-AP tolerance illustration,analytic,-,-,analytic
+Figure 5,recall by object size,located,diagnostics/error_analysis/recall_size.json,-,
+Figure 6,per-class AP on VisDrone,located,diagnostics/per_class_ap.json,tools/eval/percls_ap.py,
+Figure 7,accuracy vs GFLOPs,located,main_tables/test_metrics/vis/*/metrics.json; budget/r_sweep_pred/*/metrics.json; budget/r_sweep_pred/gflops.json; main_tables/gflops/gflops_uthop.json; experiments/equal_gflops/unified_score_report.json,-,same metrics.json files as the tables
+Figure 8,window recall and accuracy vs inference budget r; predicted vs occupied windows,located,"reevaluation/gen_{vis,aitod,tt100k}.csv (a); budget/r_sweep_eval/*.csv (b); budget/budget_corr/per_image_s0.json; budget/budget_corr/summary.json (c)",tools/reeval/gen_preds.py; tools/eval/budget_corr.py,
+Figure 9,false-negative attribution on VisDrone (tp/gate/regress),located,diagnostics/miss_audit/vis_report_test.md; reevaluation/miss_vis_report.md,tools/eval/miss_audit.py,
+Figure 10,TIDE error decomposition (a); missed objects and localization errors per object size at score >= 0.3 (b),located,diagnostics/error_analysis/tide.json,tools/eval/tide_err.py,(b): counts_at_0.3 per size divided by the VisDrone test-dev ground-truth objects of each size
+Figure 11,detections on a ground-truth-selected crop,located,seed-0 test-dev predictions of the compared models,"tools/eval/eval_test.py (save_json, seed-0 weights of the Release)",predictions not in the repository
+Figure 12,per-image budget examples,located,budget/budget_corr/per_image_s0.json,tools/eval/budget_corr.py,
+Figure 13,"windows, occupancy and responses on VisDrone",located,diagnostics/heat_audit/vis/; diagnostics/heat_audit/vis_feat/,tools/eval/heat_audit.py; tools/eval/feat_heat.py,
+Figure 14,detections and windows on AI-TOD-v2 and TT100K-45,located,"diagnostics/qual_examples/preds_examples.json; diagnostics/heat_audit/{aitod,tt100k}/examples/",tools/eval/heat_audit.py,
+Figure 15,representative failure cases,located,diagnostics/miss_audit/,tools/eval/miss_audit.py; tools/eval/tide_err.py,

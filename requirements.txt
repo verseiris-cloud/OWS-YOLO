@@ -1,0 +1,10 @@
+# Python 3.12, CUDA 12.8
+torch==2.11.0
+torchvision==0.26.0
+-e third_party/ultralytics   # Ultralytics 8.4.190 + OWS-YOLO changes
+ultralytics-thop==2.2.3      # GFLOPs (all numbers in the paper)
+faster-coco-eval==1.8.0
+numpy
+scipy
+opencv-python-headless
+pyyaml

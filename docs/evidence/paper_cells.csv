@@ -1,0 +1,1163 @@
+table,line,row,column,label,kind,paper,sd,mean
+tab:datasets,223,Categories,VisDrone,VisDrone,value,10,,
+tab:datasets,223,Categories,AI-TOD-v2,AI-TOD-v2,value,8,,
+tab:datasets,223,Categories,TT100K-45,TT100K-45,value,45,,
+tab:datasets,224,Train / val / test images,VisDrone,VisDrone,value,6471,,
+tab:datasets,224,Train / val / test images,VisDrone,VisDrone,value,548,,
+tab:datasets,224,Train / val / test images,VisDrone,VisDrone,value,1610,,
+tab:datasets,224,Train / val / test images,AI-TOD-v2,AI-TOD-v2,value,11214,,
+tab:datasets,224,Train / val / test images,AI-TOD-v2,AI-TOD-v2,value,2804,,
+tab:datasets,224,Train / val / test images,AI-TOD-v2,AI-TOD-v2,value,14018,,
+tab:datasets,224,Train / val / test images,TT100K-45,TT100K-45,value,5493,,
+tab:datasets,224,Train / val / test images,TT100K-45,TT100K-45,value,610,,
+tab:datasets,224,Train / val / test images,TT100K-45,TT100K-45,value,3067,,
+tab:datasets,225,Training input size,VisDrone,VisDrone,value,640,,
+tab:datasets,225,Training input size,AI-TOD-v2,AI-TOD-v2,value,800,,
+tab:datasets,225,Training input size,TT100K-45,TT100K-45,value,640,,
+tab:datasets,226,Epochs,VisDrone,VisDrone,value,100,,
+tab:datasets,226,Epochs,AI-TOD-v2,AI-TOD-v2,value,150,,
+tab:datasets,226,Epochs,TT100K-45,TT100K-45,value,150,,
+tab:datasets,227,Max.\ detections per image,VisDrone,VisDrone,value,500,,
+tab:datasets,227,Max.\ detections per image,AI-TOD-v2,AI-TOD-v2,value,1500,,
+tab:datasets,227,Max.\ detections per image,TT100K-45,TT100K-45,value,300,,
+tab:datasets,228,Objects per test image,VisDrone,VisDrone,value,46.6,,
+tab:datasets,228,Objects per test image,AI-TOD-v2,AI-TOD-v2,value,26.8,,
+tab:datasets,228,Objects per test image,TT100K-45,TT100K-45,value,2.5,,
+tab:datasets,229,Objects <16 px (\%),VisDrone,VisDrone,value,72.6,,
+tab:datasets,229,Objects <16 px (\%),AI-TOD-v2,AI-TOD-v2,value,85.6,,
+tab:datasets,229,Objects <16 px (\%),TT100K-45,TT100K-45,value,70.4,,
+tab:datasets,230,Objects <32 px (\%),VisDrone,VisDrone,value,93.2,,
+tab:datasets,230,Objects <32 px (\%),AI-TOD-v2,AI-TOD-v2,value,98.2,,
+tab:datasets,230,Objects <32 px (\%),TT100K-45,TT100K-45,value,93.8,,
+tab:visdrone,353,YOLOv8s,Params (M),Params (M),value,11.13,,
+tab:visdrone,353,YOLOv8s,GFLOPs,GFLOPs,value,28.45,,
+tab:visdrone,353,YOLOv8s,mAP_50,mAP_50,mean,31.68,0.28,
+tab:visdrone,353,YOLOv8s,mAP_50,mAP_50,sd,0.28,,31.68
+tab:visdrone,353,YOLOv8s,mAP_50:95,mAP_50:95,mean,17.90,0.16,
+tab:visdrone,353,YOLOv8s,mAP_50:95,mAP_50:95,sd,0.16,,17.90
+tab:visdrone,354,YOLOv10s,Params (M),Params (M),value,7.22,,
+tab:visdrone,354,YOLOv10s,GFLOPs,GFLOPs,value,21.55,,
+tab:visdrone,354,YOLOv10s,mAP_50,mAP_50,mean,32.24,0.25,
+tab:visdrone,354,YOLOv10s,mAP_50,mAP_50,sd,0.25,,32.24
+tab:visdrone,354,YOLOv10s,mAP_50:95,mAP_50:95,mean,18.27,0.17,
+tab:visdrone,354,YOLOv10s,mAP_50:95,mAP_50:95,sd,0.17,,18.27
+tab:visdrone,355,YOLO11s,Params (M),Params (M),value,9.42,,
+tab:visdrone,355,YOLO11s,GFLOPs,GFLOPs,value,21.44,,
+tab:visdrone,355,YOLO11s,mAP_50,mAP_50,mean,31.73,0.25,
+tab:visdrone,355,YOLO11s,mAP_50,mAP_50,sd,0.25,,31.73
+tab:visdrone,355,YOLO11s,mAP_50:95,mAP_50:95,mean,17.90,0.14,
+tab:visdrone,355,YOLO11s,mAP_50:95,mAP_50:95,sd,0.14,,17.90
+tab:visdrone,356,YOLO12s,Params (M),Params (M),value,9.23,,
+tab:visdrone,356,YOLO12s,GFLOPs,GFLOPs,value,23.19,,
+tab:visdrone,356,YOLO12s,mAP_50,mAP_50,mean,32.01,0.45,
+tab:visdrone,356,YOLO12s,mAP_50,mAP_50,sd,0.45,,32.01
+tab:visdrone,356,YOLO12s,mAP_50:95,mAP_50:95,mean,18.16,0.29,
+tab:visdrone,356,YOLO12s,mAP_50:95,mAP_50:95,sd,0.29,,18.16
+tab:visdrone,357,YOLO26s,Params (M),Params (M),value,9.47,,
+tab:visdrone,357,YOLO26s,GFLOPs,GFLOPs,value,20.78,,
+tab:visdrone,357,YOLO26s,mAP_50,mAP_50,mean,32.31,0.23,
+tab:visdrone,357,YOLO26s,mAP_50,mAP_50,sd,0.23,,32.31
+tab:visdrone,357,YOLO26s,mAP_50:95,mAP_50:95,mean,18.13,0.12,
+tab:visdrone,357,YOLO26s,mAP_50:95,mAP_50:95,sd,0.12,,18.13
+tab:visdrone,359,OWS-YOLO,Params (M),Params (M),value,2.77,,
+tab:visdrone,359,OWS-YOLO,GFLOPs,GFLOPs,value,20.60,,
+tab:visdrone,359,OWS-YOLO,mAP_50,mAP_50,mean,36.32,0.21,
+tab:visdrone,359,OWS-YOLO,mAP_50,mAP_50,sd,0.21,,36.32
+tab:visdrone,359,OWS-YOLO,mAP_50:95,mAP_50:95,mean,20.63,0.18,
+tab:visdrone,359,OWS-YOLO,mAP_50:95,mAP_50:95,sd,0.18,,20.63
+tab:visdrone,371,YOLOv8s,APtiny,APtiny,mean,4.14,0.24,
+tab:visdrone,371,YOLOv8s,APtiny,APtiny,sd,0.24,,4.14
+tab:visdrone,371,YOLOv8s,AP_s,AP_s,mean,8.79,0.06,
+tab:visdrone,371,YOLOv8s,AP_s,AP_s,sd,0.06,,8.79
+tab:visdrone,371,YOLOv8s,AP_m,AP_m,mean,27.42,0.39,
+tab:visdrone,371,YOLOv8s,AP_m,AP_m,sd,0.39,,27.42
+tab:visdrone,371,YOLOv8s,AP_l,AP_l,mean,40.16,0.78,
+tab:visdrone,371,YOLOv8s,AP_l,AP_l,sd,0.78,,40.16
+tab:visdrone,371,YOLOv8s,,NA-AP_tiny,mean,5.21,0.36,
+tab:visdrone,371,YOLOv8s,,NA-AP_tiny,sd,0.36,,5.21
+tab:visdrone,371,YOLOv8s,DRR,DRR,mean,0.351,0.010,
+tab:visdrone,371,YOLOv8s,DRR,DRR,sd,0.010,,0.351
+tab:visdrone,372,YOLOv10s,APtiny,APtiny,mean,4.19,0.13,
+tab:visdrone,372,YOLOv10s,APtiny,APtiny,sd,0.13,,4.19
+tab:visdrone,372,YOLOv10s,AP_s,AP_s,mean,9.06,0.18,
+tab:visdrone,372,YOLOv10s,AP_s,AP_s,sd,0.18,,9.06
+tab:visdrone,372,YOLOv10s,AP_m,AP_m,mean,27.94,0.45,
+tab:visdrone,372,YOLOv10s,AP_m,AP_m,sd,0.45,,27.94
+tab:visdrone,372,YOLOv10s,AP_l,AP_l,mean,41.41,2.11,
+tab:visdrone,372,YOLOv10s,AP_l,AP_l,sd,2.11,,41.41
+tab:visdrone,372,YOLOv10s,,NA-AP_tiny,mean,5.31,0.21,
+tab:visdrone,372,YOLOv10s,,NA-AP_tiny,sd,0.21,,5.31
+tab:visdrone,372,YOLOv10s,DRR,DRR,mean,0.356,0.014,
+tab:visdrone,372,YOLOv10s,DRR,DRR,sd,0.014,,0.356
+tab:visdrone,373,YOLO11s,APtiny,APtiny,mean,4.36,0.18,
+tab:visdrone,373,YOLO11s,APtiny,APtiny,sd,0.18,,4.36
+tab:visdrone,373,YOLO11s,AP_s,AP_s,mean,9.02,0.16,
+tab:visdrone,373,YOLO11s,AP_s,AP_s,sd,0.16,,9.02
+tab:visdrone,373,YOLO11s,AP_m,AP_m,mean,27.46,0.07,
+tab:visdrone,373,YOLO11s,AP_m,AP_m,sd,0.07,,27.46
+tab:visdrone,373,YOLO11s,AP_l,AP_l,mean,42.14,1.12,
+tab:visdrone,373,YOLO11s,AP_l,AP_l,sd,1.12,,42.14
+tab:visdrone,373,YOLO11s,,NA-AP_tiny,mean,5.39,0.24,
+tab:visdrone,373,YOLO11s,,NA-AP_tiny,sd,0.24,,5.39
+tab:visdrone,373,YOLO11s,DRR,DRR,mean,0.344,0.005,
+tab:visdrone,373,YOLO11s,DRR,DRR,sd,0.005,,0.344
+tab:visdrone,374,YOLO12s,APtiny,APtiny,mean,4.31,0.27,
+tab:visdrone,374,YOLO12s,APtiny,APtiny,sd,0.27,,4.31
+tab:visdrone,374,YOLO12s,AP_s,AP_s,mean,9.23,0.09,
+tab:visdrone,374,YOLO12s,AP_s,AP_s,sd,0.09,,9.23
+tab:visdrone,374,YOLO12s,AP_m,AP_m,mean,27.79,0.51,
+tab:visdrone,374,YOLO12s,AP_m,AP_m,sd,0.51,,27.79
+tab:visdrone,374,YOLO12s,AP_l,AP_l,mean,39.26,2.77,
+tab:visdrone,374,YOLO12s,AP_l,AP_l,sd,2.77,,39.26
+tab:visdrone,374,YOLO12s,,NA-AP_tiny,mean,5.46,0.40,
+tab:visdrone,374,YOLO12s,,NA-AP_tiny,sd,0.40,,5.46
+tab:visdrone,374,YOLO12s,DRR,DRR,mean,0.363,0.006,
+tab:visdrone,374,YOLO12s,DRR,DRR,sd,0.006,,0.363
+tab:visdrone,375,YOLO26s,APtiny,APtiny,mean,5.02,0.35,
+tab:visdrone,375,YOLO26s,APtiny,APtiny,sd,0.35,,5.02
+tab:visdrone,375,YOLO26s,AP_s,AP_s,mean,9.77,0.15,
+tab:visdrone,375,YOLO26s,AP_s,AP_s,sd,0.15,,9.77
+tab:visdrone,375,YOLO26s,AP_m,AP_m,mean,27.11,0.33,
+tab:visdrone,375,YOLO26s,AP_m,AP_m,sd,0.33,,27.11
+tab:visdrone,375,YOLO26s,AP_l,AP_l,mean,37.56,1.39,
+tab:visdrone,375,YOLO26s,AP_l,AP_l,sd,1.39,,37.56
+tab:visdrone,375,YOLO26s,,NA-AP_tiny,mean,6.47,0.41,
+tab:visdrone,375,YOLO26s,,NA-AP_tiny,sd,0.41,,6.47
+tab:visdrone,375,YOLO26s,DRR,DRR,mean,0.397,0.009,
+tab:visdrone,375,YOLO26s,DRR,DRR,sd,0.009,,0.397
+tab:visdrone,377,OWS-YOLO,APtiny,APtiny,mean,6.63,0.15,
+tab:visdrone,377,OWS-YOLO,APtiny,APtiny,sd,0.15,,6.63
+tab:visdrone,377,OWS-YOLO,AP_s,AP_s,mean,11.92,0.16,
+tab:visdrone,377,OWS-YOLO,AP_s,AP_s,sd,0.16,,11.92
+tab:visdrone,377,OWS-YOLO,AP_m,AP_m,mean,30.06,0.27,
+tab:visdrone,377,OWS-YOLO,AP_m,AP_m,sd,0.27,,30.06
+tab:visdrone,377,OWS-YOLO,AP_l,AP_l,mean,39.94,2.42,
+tab:visdrone,377,OWS-YOLO,AP_l,AP_l,sd,2.42,,39.94
+tab:visdrone,377,OWS-YOLO,,NA-AP_tiny,mean,9.24,0.33,
+tab:visdrone,377,OWS-YOLO,,NA-AP_tiny,sd,0.33,,9.24
+tab:visdrone,377,OWS-YOLO,DRR,DRR,mean,0.457,0.001,
+tab:visdrone,377,OWS-YOLO,DRR,DRR,sd,0.001,,0.457
+tab:aitod,397,YOLOv8s,mAP_50,mAP_50,mean,58.40,0.20,
+tab:aitod,397,YOLOv8s,mAP_50,mAP_50,sd,0.20,,58.40
+tab:aitod,397,YOLOv8s,mAP_50:95,mAP_50:95,mean,26.41,0.06,
+tab:aitod,397,YOLOv8s,mAP_50:95,mAP_50:95,sd,0.06,,26.41
+tab:aitod,397,YOLOv8s,AP_vt,AP_vt,mean,10.59,0.22,
+tab:aitod,397,YOLOv8s,AP_vt,AP_vt,sd,0.22,,10.59
+tab:aitod,397,YOLOv8s,AP_t,AP_t,mean,25.38,0.13,
+tab:aitod,397,YOLOv8s,AP_t,AP_t,sd,0.13,,25.38
+tab:aitod,397,YOLOv8s,AP_s,AP_s,mean,33.94,0.44,
+tab:aitod,397,YOLOv8s,AP_s,AP_s,sd,0.44,,33.94
+tab:aitod,397,YOLOv8s,AP_m,AP_m,mean,42.66,0.82,
+tab:aitod,397,YOLOv8s,AP_m,AP_m,sd,0.82,,42.66
+tab:aitod,398,YOLOv10s,mAP_50,mAP_50,mean,59.21,0.68,
+tab:aitod,398,YOLOv10s,mAP_50,mAP_50,sd,0.68,,59.21
+tab:aitod,398,YOLOv10s,mAP_50:95,mAP_50:95,mean,26.87,0.24,
+tab:aitod,398,YOLOv10s,mAP_50:95,mAP_50:95,sd,0.24,,26.87
+tab:aitod,398,YOLOv10s,AP_vt,AP_vt,mean,11.70,0.80,
+tab:aitod,398,YOLOv10s,AP_vt,AP_vt,sd,0.80,,11.70
+tab:aitod,398,YOLOv10s,AP_t,AP_t,mean,25.71,0.20,
+tab:aitod,398,YOLOv10s,AP_t,AP_t,sd,0.20,,25.71
+tab:aitod,398,YOLOv10s,AP_s,AP_s,mean,34.38,0.53,
+tab:aitod,398,YOLOv10s,AP_s,AP_s,sd,0.53,,34.38
+tab:aitod,398,YOLOv10s,AP_m,AP_m,mean,43.44,0.31,
+tab:aitod,398,YOLOv10s,AP_m,AP_m,sd,0.31,,43.44
+tab:aitod,399,YOLO11s,mAP_50,mAP_50,mean,59.51,0.88,
+tab:aitod,399,YOLO11s,mAP_50,mAP_50,sd,0.88,,59.51
+tab:aitod,399,YOLO11s,mAP_50:95,mAP_50:95,mean,27.00,0.42,
+tab:aitod,399,YOLO11s,mAP_50:95,mAP_50:95,sd,0.42,,27.00
+tab:aitod,399,YOLO11s,AP_vt,AP_vt,mean,11.74,0.67,
+tab:aitod,399,YOLO11s,AP_vt,AP_vt,sd,0.67,,11.74
+tab:aitod,399,YOLO11s,AP_t,AP_t,mean,25.84,0.31,
+tab:aitod,399,YOLO11s,AP_t,AP_t,sd,0.31,,25.84
+tab:aitod,399,YOLO11s,AP_s,AP_s,mean,33.83,0.68,
+tab:aitod,399,YOLO11s,AP_s,AP_s,sd,0.68,,33.83
+tab:aitod,399,YOLO11s,AP_m,AP_m,mean,43.97,0.39,
+tab:aitod,399,YOLO11s,AP_m,AP_m,sd,0.39,,43.97
+tab:aitod,400,YOLO12s,mAP_50,mAP_50,mean,59.16,0.25,
+tab:aitod,400,YOLO12s,mAP_50,mAP_50,sd,0.25,,59.16
+tab:aitod,400,YOLO12s,mAP_50:95,mAP_50:95,mean,26.83,0.07,
+tab:aitod,400,YOLO12s,mAP_50:95,mAP_50:95,sd,0.07,,26.83
+tab:aitod,400,YOLO12s,AP_vt,AP_vt,mean,11.18,0.34,
+tab:aitod,400,YOLO12s,AP_vt,AP_vt,sd,0.34,,11.18
+tab:aitod,400,YOLO12s,AP_t,AP_t,mean,26.00,0.11,
+tab:aitod,400,YOLO12s,AP_t,AP_t,sd,0.11,,26.00
+tab:aitod,400,YOLO12s,AP_s,AP_s,mean,33.94,0.26,
+tab:aitod,400,YOLO12s,AP_s,AP_s,sd,0.26,,33.94
+tab:aitod,400,YOLO12s,AP_m,AP_m,mean,42.72,0.23,
+tab:aitod,400,YOLO12s,AP_m,AP_m,sd,0.23,,42.72
+tab:aitod,401,YOLO26s,mAP_50,mAP_50,mean,61.03,0.64,
+tab:aitod,401,YOLO26s,mAP_50,mAP_50,sd,0.64,,61.03
+tab:aitod,401,YOLO26s,mAP_50:95,mAP_50:95,mean,27.87,0.22,
+tab:aitod,401,YOLO26s,mAP_50:95,mAP_50:95,sd,0.22,,27.87
+tab:aitod,401,YOLO26s,AP_vt,AP_vt,mean,13.65,0.52,
+tab:aitod,401,YOLO26s,AP_vt,AP_vt,sd,0.52,,13.65
+tab:aitod,401,YOLO26s,AP_t,AP_t,mean,27.41,0.16,
+tab:aitod,401,YOLO26s,AP_t,AP_t,sd,0.16,,27.41
+tab:aitod,401,YOLO26s,AP_s,AP_s,mean,34.20,0.43,
+tab:aitod,401,YOLO26s,AP_s,AP_s,sd,0.43,,34.20
+tab:aitod,401,YOLO26s,AP_m,AP_m,mean,43.31,0.45,
+tab:aitod,401,YOLO26s,AP_m,AP_m,sd,0.45,,43.31
+tab:aitod,403,OWS-YOLO,mAP_50,mAP_50,mean,60.52,0.99,
+tab:aitod,403,OWS-YOLO,mAP_50,mAP_50,sd,0.99,,60.52
+tab:aitod,403,OWS-YOLO,mAP_50:95,mAP_50:95,mean,27.58,0.55,
+tab:aitod,403,OWS-YOLO,mAP_50:95,mAP_50:95,sd,0.55,,27.58
+tab:aitod,403,OWS-YOLO,AP_vt,AP_vt,mean,13.12,0.50,
+tab:aitod,403,OWS-YOLO,AP_vt,AP_vt,sd,0.50,,13.12
+tab:aitod,403,OWS-YOLO,AP_t,AP_t,mean,27.12,0.76,
+tab:aitod,403,OWS-YOLO,AP_t,AP_t,sd,0.76,,27.12
+tab:aitod,403,OWS-YOLO,AP_s,AP_s,mean,34.19,0.47,
+tab:aitod,403,OWS-YOLO,AP_s,AP_s,sd,0.47,,34.19
+tab:aitod,403,OWS-YOLO,AP_m,AP_m,mean,41.52,0.39,
+tab:aitod,403,OWS-YOLO,AP_m,AP_m,sd,0.39,,41.52
+tab:aitod,415,YOLOv8s,APtiny,APtiny,mean,22.72,0.08,
+tab:aitod,415,YOLOv8s,APtiny,APtiny,sd,0.08,,22.72
+tab:aitod,415,YOLOv8s,,NA-AP_tiny,mean,33.46,0.22,
+tab:aitod,415,YOLOv8s,,NA-AP_tiny,sd,0.22,,33.46
+tab:aitod,415,YOLOv8s,DS-AP_sparse,DS-AP_sparse,mean,26.65,0.11,
+tab:aitod,415,YOLOv8s,DS-AP_sparse,DS-AP_sparse,sd,0.11,,26.65
+tab:aitod,415,YOLOv8s,DS-AP_dense,DS-AP_dense,mean,28.55,0.56,
+tab:aitod,415,YOLOv8s,DS-AP_dense,DS-AP_dense,sd,0.56,,28.55
+tab:aitod,415,YOLOv8s,DRR,DRR,mean,1.071,0.023,
+tab:aitod,415,YOLOv8s,DRR,DRR,sd,0.023,,1.071
+tab:aitod,416,YOLOv10s,APtiny,APtiny,mean,23.10,0.12,
+tab:aitod,416,YOLOv10s,APtiny,APtiny,sd,0.12,,23.10
+tab:aitod,416,YOLOv10s,,NA-AP_tiny,mean,34.07,0.07,
+tab:aitod,416,YOLOv10s,,NA-AP_tiny,sd,0.07,,34.07
+tab:aitod,416,YOLOv10s,DS-AP_sparse,DS-AP_sparse,mean,27.09,0.24,
+tab:aitod,416,YOLOv10s,DS-AP_sparse,DS-AP_sparse,sd,0.24,,27.09
+tab:aitod,416,YOLOv10s,DS-AP_dense,DS-AP_dense,mean,29.28,0.73,
+tab:aitod,416,YOLOv10s,DS-AP_dense,DS-AP_dense,sd,0.73,,29.28
+tab:aitod,416,YOLOv10s,DRR,DRR,mean,1.081,0.029,
+tab:aitod,416,YOLOv10s,DRR,DRR,sd,0.029,,1.081
+tab:aitod,417,YOLO11s,APtiny,APtiny,mean,23.23,0.33,
+tab:aitod,417,YOLO11s,APtiny,APtiny,sd,0.33,,23.23
+tab:aitod,417,YOLO11s,,NA-AP_tiny,mean,34.21,0.47,
+tab:aitod,417,YOLO11s,,NA-AP_tiny,sd,0.47,,34.21
+tab:aitod,417,YOLO11s,DS-AP_sparse,DS-AP_sparse,mean,27.28,0.39,
+tab:aitod,417,YOLO11s,DS-AP_sparse,DS-AP_sparse,sd,0.39,,27.28
+tab:aitod,417,YOLO11s,DS-AP_dense,DS-AP_dense,mean,28.92,0.45,
+tab:aitod,417,YOLO11s,DS-AP_dense,DS-AP_dense,sd,0.45,,28.92
+tab:aitod,417,YOLO11s,DRR,DRR,mean,1.060,0.008,
+tab:aitod,417,YOLO11s,DRR,DRR,sd,0.008,,1.060
+tab:aitod,418,YOLO12s,APtiny,APtiny,mean,23.37,0.09,
+tab:aitod,418,YOLO12s,APtiny,APtiny,sd,0.09,,23.37
+tab:aitod,418,YOLO12s,,NA-AP_tiny,mean,34.39,0.36,
+tab:aitod,418,YOLO12s,,NA-AP_tiny,sd,0.36,,34.39
+tab:aitod,418,YOLO12s,DS-AP_sparse,DS-AP_sparse,mean,27.10,0.08,
+tab:aitod,418,YOLO12s,DS-AP_sparse,DS-AP_sparse,sd,0.08,,27.10
+tab:aitod,418,YOLO12s,DS-AP_dense,DS-AP_dense,mean,29.44,0.07,
+tab:aitod,418,YOLO12s,DS-AP_dense,DS-AP_dense,sd,0.07,,29.44
+tab:aitod,418,YOLO12s,DRR,DRR,mean,1.086,0.004,
+tab:aitod,418,YOLO12s,DRR,DRR,sd,0.004,,1.086
+tab:aitod,419,YOLO26s,APtiny,APtiny,mean,24.86,0.17,
+tab:aitod,419,YOLO26s,APtiny,APtiny,sd,0.17,,24.86
+tab:aitod,419,YOLO26s,,NA-AP_tiny,mean,36.45,0.18,
+tab:aitod,419,YOLO26s,,NA-AP_tiny,sd,0.18,,36.45
+tab:aitod,419,YOLO26s,DS-AP_sparse,DS-AP_sparse,mean,28.18,0.25,
+tab:aitod,419,YOLO26s,DS-AP_sparse,DS-AP_sparse,sd,0.25,,28.18
+tab:aitod,419,YOLO26s,DS-AP_dense,DS-AP_dense,mean,29.37,0.03,
+tab:aitod,419,YOLO26s,DS-AP_dense,DS-AP_dense,sd,0.03,,29.37
+tab:aitod,419,YOLO26s,DRR,DRR,mean,1.042,0.008,
+tab:aitod,419,YOLO26s,DRR,DRR,sd,0.008,,1.042
+tab:aitod,421,OWS-YOLO,APtiny,APtiny,mean,24.50,0.72,
+tab:aitod,421,OWS-YOLO,APtiny,APtiny,sd,0.72,,24.50
+tab:aitod,421,OWS-YOLO,,NA-AP_tiny,mean,36.52,0.98,
+tab:aitod,421,OWS-YOLO,,NA-AP_tiny,sd,0.98,,36.52
+tab:aitod,421,OWS-YOLO,DS-AP_sparse,DS-AP_sparse,mean,27.26,0.55,
+tab:aitod,421,OWS-YOLO,DS-AP_sparse,DS-AP_sparse,sd,0.55,,27.26
+tab:aitod,421,OWS-YOLO,DS-AP_dense,DS-AP_dense,mean,31.39,0.23,
+tab:aitod,421,OWS-YOLO,DS-AP_dense,DS-AP_dense,sd,0.23,,31.39
+tab:aitod,421,OWS-YOLO,DRR,DRR,mean,1.152,0.015,
+tab:aitod,421,OWS-YOLO,DRR,DRR,sd,0.015,,1.152
+tab:tt100k,440,YOLOv8s,mAP_50,mAP_50,mean,85.24,0.49,
+tab:tt100k,440,YOLOv8s,mAP_50,mAP_50,sd,0.49,,85.24
+tab:tt100k,440,YOLOv8s,mAP_50:95,mAP_50:95,mean,64.71,0.57,
+tab:tt100k,440,YOLOv8s,mAP_50:95,mAP_50:95,sd,0.57,,64.71
+tab:tt100k,440,YOLOv8s,AP_s,AP_s,mean,57.12,0.31,
+tab:tt100k,440,YOLOv8s,AP_s,AP_s,sd,0.31,,57.12
+tab:tt100k,440,YOLOv8s,AP_m,AP_m,mean,76.84,0.76,
+tab:tt100k,440,YOLOv8s,AP_m,AP_m,sd,0.76,,76.84
+tab:tt100k,440,YOLOv8s,AP_l,AP_l,mean,78.51,0.62,
+tab:tt100k,440,YOLOv8s,AP_l,AP_l,sd,0.62,,78.51
+tab:tt100k,441,YOLOv10s,mAP_50,mAP_50,mean,83.66,0.30,
+tab:tt100k,441,YOLOv10s,mAP_50,mAP_50,sd,0.30,,83.66
+tab:tt100k,441,YOLOv10s,mAP_50:95,mAP_50:95,mean,64.03,0.24,
+tab:tt100k,441,YOLOv10s,mAP_50:95,mAP_50:95,sd,0.24,,64.03
+tab:tt100k,441,YOLOv10s,AP_s,AP_s,mean,56.89,0.31,
+tab:tt100k,441,YOLOv10s,AP_s,AP_s,sd,0.31,,56.89
+tab:tt100k,441,YOLOv10s,AP_m,AP_m,mean,75.96,0.28,
+tab:tt100k,441,YOLOv10s,AP_m,AP_m,sd,0.28,,75.96
+tab:tt100k,441,YOLOv10s,AP_l,AP_l,mean,79.01,1.53,
+tab:tt100k,441,YOLOv10s,AP_l,AP_l,sd,1.53,,79.01
+tab:tt100k,442,YOLO11s,mAP_50,mAP_50,mean,86.14,0.34,
+tab:tt100k,442,YOLO11s,mAP_50,mAP_50,sd,0.34,,86.14
+tab:tt100k,442,YOLO11s,mAP_50:95,mAP_50:95,mean,65.97,0.17,
+tab:tt100k,442,YOLO11s,mAP_50:95,mAP_50:95,sd,0.17,,65.97
+tab:tt100k,442,YOLO11s,AP_s,AP_s,mean,58.12,0.31,
+tab:tt100k,442,YOLO11s,AP_s,AP_s,sd,0.31,,58.12
+tab:tt100k,442,YOLO11s,AP_m,AP_m,mean,78.61,0.36,
+tab:tt100k,442,YOLO11s,AP_m,AP_m,sd,0.36,,78.61
+tab:tt100k,442,YOLO11s,AP_l,AP_l,mean,79.46,1.37,
+tab:tt100k,442,YOLO11s,AP_l,AP_l,sd,1.37,,79.46
+tab:tt100k,443,YOLO12s,mAP_50,mAP_50,mean,84.96,0.51,
+tab:tt100k,443,YOLO12s,mAP_50,mAP_50,sd,0.51,,84.96
+tab:tt100k,443,YOLO12s,mAP_50:95,mAP_50:95,mean,64.92,0.55,
+tab:tt100k,443,YOLO12s,mAP_50:95,mAP_50:95,sd,0.55,,64.92
+tab:tt100k,443,YOLO12s,AP_s,AP_s,mean,57.35,0.98,
+tab:tt100k,443,YOLO12s,AP_s,AP_s,sd,0.98,,57.35
+tab:tt100k,443,YOLO12s,AP_m,AP_m,mean,77.29,0.13,
+tab:tt100k,443,YOLO12s,AP_m,AP_m,sd,0.13,,77.29
+tab:tt100k,443,YOLO12s,AP_l,AP_l,mean,76.52,1.97,
+tab:tt100k,443,YOLO12s,AP_l,AP_l,sd,1.97,,76.52
+tab:tt100k,444,YOLO26s,mAP_50,mAP_50,mean,85.91,0.51,
+tab:tt100k,444,YOLO26s,mAP_50,mAP_50,sd,0.51,,85.91
+tab:tt100k,444,YOLO26s,mAP_50:95,mAP_50:95,mean,66.18,0.68,
+tab:tt100k,444,YOLO26s,mAP_50:95,mAP_50:95,sd,0.68,,66.18
+tab:tt100k,444,YOLO26s,AP_s,AP_s,mean,59.66,0.70,
+tab:tt100k,444,YOLO26s,AP_s,AP_s,sd,0.70,,59.66
+tab:tt100k,444,YOLO26s,AP_m,AP_m,mean,76.86,0.56,
+tab:tt100k,444,YOLO26s,AP_m,AP_m,sd,0.56,,76.86
+tab:tt100k,444,YOLO26s,AP_l,AP_l,mean,79.53,1.99,
+tab:tt100k,444,YOLO26s,AP_l,AP_l,sd,1.99,,79.53
+tab:tt100k,445,"Dense P_2, no P_5",mAP_50,mAP_50,mean,86.14,0.52,
+tab:tt100k,445,"Dense P_2, no P_5",mAP_50,mAP_50,sd,0.52,,86.14
+tab:tt100k,445,"Dense P_2, no P_5",mAP_50:95,mAP_50:95,mean,66.51,0.48,
+tab:tt100k,445,"Dense P_2, no P_5",mAP_50:95,mAP_50:95,sd,0.48,,66.51
+tab:tt100k,445,"Dense P_2, no P_5",AP_s,AP_s,mean,59.54,0.62,
+tab:tt100k,445,"Dense P_2, no P_5",AP_s,AP_s,sd,0.62,,59.54
+tab:tt100k,445,"Dense P_2, no P_5",AP_m,AP_m,mean,78.08,0.24,
+tab:tt100k,445,"Dense P_2, no P_5",AP_m,AP_m,sd,0.24,,78.08
+tab:tt100k,445,"Dense P_2, no P_5",AP_l,AP_l,mean,72.10,1.91,
+tab:tt100k,445,"Dense P_2, no P_5",AP_l,AP_l,sd,1.91,,72.10
+tab:tt100k,446,"OSHP, no P_5",mAP_50,mAP_50,mean,85.81,0.39,
+tab:tt100k,446,"OSHP, no P_5",mAP_50,mAP_50,sd,0.39,,85.81
+tab:tt100k,446,"OSHP, no P_5",mAP_50:95,mAP_50:95,mean,66.48,0.28,
+tab:tt100k,446,"OSHP, no P_5",mAP_50:95,mAP_50:95,sd,0.28,,66.48
+tab:tt100k,446,"OSHP, no P_5",AP_s,AP_s,mean,59.62,0.45,
+tab:tt100k,446,"OSHP, no P_5",AP_s,AP_s,sd,0.45,,59.62
+tab:tt100k,446,"OSHP, no P_5",AP_m,AP_m,mean,77.50,0.03,
+tab:tt100k,446,"OSHP, no P_5",AP_m,AP_m,sd,0.03,,77.50
+tab:tt100k,446,"OSHP, no P_5",AP_l,AP_l,mean,78.70,0.58,
+tab:tt100k,446,"OSHP, no P_5",AP_l,AP_l,sd,0.58,,78.70
+tab:tt100k,448,OWS-YOLO,mAP_50,mAP_50,mean,88.02,0.27,
+tab:tt100k,448,OWS-YOLO,mAP_50,mAP_50,sd,0.27,,88.02
+tab:tt100k,448,OWS-YOLO,mAP_50:95,mAP_50:95,mean,68.41,0.23,
+tab:tt100k,448,OWS-YOLO,mAP_50:95,mAP_50:95,sd,0.23,,68.41
+tab:tt100k,448,OWS-YOLO,AP_s,AP_s,mean,61.80,0.28,
+tab:tt100k,448,OWS-YOLO,AP_s,AP_s,sd,0.28,,61.80
+tab:tt100k,448,OWS-YOLO,AP_m,AP_m,mean,79.08,0.28,
+tab:tt100k,448,OWS-YOLO,AP_m,AP_m,sd,0.28,,79.08
+tab:tt100k,448,OWS-YOLO,AP_l,AP_l,mean,79.96,1.94,
+tab:tt100k,448,OWS-YOLO,AP_l,AP_l,sd,1.94,,79.96
+tab:tt100k,460,YOLOv8s,APtiny,APtiny,mean,41.96,1.03,
+tab:tt100k,460,YOLOv8s,APtiny,APtiny,sd,1.03,,41.96
+tab:tt100k,460,YOLOv8s,,NA-AP_tiny,mean,58.01,1.81,
+tab:tt100k,460,YOLOv8s,,NA-AP_tiny,sd,1.81,,58.01
+tab:tt100k,460,YOLOv8s,NA-AP,NA-AP,mean,73.05,0.79,
+tab:tt100k,460,YOLOv8s,NA-AP,NA-AP,sd,0.79,,73.05
+tab:tt100k,461,YOLOv10s,APtiny,APtiny,mean,43.46,0.26,
+tab:tt100k,461,YOLOv10s,APtiny,APtiny,sd,0.26,,43.46
+tab:tt100k,461,YOLOv10s,,NA-AP_tiny,mean,59.19,1.06,
+tab:tt100k,461,YOLOv10s,,NA-AP_tiny,sd,1.06,,59.19
+tab:tt100k,461,YOLOv10s,NA-AP,NA-AP,mean,72.10,0.20,
+tab:tt100k,461,YOLOv10s,NA-AP,NA-AP,sd,0.20,,72.10
+tab:tt100k,462,YOLO11s,APtiny,APtiny,mean,43.33,0.58,
+tab:tt100k,462,YOLO11s,APtiny,APtiny,sd,0.58,,43.33
+tab:tt100k,462,YOLO11s,,NA-AP_tiny,mean,59.93,0.97,
+tab:tt100k,462,YOLO11s,,NA-AP_tiny,sd,0.97,,59.93
+tab:tt100k,462,YOLO11s,NA-AP,NA-AP,mean,74.58,0.25,
+tab:tt100k,462,YOLO11s,NA-AP,NA-AP,sd,0.25,,74.58
+tab:tt100k,463,YOLO12s,APtiny,APtiny,mean,42.86,1.00,
+tab:tt100k,463,YOLO12s,APtiny,APtiny,sd,1.00,,42.86
+tab:tt100k,463,YOLO12s,,NA-AP_tiny,mean,59.35,2.47,
+tab:tt100k,463,YOLO12s,,NA-AP_tiny,sd,2.47,,59.35
+tab:tt100k,463,YOLO12s,NA-AP,NA-AP,mean,73.31,0.93,
+tab:tt100k,463,YOLO12s,NA-AP,NA-AP,sd,0.93,,73.31
+tab:tt100k,464,YOLO26s,APtiny,APtiny,mean,48.78,2.00,
+tab:tt100k,464,YOLO26s,APtiny,APtiny,sd,2.00,,48.78
+tab:tt100k,464,YOLO26s,,NA-AP_tiny,mean,66.98,2.29,
+tab:tt100k,464,YOLO26s,,NA-AP_tiny,sd,2.29,,66.98
+tab:tt100k,464,YOLO26s,NA-AP,NA-AP,mean,74.71,0.44,
+tab:tt100k,464,YOLO26s,NA-AP,NA-AP,sd,0.44,,74.71
+tab:tt100k,465,"Dense P_2, no P_5",APtiny,APtiny,mean,44.82,0.39,
+tab:tt100k,465,"Dense P_2, no P_5",APtiny,APtiny,sd,0.39,,44.82
+tab:tt100k,465,"Dense P_2, no P_5",,NA-AP_tiny,mean,61.59,0.66,
+tab:tt100k,465,"Dense P_2, no P_5",,NA-AP_tiny,sd,0.66,,61.59
+tab:tt100k,465,"Dense P_2, no P_5",NA-AP,NA-AP,mean,75.34,0.57,
+tab:tt100k,465,"Dense P_2, no P_5",NA-AP,NA-AP,sd,0.57,,75.34
+tab:tt100k,466,"OSHP, no P_5",APtiny,APtiny,mean,46.30,1.20,
+tab:tt100k,466,"OSHP, no P_5",APtiny,APtiny,sd,1.20,,46.30
+tab:tt100k,466,"OSHP, no P_5",,NA-AP_tiny,mean,63.19,1.72,
+tab:tt100k,466,"OSHP, no P_5",,NA-AP_tiny,sd,1.72,,63.19
+tab:tt100k,466,"OSHP, no P_5",NA-AP,NA-AP,mean,75.00,0.27,
+tab:tt100k,466,"OSHP, no P_5",NA-AP,NA-AP,sd,0.27,,75.00
+tab:tt100k,468,OWS-YOLO,APtiny,APtiny,mean,49.40,0.20,
+tab:tt100k,468,OWS-YOLO,APtiny,APtiny,sd,0.20,,49.40
+tab:tt100k,468,OWS-YOLO,,NA-AP_tiny,mean,67.43,0.67,
+tab:tt100k,468,OWS-YOLO,,NA-AP_tiny,sd,0.67,,67.43
+tab:tt100k,468,OWS-YOLO,NA-AP,NA-AP,mean,77.31,0.33,
+tab:tt100k,468,OWS-YOLO,NA-AP,NA-AP,sd,0.33,,77.31
+tab:external,495,YOLOv8s,Params (M),Params (M),value,11.13,,
+tab:external,495,YOLOv8s,mAP_50:95,mAP_50:95,mean,18.16,0.15,
+tab:external,495,YOLOv8s,mAP_50:95,mAP_50:95,sd,0.15,,18.16
+tab:external,495,YOLOv8s,,NA-AP_tiny,mean,5.21,0.36,
+tab:external,495,YOLOv8s,,NA-AP_tiny,sd,0.36,,5.21
+tab:external,496,YOLOv10s,Params (M),Params (M),value,7.22,,
+tab:external,496,YOLOv10s,mAP_50:95,mAP_50:95,mean,18.51,0.19,
+tab:external,496,YOLOv10s,mAP_50:95,mAP_50:95,sd,0.19,,18.51
+tab:external,496,YOLOv10s,,NA-AP_tiny,mean,5.31,0.21,
+tab:external,496,YOLOv10s,,NA-AP_tiny,sd,0.21,,5.31
+tab:external,497,YOLO11s,Params (M),Params (M),value,9.42,,
+tab:external,497,YOLO11s,mAP_50:95,mAP_50:95,mean,18.16,0.13,
+tab:external,497,YOLO11s,mAP_50:95,mAP_50:95,sd,0.13,,18.16
+tab:external,497,YOLO11s,,NA-AP_tiny,mean,5.39,0.24,
+tab:external,497,YOLO11s,,NA-AP_tiny,sd,0.24,,5.39
+tab:external,498,YOLO12s,Params (M),Params (M),value,9.23,,
+tab:external,498,YOLO12s,mAP_50:95,mAP_50:95,mean,18.42,0.27,
+tab:external,498,YOLO12s,mAP_50:95,mAP_50:95,sd,0.27,,18.42
+tab:external,498,YOLO12s,,NA-AP_tiny,mean,5.46,0.40,
+tab:external,498,YOLO12s,,NA-AP_tiny,sd,0.40,,5.46
+tab:external,499,YOLO26s,Params (M),Params (M),value,9.47,,
+tab:external,499,YOLO26s,mAP_50:95,mAP_50:95,mean,18.38,0.11,
+tab:external,499,YOLO26s,mAP_50:95,mAP_50:95,sd,0.11,,18.38
+tab:external,499,YOLO26s,,NA-AP_tiny,mean,6.47,0.41,
+tab:external,499,YOLO26s,,NA-AP_tiny,sd,0.41,,6.47
+tab:external,502,RT-DETR-l,Params (M),Params (M),value,32.00,,
+tab:external,502,RT-DETR-l,mAP_50:95,mAP_50:95,mean,23.80,0.12,
+tab:external,502,RT-DETR-l,mAP_50:95,mAP_50:95,sd,0.12,,23.80
+tab:external,502,RT-DETR-l,,NA-AP_tiny,mean,9.98,0.25,
+tab:external,502,RT-DETR-l,,NA-AP_tiny,sd,0.25,,9.98
+tab:external,503,TPH-YOLOv5,Params (M),Params (M),value,45.43,,
+tab:external,503,TPH-YOLOv5,mAP_50:95,mAP_50:95,mean,19.91,0.09,
+tab:external,503,TPH-YOLOv5,mAP_50:95,mAP_50:95,sd,0.09,,19.91
+tab:external,503,TPH-YOLOv5,,NA-AP_tiny,mean,6.65,0.10,
+tab:external,503,TPH-YOLOv5,,NA-AP_tiny,sd,0.10,,6.65
+tab:external,504,ESOD,Params (M),Params (M),value,35.82,,
+tab:external,504,ESOD,mAP_50:95,mAP_50:95,mean,23.41,0.09,
+tab:external,504,ESOD,mAP_50:95,mAP_50:95,sd,0.09,,23.41
+tab:external,504,ESOD,,NA-AP_tiny,mean,9.60,0.25,
+tab:external,504,ESOD,,NA-AP_tiny,sd,0.25,,9.60
+tab:external,505,FBRT-YOLO-S,Params (M),Params (M),value,2.89,,
+tab:external,505,FBRT-YOLO-S,mAP_50:95,mAP_50:95,mean,18.24,0.15,
+tab:external,505,FBRT-YOLO-S,mAP_50:95,mAP_50:95,sd,0.15,,18.24
+tab:external,505,FBRT-YOLO-S,,NA-AP_tiny,mean,5.31,0.26,
+tab:external,505,FBRT-YOLO-S,,NA-AP_tiny,sd,0.26,,5.31
+tab:external,507,OWS-YOLO,Params (M),Params (M),value,2.77,,
+tab:external,507,OWS-YOLO,mAP_50:95,mAP_50:95,mean,20.87,0.18,
+tab:external,507,OWS-YOLO,mAP_50:95,mAP_50:95,sd,0.18,,20.87
+tab:external,507,OWS-YOLO,,NA-AP_tiny,mean,9.24,0.33,
+tab:external,507,OWS-YOLO,,NA-AP_tiny,sd,0.33,,9.24
+tab:external,509,QueryDet,Params (M),Params (M),value,39.5,,
+tab:external,509,QueryDet,mAP_50:95,mAP_50:95,mean,23.88,0.08,
+tab:external,509,QueryDet,mAP_50:95,mAP_50:95,sd,0.08,,23.88
+tab:external,509,QueryDet,,NA-AP_tiny,mean,13.79,0.12,
+tab:external,509,QueryDet,,NA-AP_tiny,sd,0.12,,13.79
+tab:external,522,YOLOv8s,AI-TOD-v2mAP_50:95,AI-TOD-v2mAP_50:95,mean,26.57,0.07,
+tab:external,522,YOLOv8s,AI-TOD-v2mAP_50:95,AI-TOD-v2mAP_50:95,sd,0.07,,26.57
+tab:external,522,YOLOv8s,AI-TOD-v2,AI-TOD-v2NA-AP_tiny,mean,33.46,0.22,
+tab:external,522,YOLOv8s,AI-TOD-v2,AI-TOD-v2NA-AP_tiny,sd,0.22,,33.46
+tab:external,522,YOLOv8s,TT100K-45mAP_50:95,TT100K-45mAP_50:95,mean,64.61,0.57,
+tab:external,522,YOLOv8s,TT100K-45mAP_50:95,TT100K-45mAP_50:95,sd,0.57,,64.61
+tab:external,522,YOLOv8s,TT100K-45,TT100K-45NA-AP_tiny,mean,58.01,1.81,
+tab:external,522,YOLOv8s,TT100K-45,TT100K-45NA-AP_tiny,sd,1.81,,58.01
+tab:external,523,YOLOv10s,AI-TOD-v2mAP_50:95,AI-TOD-v2mAP_50:95,mean,27.03,0.25,
+tab:external,523,YOLOv10s,AI-TOD-v2mAP_50:95,AI-TOD-v2mAP_50:95,sd,0.25,,27.03
+tab:external,523,YOLOv10s,AI-TOD-v2,AI-TOD-v2NA-AP_tiny,mean,34.07,0.07,
+tab:external,523,YOLOv10s,AI-TOD-v2,AI-TOD-v2NA-AP_tiny,sd,0.07,,34.07
+tab:external,523,YOLOv10s,TT100K-45mAP_50:95,TT100K-45mAP_50:95,mean,63.93,0.23,
+tab:external,523,YOLOv10s,TT100K-45mAP_50:95,TT100K-45mAP_50:95,sd,0.23,,63.93
+tab:external,523,YOLOv10s,TT100K-45,TT100K-45NA-AP_tiny,mean,59.19,1.06,
+tab:external,523,YOLOv10s,TT100K-45,TT100K-45NA-AP_tiny,sd,1.06,,59.19
+tab:external,524,YOLO11s,AI-TOD-v2mAP_50:95,AI-TOD-v2mAP_50:95,mean,27.14,0.43,
+tab:external,524,YOLO11s,AI-TOD-v2mAP_50:95,AI-TOD-v2mAP_50:95,sd,0.43,,27.14
+tab:external,524,YOLO11s,AI-TOD-v2,AI-TOD-v2NA-AP_tiny,mean,34.21,0.47,
+tab:external,524,YOLO11s,AI-TOD-v2,AI-TOD-v2NA-AP_tiny,sd,0.47,,34.21
+tab:external,524,YOLO11s,TT100K-45mAP_50:95,TT100K-45mAP_50:95,mean,65.85,0.17,
+tab:external,524,YOLO11s,TT100K-45mAP_50:95,TT100K-45mAP_50:95,sd,0.17,,65.85
+tab:external,524,YOLO11s,TT100K-45,TT100K-45NA-AP_tiny,mean,59.93,0.97,
+tab:external,524,YOLO11s,TT100K-45,TT100K-45NA-AP_tiny,sd,0.97,,59.93
+tab:external,525,YOLO12s,AI-TOD-v2mAP_50:95,AI-TOD-v2mAP_50:95,mean,26.97,0.08,
+tab:external,525,YOLO12s,AI-TOD-v2mAP_50:95,AI-TOD-v2mAP_50:95,sd,0.08,,26.97
+tab:external,525,YOLO12s,AI-TOD-v2,AI-TOD-v2NA-AP_tiny,mean,34.39,0.36,
+tab:external,525,YOLO12s,AI-TOD-v2,AI-TOD-v2NA-AP_tiny,sd,0.36,,34.39
+tab:external,525,YOLO12s,TT100K-45mAP_50:95,TT100K-45mAP_50:95,mean,64.82,0.57,
+tab:external,525,YOLO12s,TT100K-45mAP_50:95,TT100K-45mAP_50:95,sd,0.57,,64.82
+tab:external,525,YOLO12s,TT100K-45,TT100K-45NA-AP_tiny,mean,59.35,2.47,
+tab:external,525,YOLO12s,TT100K-45,TT100K-45NA-AP_tiny,sd,2.47,,59.35
+tab:external,526,YOLO26s,AI-TOD-v2mAP_50:95,AI-TOD-v2mAP_50:95,mean,28.02,0.21,
+tab:external,526,YOLO26s,AI-TOD-v2mAP_50:95,AI-TOD-v2mAP_50:95,sd,0.21,,28.02
+tab:external,526,YOLO26s,AI-TOD-v2,AI-TOD-v2NA-AP_tiny,mean,36.45,0.18,
+tab:external,526,YOLO26s,AI-TOD-v2,AI-TOD-v2NA-AP_tiny,sd,0.18,,36.45
+tab:external,526,YOLO26s,TT100K-45mAP_50:95,TT100K-45mAP_50:95,mean,66.05,0.67,
+tab:external,526,YOLO26s,TT100K-45mAP_50:95,TT100K-45mAP_50:95,sd,0.67,,66.05
+tab:external,526,YOLO26s,TT100K-45,TT100K-45NA-AP_tiny,mean,66.98,2.29,
+tab:external,526,YOLO26s,TT100K-45,TT100K-45NA-AP_tiny,sd,2.29,,66.98
+tab:external,529,RT-DETR-l,AI-TOD-v2mAP_50:95,AI-TOD-v2mAP_50:95,mean,30.71,0.38,
+tab:external,529,RT-DETR-l,AI-TOD-v2mAP_50:95,AI-TOD-v2mAP_50:95,sd,0.38,,30.71
+tab:external,529,RT-DETR-l,AI-TOD-v2,AI-TOD-v2NA-AP_tiny,mean,40.64,0.61,
+tab:external,529,RT-DETR-l,AI-TOD-v2,AI-TOD-v2NA-AP_tiny,sd,0.61,,40.64
+tab:external,529,RT-DETR-l,TT100K-45mAP_50:95,TT100K-45mAP_50:95,mean,66.77,0.59,
+tab:external,529,RT-DETR-l,TT100K-45mAP_50:95,TT100K-45mAP_50:95,sd,0.59,,66.77
+tab:external,529,RT-DETR-l,TT100K-45,TT100K-45NA-AP_tiny,mean,61.70,0.43,
+tab:external,529,RT-DETR-l,TT100K-45,TT100K-45NA-AP_tiny,sd,0.43,,61.70
+tab:external,530,TPH-YOLOv5,AI-TOD-v2mAP_50:95,AI-TOD-v2mAP_50:95,mean,28.99,0.15,
+tab:external,530,TPH-YOLOv5,AI-TOD-v2mAP_50:95,AI-TOD-v2mAP_50:95,sd,0.15,,28.99
+tab:external,530,TPH-YOLOv5,AI-TOD-v2,AI-TOD-v2NA-AP_tiny,mean,38.28,0.49,
+tab:external,530,TPH-YOLOv5,AI-TOD-v2,AI-TOD-v2NA-AP_tiny,sd,0.49,,38.28
+tab:external,530,TPH-YOLOv5,TT100K-45mAP_50:95,TT100K-45mAP_50:95,mean,65.68,0.09,
+tab:external,530,TPH-YOLOv5,TT100K-45mAP_50:95,TT100K-45mAP_50:95,sd,0.09,,65.68
+tab:external,530,TPH-YOLOv5,TT100K-45,TT100K-45NA-AP_tiny,mean,65.80,0.90,
+tab:external,530,TPH-YOLOv5,TT100K-45,TT100K-45NA-AP_tiny,sd,0.90,,65.80
+tab:external,531,ESOD,AI-TOD-v2mAP_50:95,AI-TOD-v2mAP_50:95,mean,21.54,0.52,
+tab:external,531,ESOD,AI-TOD-v2mAP_50:95,AI-TOD-v2mAP_50:95,sd,0.52,,21.54
+tab:external,531,ESOD,AI-TOD-v2,AI-TOD-v2NA-AP_tiny,mean,27.22,0.62,
+tab:external,531,ESOD,AI-TOD-v2,AI-TOD-v2NA-AP_tiny,sd,0.62,,27.22
+tab:external,531,ESOD,TT100K-45mAP_50:95,TT100K-45mAP_50:95,mean,72.54,0.33,
+tab:external,531,ESOD,TT100K-45mAP_50:95,TT100K-45mAP_50:95,sd,0.33,,72.54
+tab:external,531,ESOD,TT100K-45,TT100K-45NA-AP_tiny,mean,70.46,0.47,
+tab:external,531,ESOD,TT100K-45,TT100K-45NA-AP_tiny,sd,0.47,,70.46
+tab:external,534,OWS-YOLO,AI-TOD-v2mAP_50:95,AI-TOD-v2mAP_50:95,mean,27.72,0.57,
+tab:external,534,OWS-YOLO,AI-TOD-v2mAP_50:95,AI-TOD-v2mAP_50:95,sd,0.57,,27.72
+tab:external,534,OWS-YOLO,AI-TOD-v2,AI-TOD-v2NA-AP_tiny,mean,36.52,0.98,
+tab:external,534,OWS-YOLO,AI-TOD-v2,AI-TOD-v2NA-AP_tiny,sd,0.98,,36.52
+tab:external,534,OWS-YOLO,TT100K-45mAP_50:95,TT100K-45mAP_50:95,mean,68.28,0.24,
+tab:external,534,OWS-YOLO,TT100K-45mAP_50:95,TT100K-45mAP_50:95,sd,0.24,,68.28
+tab:external,534,OWS-YOLO,TT100K-45,TT100K-45NA-AP_tiny,mean,67.43,0.67,
+tab:external,534,OWS-YOLO,TT100K-45,TT100K-45NA-AP_tiny,sd,0.67,,67.43
+tab:transfer,576,(a) YOLOv8s,mAP_50:95,mAP_50:95,mean,19.56,0.27,
+tab:transfer,576,(a) YOLOv8s,mAP_50:95,mAP_50:95,sd,0.27,,19.56
+tab:transfer,576,(a) YOLOv8s,,NA-AP_tiny,mean,3.05,0.09,
+tab:transfer,576,(a) YOLOv8s,,NA-AP_tiny,sd,0.09,,3.05
+tab:transfer,576,(a) YOLOv8s,DS-AP_dense,DS-AP_dense,mean,6.89,0.57,
+tab:transfer,576,(a) YOLOv8s,DS-AP_dense,DS-AP_dense,sd,0.57,,6.89
+tab:transfer,576,(a) YOLOv8s,AP_70,AP_70,mean,36.04,0.47,
+tab:transfer,576,(a) YOLOv8s,AP_70,AP_70,sd,0.47,,36.04
+tab:transfer,577,(a) YOLOv10s,mAP_50:95,mAP_50:95,mean,18.70,0.44,
+tab:transfer,577,(a) YOLOv10s,mAP_50:95,mAP_50:95,sd,0.44,,18.70
+tab:transfer,577,(a) YOLOv10s,,NA-AP_tiny,mean,3.04,0.07,
+tab:transfer,577,(a) YOLOv10s,,NA-AP_tiny,sd,0.07,,3.04
+tab:transfer,577,(a) YOLOv10s,DS-AP_dense,DS-AP_dense,mean,6.52,0.48,
+tab:transfer,577,(a) YOLOv10s,DS-AP_dense,DS-AP_dense,sd,0.48,,6.52
+tab:transfer,577,(a) YOLOv10s,AP_70,AP_70,mean,36.30,0.64,
+tab:transfer,577,(a) YOLOv10s,AP_70,AP_70,sd,0.64,,36.30
+tab:transfer,578,(a) YOLO11s,mAP_50:95,mAP_50:95,mean,19.78,0.74,
+tab:transfer,578,(a) YOLO11s,mAP_50:95,mAP_50:95,sd,0.74,,19.78
+tab:transfer,578,(a) YOLO11s,,NA-AP_tiny,mean,2.93,0.21,
+tab:transfer,578,(a) YOLO11s,,NA-AP_tiny,sd,0.21,,2.93
+tab:transfer,578,(a) YOLO11s,DS-AP_dense,DS-AP_dense,mean,5.82,0.24,
+tab:transfer,578,(a) YOLO11s,DS-AP_dense,DS-AP_dense,sd,0.24,,5.82
+tab:transfer,578,(a) YOLO11s,AP_70,AP_70,mean,36.55,0.85,
+tab:transfer,578,(a) YOLO11s,AP_70,AP_70,sd,0.85,,36.55
+tab:transfer,579,(a) YOLO12s,mAP_50:95,mAP_50:95,mean,19.78,0.39,
+tab:transfer,579,(a) YOLO12s,mAP_50:95,mAP_50:95,sd,0.39,,19.78
+tab:transfer,579,(a) YOLO12s,,NA-AP_tiny,mean,3.16,0.05,
+tab:transfer,579,(a) YOLO12s,,NA-AP_tiny,sd,0.05,,3.16
+tab:transfer,579,(a) YOLO12s,DS-AP_dense,DS-AP_dense,mean,6.73,1.26,
+tab:transfer,579,(a) YOLO12s,DS-AP_dense,DS-AP_dense,sd,1.26,,6.73
+tab:transfer,579,(a) YOLO12s,AP_70,AP_70,mean,36.77,0.71,
+tab:transfer,579,(a) YOLO12s,AP_70,AP_70,sd,0.71,,36.77
+tab:transfer,580,(a) YOLO26s,mAP_50:95,mAP_50:95,mean,19.84,0.32,
+tab:transfer,580,(a) YOLO26s,mAP_50:95,mAP_50:95,sd,0.32,,19.84
+tab:transfer,580,(a) YOLO26s,,NA-AP_tiny,mean,2.94,0.22,
+tab:transfer,580,(a) YOLO26s,,NA-AP_tiny,sd,0.22,,2.94
+tab:transfer,580,(a) YOLO26s,DS-AP_dense,DS-AP_dense,mean,6.92,0.84,
+tab:transfer,580,(a) YOLO26s,DS-AP_dense,DS-AP_dense,sd,0.84,,6.92
+tab:transfer,580,(a) YOLO26s,AP_70,AP_70,mean,36.74,0.74,
+tab:transfer,580,(a) YOLO26s,AP_70,AP_70,sd,0.74,,36.74
+tab:transfer,582,(a) RT-DETR-l,mAP_50:95,mAP_50:95,mean,20.54,0.34,
+tab:transfer,582,(a) RT-DETR-l,mAP_50:95,mAP_50:95,sd,0.34,,20.54
+tab:transfer,582,(a) RT-DETR-l,,NA-AP_tiny,mean,2.92,0.31,
+tab:transfer,582,(a) RT-DETR-l,,NA-AP_tiny,sd,0.31,,2.92
+tab:transfer,582,(a) RT-DETR-l,DS-AP_dense,DS-AP_dense,mean,8.05,1.00,
+tab:transfer,582,(a) RT-DETR-l,DS-AP_dense,DS-AP_dense,sd,1.00,,8.05
+tab:transfer,582,(a) RT-DETR-l,AP_70,AP_70,mean,35.60,0.57,
+tab:transfer,582,(a) RT-DETR-l,AP_70,AP_70,sd,0.57,,35.60
+tab:transfer,583,(a) TPH-YOLOv5,mAP_50:95,mAP_50:95,mean,19.78,0.34,
+tab:transfer,583,(a) TPH-YOLOv5,mAP_50:95,mAP_50:95,sd,0.34,,19.78
+tab:transfer,583,(a) TPH-YOLOv5,,NA-AP_tiny,mean,2.25,0.13,
+tab:transfer,583,(a) TPH-YOLOv5,,NA-AP_tiny,sd,0.13,,2.25
+tab:transfer,583,(a) TPH-YOLOv5,DS-AP_dense,DS-AP_dense,mean,7.81,1.12,
+tab:transfer,583,(a) TPH-YOLOv5,DS-AP_dense,DS-AP_dense,sd,1.12,,7.81
+tab:transfer,583,(a) TPH-YOLOv5,AP_70,AP_70,mean,31.68,0.46,
+tab:transfer,583,(a) TPH-YOLOv5,AP_70,AP_70,sd,0.46,,31.68
+tab:transfer,584,(a) ESOD,mAP_50:95,mAP_50:95,mean,22.19,0.32,
+tab:transfer,584,(a) ESOD,mAP_50:95,mAP_50:95,sd,0.32,,22.19
+tab:transfer,584,(a) ESOD,,NA-AP_tiny,mean,3.28,0.13,
+tab:transfer,584,(a) ESOD,,NA-AP_tiny,sd,0.13,,3.28
+tab:transfer,584,(a) ESOD,DS-AP_dense,DS-AP_dense,mean,15.13,1.15,
+tab:transfer,584,(a) ESOD,DS-AP_dense,DS-AP_dense,sd,1.15,,15.13
+tab:transfer,584,(a) ESOD,AP_70,AP_70,mean,35.31,0.11,
+tab:transfer,584,(a) ESOD,AP_70,AP_70,sd,0.11,,35.31
+tab:transfer,586,(a) OWS-YOLO,mAP_50:95,mAP_50:95,mean,20.60,0.21,
+tab:transfer,586,(a) OWS-YOLO,mAP_50:95,mAP_50:95,sd,0.21,,20.60
+tab:transfer,586,(a) OWS-YOLO,,NA-AP_tiny,mean,2.99,0.17,
+tab:transfer,586,(a) OWS-YOLO,,NA-AP_tiny,sd,0.17,,2.99
+tab:transfer,586,(a) OWS-YOLO,DS-AP_dense,DS-AP_dense,mean,9.63,1.90,
+tab:transfer,586,(a) OWS-YOLO,DS-AP_dense,DS-AP_dense,sd,1.90,,9.63
+tab:transfer,586,(a) OWS-YOLO,AP_70,AP_70,mean,35.53,0.58,
+tab:transfer,586,(a) OWS-YOLO,AP_70,AP_70,sd,0.58,,35.53
+tab:transfer,587,(a) OWS-YOLO + halo (h=2),mAP_50:95,mAP_50:95,mean,20.27,0.64,
+tab:transfer,587,(a) OWS-YOLO + halo (h=2),mAP_50:95,mAP_50:95,sd,0.64,,20.27
+tab:transfer,587,(a) OWS-YOLO + halo (h=2),,NA-AP_tiny,mean,2.98,0.21,
+tab:transfer,587,(a) OWS-YOLO + halo (h=2),,NA-AP_tiny,sd,0.21,,2.98
+tab:transfer,587,(a) OWS-YOLO + halo (h=2),DS-AP_dense,DS-AP_dense,mean,8.77,1.47,
+tab:transfer,587,(a) OWS-YOLO + halo (h=2),DS-AP_dense,DS-AP_dense,sd,1.47,,8.77
+tab:transfer,587,(a) OWS-YOLO + halo (h=2),AP_70,AP_70,mean,35.27,0.22,
+tab:transfer,587,(a) OWS-YOLO + halo (h=2),AP_70,AP_70,sd,0.22,,35.27
+tab:transfer,588,(a) OWS-YOLO + IoU-aware branch,mAP_50:95,mAP_50:95,mean,20.39,0.22,
+tab:transfer,588,(a) OWS-YOLO + IoU-aware branch,mAP_50:95,mAP_50:95,sd,0.22,,20.39
+tab:transfer,588,(a) OWS-YOLO + IoU-aware branch,,NA-AP_tiny,mean,3.00,0.09,
+tab:transfer,588,(a) OWS-YOLO + IoU-aware branch,,NA-AP_tiny,sd,0.09,,3.00
+tab:transfer,588,(a) OWS-YOLO + IoU-aware branch,DS-AP_dense,DS-AP_dense,mean,8.88,1.58,
+tab:transfer,588,(a) OWS-YOLO + IoU-aware branch,DS-AP_dense,DS-AP_dense,sd,1.58,,8.88
+tab:transfer,588,(a) OWS-YOLO + IoU-aware branch,AP_70,AP_70,mean,36.50,0.58,
+tab:transfer,588,(a) OWS-YOLO + IoU-aware branch,AP_70,AP_70,sd,0.58,,36.50
+tab:transfer,591,(a) YOLO26s [ft],mAP_50:95,mAP_50:95,mean,21.51,0.81,
+tab:transfer,591,(a) YOLO26s [ft],mAP_50:95,mAP_50:95,sd,0.81,,21.51
+tab:transfer,591,(a) YOLO26s [ft],AP_70,AP_70,mean,51.25,1.56,
+tab:transfer,591,(a) YOLO26s [ft],AP_70,AP_70,sd,1.56,,51.25
+tab:transfer,592,(a) OWS-YOLO [ft],mAP_50:95,mAP_50:95,mean,22.48,0.63,
+tab:transfer,592,(a) OWS-YOLO [ft],mAP_50:95,mAP_50:95,sd,0.63,,22.48
+tab:transfer,592,(a) OWS-YOLO [ft],AP_70,AP_70,mean,53.29,0.42,
+tab:transfer,592,(a) OWS-YOLO [ft],AP_70,AP_70,sd,0.42,,53.29
+tab:transfer,604,(b) YOLOv8s,mAP_50,mAP_50,mean,20.43,0.40,
+tab:transfer,604,(b) YOLOv8s,mAP_50,mAP_50,sd,0.40,,20.43
+tab:transfer,604,(b) YOLOv8s,mAP_50:95,mAP_50:95,mean,6.55,0.14,
+tab:transfer,604,(b) YOLOv8s,mAP_50:95,mAP_50:95,sd,0.14,,6.55
+tab:transfer,604,(b) YOLOv8s,,NA-AP_tiny,mean,3.02,0.19,
+tab:transfer,604,(b) YOLOv8s,,NA-AP_tiny,sd,0.19,,3.02
+tab:transfer,604,(b) YOLOv8s,Tiny AP_50,Tiny AP_50,mean,12.18,0.41,
+tab:transfer,604,(b) YOLOv8s,Tiny AP_50,Tiny AP_50,sd,0.41,,12.18
+tab:transfer,605,(b) YOLOv10s,mAP_50,mAP_50,mean,20.97,0.63,
+tab:transfer,605,(b) YOLOv10s,mAP_50,mAP_50,sd,0.63,,20.97
+tab:transfer,605,(b) YOLOv10s,mAP_50:95,mAP_50:95,mean,6.79,0.33,
+tab:transfer,605,(b) YOLOv10s,mAP_50:95,mAP_50:95,sd,0.33,,6.79
+tab:transfer,605,(b) YOLOv10s,,NA-AP_tiny,mean,3.05,0.08,
+tab:transfer,605,(b) YOLOv10s,,NA-AP_tiny,sd,0.08,,3.05
+tab:transfer,605,(b) YOLOv10s,Tiny AP_50,Tiny AP_50,mean,11.96,0.13,
+tab:transfer,605,(b) YOLOv10s,Tiny AP_50,Tiny AP_50,sd,0.13,,11.96
+tab:transfer,606,(b) YOLO11s,mAP_50,mAP_50,mean,20.96,0.18,
+tab:transfer,606,(b) YOLO11s,mAP_50,mAP_50,sd,0.18,,20.96
+tab:transfer,606,(b) YOLO11s,mAP_50:95,mAP_50:95,mean,6.89,0.04,
+tab:transfer,606,(b) YOLO11s,mAP_50:95,mAP_50:95,sd,0.04,,6.89
+tab:transfer,606,(b) YOLO11s,,NA-AP_tiny,mean,3.21,0.19,
+tab:transfer,606,(b) YOLO11s,,NA-AP_tiny,sd,0.19,,3.21
+tab:transfer,606,(b) YOLO11s,Tiny AP_50,Tiny AP_50,mean,12.70,0.55,
+tab:transfer,606,(b) YOLO11s,Tiny AP_50,Tiny AP_50,sd,0.55,,12.70
+tab:transfer,607,(b) YOLO12s,mAP_50,mAP_50,mean,21.99,0.20,
+tab:transfer,607,(b) YOLO12s,mAP_50,mAP_50,sd,0.20,,21.99
+tab:transfer,607,(b) YOLO12s,mAP_50:95,mAP_50:95,mean,7.13,0.12,
+tab:transfer,607,(b) YOLO12s,mAP_50:95,mAP_50:95,sd,0.12,,7.13
+tab:transfer,607,(b) YOLO12s,,NA-AP_tiny,mean,3.20,0.22,
+tab:transfer,607,(b) YOLO12s,,NA-AP_tiny,sd,0.22,,3.20
+tab:transfer,607,(b) YOLO12s,Tiny AP_50,Tiny AP_50,mean,12.64,0.12,
+tab:transfer,607,(b) YOLO12s,Tiny AP_50,Tiny AP_50,sd,0.12,,12.64
+tab:transfer,608,(b) YOLO26s,mAP_50,mAP_50,mean,23.88,0.79,
+tab:transfer,608,(b) YOLO26s,mAP_50,mAP_50,sd,0.79,,23.88
+tab:transfer,608,(b) YOLO26s,mAP_50:95,mAP_50:95,mean,7.73,0.34,
+tab:transfer,608,(b) YOLO26s,mAP_50:95,mAP_50:95,sd,0.34,,7.73
+tab:transfer,608,(b) YOLO26s,,NA-AP_tiny,mean,4.00,0.32,
+tab:transfer,608,(b) YOLO26s,,NA-AP_tiny,sd,0.32,,4.00
+tab:transfer,608,(b) YOLO26s,Tiny AP_50,Tiny AP_50,mean,15.03,0.84,
+tab:transfer,608,(b) YOLO26s,Tiny AP_50,Tiny AP_50,sd,0.84,,15.03
+tab:transfer,610,(b) RT-DETR-l,mAP_50,mAP_50,mean,32.50,0.45,
+tab:transfer,610,(b) RT-DETR-l,mAP_50,mAP_50,sd,0.45,,32.50
+tab:transfer,610,(b) RT-DETR-l,mAP_50:95,mAP_50:95,mean,10.97,0.06,
+tab:transfer,610,(b) RT-DETR-l,mAP_50:95,mAP_50:95,sd,0.06,,10.97
+tab:transfer,610,(b) RT-DETR-l,,NA-AP_tiny,mean,5.41,0.21,
+tab:transfer,610,(b) RT-DETR-l,,NA-AP_tiny,sd,0.21,,5.41
+tab:transfer,610,(b) RT-DETR-l,Tiny AP_50,Tiny AP_50,mean,21.12,0.67,
+tab:transfer,610,(b) RT-DETR-l,Tiny AP_50,Tiny AP_50,sd,0.67,,21.12
+tab:transfer,611,(b) TPH-YOLOv5,mAP_50,mAP_50,mean,25.69,0.24,
+tab:transfer,611,(b) TPH-YOLOv5,mAP_50,mAP_50,sd,0.24,,25.69
+tab:transfer,611,(b) TPH-YOLOv5,mAP_50:95,mAP_50:95,mean,8.97,0.03,
+tab:transfer,611,(b) TPH-YOLOv5,mAP_50:95,mAP_50:95,sd,0.03,,8.97
+tab:transfer,611,(b) TPH-YOLOv5,,NA-AP_tiny,mean,4.82,0.13,
+tab:transfer,611,(b) TPH-YOLOv5,,NA-AP_tiny,sd,0.13,,4.82
+tab:transfer,611,(b) TPH-YOLOv5,Tiny AP_50,Tiny AP_50,mean,16.48,0.36,
+tab:transfer,611,(b) TPH-YOLOv5,Tiny AP_50,Tiny AP_50,sd,0.36,,16.48
+tab:transfer,612,(b) ESOD,mAP_50,mAP_50,mean,29.69,0.50,
+tab:transfer,612,(b) ESOD,mAP_50,mAP_50,sd,0.50,,29.69
+tab:transfer,612,(b) ESOD,mAP_50:95,mAP_50:95,mean,10.83,0.24,
+tab:transfer,612,(b) ESOD,mAP_50:95,mAP_50:95,sd,0.24,,10.83
+tab:transfer,612,(b) ESOD,,NA-AP_tiny,mean,6.82,0.27,
+tab:transfer,612,(b) ESOD,,NA-AP_tiny,sd,0.27,,6.82
+tab:transfer,612,(b) ESOD,Tiny AP_50,Tiny AP_50,mean,20.93,0.48,
+tab:transfer,612,(b) ESOD,Tiny AP_50,Tiny AP_50,sd,0.48,,20.93
+tab:transfer,614,(b) OWS-YOLO,mAP_50,mAP_50,mean,27.96,0.59,
+tab:transfer,614,(b) OWS-YOLO,mAP_50,mAP_50,sd,0.59,,27.96
+tab:transfer,614,(b) OWS-YOLO,mAP_50:95,mAP_50:95,mean,9.29,0.23,
+tab:transfer,614,(b) OWS-YOLO,mAP_50:95,mAP_50:95,sd,0.23,,9.29
+tab:transfer,614,(b) OWS-YOLO,,NA-AP_tiny,mean,5.44,0.28,
+tab:transfer,614,(b) OWS-YOLO,,NA-AP_tiny,sd,0.28,,5.44
+tab:transfer,614,(b) OWS-YOLO,Tiny AP_50,Tiny AP_50,mean,19.03,0.64,
+tab:transfer,614,(b) OWS-YOLO,Tiny AP_50,Tiny AP_50,sd,0.64,,19.03
+tab:transfer,617,(b) YOLO26s [ft],mAP_50,mAP_50,mean,33.94,0.20,
+tab:transfer,617,(b) YOLO26s [ft],mAP_50,mAP_50,sd,0.20,,33.94
+tab:transfer,617,(b) YOLO26s [ft],mAP_50:95,mAP_50:95,mean,11.42,0.06,
+tab:transfer,617,(b) YOLO26s [ft],mAP_50:95,mAP_50:95,sd,0.06,,11.42
+tab:transfer,617,(b) YOLO26s [ft],,NA-AP_tiny,mean,7.68,0.21,
+tab:transfer,617,(b) YOLO26s [ft],,NA-AP_tiny,sd,0.21,,7.68
+tab:transfer,617,(b) YOLO26s [ft],Tiny AP_50,Tiny AP_50,mean,24.85,0.42,
+tab:transfer,617,(b) YOLO26s [ft],Tiny AP_50,Tiny AP_50,sd,0.42,,24.85
+tab:transfer,618,(b) OWS-YOLO [ft],mAP_50,mAP_50,mean,38.58,0.40,
+tab:transfer,618,(b) OWS-YOLO [ft],mAP_50,mAP_50,sd,0.40,,38.58
+tab:transfer,618,(b) OWS-YOLO [ft],mAP_50:95,mAP_50:95,mean,13.47,0.05,
+tab:transfer,618,(b) OWS-YOLO [ft],mAP_50:95,mAP_50:95,sd,0.05,,13.47
+tab:transfer,618,(b) OWS-YOLO [ft],,NA-AP_tiny,mean,10.88,0.15,
+tab:transfer,618,(b) OWS-YOLO [ft],,NA-AP_tiny,sd,0.15,,10.88
+tab:transfer,618,(b) OWS-YOLO [ft],Tiny AP_50,Tiny AP_50,mean,29.96,1.06,
+tab:transfer,618,(b) OWS-YOLO [ft],Tiny AP_50,Tiny AP_50,sd,1.06,,29.96
+tab:transfer,630,(c) YOLOv8s,mAP_50,mAP_50,mean,34.10,3.17,
+tab:transfer,630,(c) YOLOv8s,mAP_50,mAP_50,sd,3.17,,34.10
+tab:transfer,630,(c) YOLOv8s,mAP_50:95,mAP_50:95,mean,12.02,0.91,
+tab:transfer,630,(c) YOLOv8s,mAP_50:95,mAP_50:95,sd,0.91,,12.02
+tab:transfer,630,(c) YOLOv8s,,NA-AP_tiny,mean,10.83,1.86,
+tab:transfer,630,(c) YOLOv8s,,NA-AP_tiny,sd,1.86,,10.83
+tab:transfer,630,(c) YOLOv8s,DRR,DRR,mean,0.852,0.112,
+tab:transfer,630,(c) YOLOv8s,DRR,DRR,sd,0.112,,0.852
+tab:transfer,630,(c) YOLOv8s,Tiny AP_50,Tiny AP_50,mean,27.77,4.22,
+tab:transfer,630,(c) YOLOv8s,Tiny AP_50,Tiny AP_50,sd,4.22,,27.77
+tab:transfer,631,(c) YOLOv10s,mAP_50,mAP_50,mean,35.86,1.29,
+tab:transfer,631,(c) YOLOv10s,mAP_50,mAP_50,sd,1.29,,35.86
+tab:transfer,631,(c) YOLOv10s,mAP_50:95,mAP_50:95,mean,12.54,0.41,
+tab:transfer,631,(c) YOLOv10s,mAP_50:95,mAP_50:95,sd,0.41,,12.54
+tab:transfer,631,(c) YOLOv10s,,NA-AP_tiny,mean,10.54,0.81,
+tab:transfer,631,(c) YOLOv10s,,NA-AP_tiny,sd,0.81,,10.54
+tab:transfer,631,(c) YOLOv10s,DRR,DRR,mean,0.745,0.059,
+tab:transfer,631,(c) YOLOv10s,DRR,DRR,sd,0.059,,0.745
+tab:transfer,631,(c) YOLOv10s,Tiny AP_50,Tiny AP_50,mean,28.49,1.55,
+tab:transfer,631,(c) YOLOv10s,Tiny AP_50,Tiny AP_50,sd,1.55,,28.49
+tab:transfer,632,(c) YOLO11s,mAP_50,mAP_50,mean,34.38,1.98,
+tab:transfer,632,(c) YOLO11s,mAP_50,mAP_50,sd,1.98,,34.38
+tab:transfer,632,(c) YOLO11s,mAP_50:95,mAP_50:95,mean,12.22,0.55,
+tab:transfer,632,(c) YOLO11s,mAP_50:95,mAP_50:95,sd,0.55,,12.22
+tab:transfer,632,(c) YOLO11s,,NA-AP_tiny,mean,10.71,1.20,
+tab:transfer,632,(c) YOLO11s,,NA-AP_tiny,sd,1.20,,10.71
+tab:transfer,632,(c) YOLO11s,DRR,DRR,mean,0.868,0.085,
+tab:transfer,632,(c) YOLO11s,DRR,DRR,sd,0.085,,0.868
+tab:transfer,632,(c) YOLO11s,Tiny AP_50,Tiny AP_50,mean,28.00,2.51,
+tab:transfer,632,(c) YOLO11s,Tiny AP_50,Tiny AP_50,sd,2.51,,28.00
+tab:transfer,633,(c) YOLO12s,mAP_50,mAP_50,mean,37.82,0.40,
+tab:transfer,633,(c) YOLO12s,mAP_50,mAP_50,sd,0.40,,37.82
+tab:transfer,633,(c) YOLO12s,mAP_50:95,mAP_50:95,mean,13.29,0.11,
+tab:transfer,633,(c) YOLO12s,mAP_50:95,mAP_50:95,sd,0.11,,13.29
+tab:transfer,633,(c) YOLO12s,,NA-AP_tiny,mean,12.37,0.50,
+tab:transfer,633,(c) YOLO12s,,NA-AP_tiny,sd,0.50,,12.37
+tab:transfer,633,(c) YOLO12s,DRR,DRR,mean,0.749,0.031,
+tab:transfer,633,(c) YOLO12s,DRR,DRR,sd,0.031,,0.749
+tab:transfer,633,(c) YOLO12s,Tiny AP_50,Tiny AP_50,mean,31.00,1.15,
+tab:transfer,633,(c) YOLO12s,Tiny AP_50,Tiny AP_50,sd,1.15,,31.00
+tab:transfer,634,(c) YOLO26s,mAP_50,mAP_50,mean,37.35,1.43,
+tab:transfer,634,(c) YOLO26s,mAP_50,mAP_50,sd,1.43,,37.35
+tab:transfer,634,(c) YOLO26s,mAP_50:95,mAP_50:95,mean,13.22,0.58,
+tab:transfer,634,(c) YOLO26s,mAP_50:95,mAP_50:95,sd,0.58,,13.22
+tab:transfer,634,(c) YOLO26s,,NA-AP_tiny,mean,11.97,0.92,
+tab:transfer,634,(c) YOLO26s,,NA-AP_tiny,sd,0.92,,11.97
+tab:transfer,634,(c) YOLO26s,DRR,DRR,mean,0.814,0.028,
+tab:transfer,634,(c) YOLO26s,DRR,DRR,sd,0.028,,0.814
+tab:transfer,634,(c) YOLO26s,Tiny AP_50,Tiny AP_50,mean,30.43,1.49,
+tab:transfer,634,(c) YOLO26s,Tiny AP_50,Tiny AP_50,sd,1.49,,30.43
+tab:transfer,636,(c) RT-DETR-l,mAP_50,mAP_50,mean,31.83,0.31,
+tab:transfer,636,(c) RT-DETR-l,mAP_50,mAP_50,sd,0.31,,31.83
+tab:transfer,636,(c) RT-DETR-l,mAP_50:95,mAP_50:95,mean,10.96,0.11,
+tab:transfer,636,(c) RT-DETR-l,mAP_50:95,mAP_50:95,sd,0.11,,10.96
+tab:transfer,636,(c) RT-DETR-l,,NA-AP_tiny,mean,6.40,0.20,
+tab:transfer,636,(c) RT-DETR-l,,NA-AP_tiny,sd,0.20,,6.40
+tab:transfer,636,(c) RT-DETR-l,DRR,DRR,mean,0.521,0.052,
+tab:transfer,636,(c) RT-DETR-l,DRR,DRR,sd,0.052,,0.521
+tab:transfer,636,(c) RT-DETR-l,Tiny AP_50,Tiny AP_50,mean,22.54,0.47,
+tab:transfer,636,(c) RT-DETR-l,Tiny AP_50,Tiny AP_50,sd,0.47,,22.54
+tab:transfer,637,(c) TPH-YOLOv5,mAP_50,mAP_50,mean,37.40,1.69,
+tab:transfer,637,(c) TPH-YOLOv5,mAP_50,mAP_50,sd,1.69,,37.40
+tab:transfer,637,(c) TPH-YOLOv5,mAP_50:95,mAP_50:95,mean,13.92,0.57,
+tab:transfer,637,(c) TPH-YOLOv5,mAP_50:95,mAP_50:95,sd,0.57,,13.92
+tab:transfer,637,(c) TPH-YOLOv5,,NA-AP_tiny,mean,13.76,1.08,
+tab:transfer,637,(c) TPH-YOLOv5,,NA-AP_tiny,sd,1.08,,13.76
+tab:transfer,637,(c) TPH-YOLOv5,DRR,DRR,mean,0.874,0.044,
+tab:transfer,637,(c) TPH-YOLOv5,DRR,DRR,sd,0.044,,0.874
+tab:transfer,637,(c) TPH-YOLOv5,Tiny AP_50,Tiny AP_50,mean,30.96,1.72,
+tab:transfer,637,(c) TPH-YOLOv5,Tiny AP_50,Tiny AP_50,sd,1.72,,30.96
+tab:transfer,638,(c) ESOD,mAP_50,mAP_50,mean,34.39,0.58,
+tab:transfer,638,(c) ESOD,mAP_50,mAP_50,sd,0.58,,34.39
+tab:transfer,638,(c) ESOD,mAP_50:95,mAP_50:95,mean,12.80,0.20,
+tab:transfer,638,(c) ESOD,mAP_50:95,mAP_50:95,sd,0.20,,12.80
+tab:transfer,638,(c) ESOD,,NA-AP_tiny,mean,10.07,0.33,
+tab:transfer,638,(c) ESOD,,NA-AP_tiny,sd,0.33,,10.07
+tab:transfer,638,(c) ESOD,DRR,DRR,mean,0.625,0.008,
+tab:transfer,638,(c) ESOD,DRR,DRR,sd,0.008,,0.625
+tab:transfer,638,(c) ESOD,Tiny AP_50,Tiny AP_50,mean,26.92,0.75,
+tab:transfer,638,(c) ESOD,Tiny AP_50,Tiny AP_50,sd,0.75,,26.92
+tab:transfer,640,(c) OWS-YOLO,mAP_50,mAP_50,mean,40.76,2.46,
+tab:transfer,640,(c) OWS-YOLO,mAP_50,mAP_50,sd,2.46,,40.76
+tab:transfer,640,(c) OWS-YOLO,mAP_50:95,mAP_50:95,mean,14.82,0.84,
+tab:transfer,640,(c) OWS-YOLO,mAP_50:95,mAP_50:95,sd,0.84,,14.82
+tab:transfer,640,(c) OWS-YOLO,,NA-AP_tiny,mean,15.60,2.16,
+tab:transfer,640,(c) OWS-YOLO,,NA-AP_tiny,sd,2.16,,15.60
+tab:transfer,640,(c) OWS-YOLO,DRR,DRR,mean,0.972,0.029,
+tab:transfer,640,(c) OWS-YOLO,DRR,DRR,sd,0.029,,0.972
+tab:transfer,640,(c) OWS-YOLO,Tiny AP_50,Tiny AP_50,mean,35.19,3.25,
+tab:transfer,640,(c) OWS-YOLO,Tiny AP_50,Tiny AP_50,sd,3.25,,35.19
+tab:transfer,643,(c) YOLO26s [ft],mAP_50,mAP_50,mean,53.96,0.30,
+tab:transfer,643,(c) YOLO26s [ft],mAP_50,mAP_50,sd,0.30,,53.96
+tab:transfer,643,(c) YOLO26s [ft],mAP_50:95,mAP_50:95,mean,20.34,0.36,
+tab:transfer,643,(c) YOLO26s [ft],mAP_50:95,mAP_50:95,sd,0.36,,20.34
+tab:transfer,643,(c) YOLO26s [ft],,NA-AP_tiny,mean,23.57,0.50,
+tab:transfer,643,(c) YOLO26s [ft],,NA-AP_tiny,sd,0.50,,23.57
+tab:transfer,643,(c) YOLO26s [ft],Tiny AP_50,Tiny AP_50,mean,48.69,0.61,
+tab:transfer,643,(c) YOLO26s [ft],Tiny AP_50,Tiny AP_50,sd,0.61,,48.69
+tab:transfer,644,(c) OWS-YOLO [ft],mAP_50,mAP_50,mean,56.37,0.46,
+tab:transfer,644,(c) OWS-YOLO [ft],mAP_50,mAP_50,sd,0.46,,56.37
+tab:transfer,644,(c) OWS-YOLO [ft],mAP_50:95,mAP_50:95,mean,22.02,0.18,
+tab:transfer,644,(c) OWS-YOLO [ft],mAP_50:95,mAP_50:95,sd,0.18,,22.02
+tab:transfer,644,(c) OWS-YOLO [ft],,NA-AP_tiny,mean,28.63,0.46,
+tab:transfer,644,(c) OWS-YOLO [ft],,NA-AP_tiny,sd,0.46,,28.63
+tab:transfer,644,(c) OWS-YOLO [ft],Tiny AP_50,Tiny AP_50,mean,52.39,0.67,
+tab:transfer,644,(c) OWS-YOLO [ft],Tiny AP_50,Tiny AP_50,sd,0.67,,52.39
+tab:latency_retest,685,OWS-YOLO (Triton),bs1 mean,bs1 mean,value,8.25,,
+tab:latency_retest,685,OWS-YOLO (Triton),bs1 mean,bs1 mean,value,8.21,,
+tab:latency_retest,685,OWS-YOLO (Triton),bs1 p99,bs1 p99,value,9.46,,
+tab:latency_retest,685,OWS-YOLO (Triton),bs8,bs8,value,2.26,,
+tab:latency_retest,685,OWS-YOLO (Triton),bs8,bs8,value,2.20,,
+tab:latency_retest,685,OWS-YOLO (Triton),bs32,bs32,value,2.44,,
+tab:latency_retest,685,OWS-YOLO (Triton),bs32,bs32,value,2.44,,
+tab:latency_retest,686,OWS-YOLO (PyTorch),bs1 mean,bs1 mean,value,8.42,,
+tab:latency_retest,686,OWS-YOLO (PyTorch),bs1 mean,bs1 mean,value,8.48,,
+tab:latency_retest,686,OWS-YOLO (PyTorch),bs1 p99,bs1 p99,value,9.94,,
+tab:latency_retest,686,OWS-YOLO (PyTorch),bs8,bs8,value,2.23,,
+tab:latency_retest,686,OWS-YOLO (PyTorch),bs8,bs8,value,2.22,,
+tab:latency_retest,686,OWS-YOLO (PyTorch),bs32,bs32,value,2.44,,
+tab:latency_retest,686,OWS-YOLO (PyTorch),bs32,bs32,value,2.44,,
+tab:latency_retest,687,OWS-YOLO (original),bs1 mean,bs1 mean,value,9.02,,
+tab:latency_retest,687,OWS-YOLO (original),bs1 mean,bs1 mean,value,9.05,,
+tab:latency_retest,687,OWS-YOLO (original),bs1 p99,bs1 p99,value,10.50,,
+tab:latency_retest,687,OWS-YOLO (original),bs8,bs8,value,2.24,,
+tab:latency_retest,687,OWS-YOLO (original),bs8,bs8,value,2.23,,
+tab:latency_retest,687,OWS-YOLO (original),bs32,bs32,value,2.44,,
+tab:latency_retest,687,OWS-YOLO (original),bs32,bs32,value,2.46,,
+tab:latency_retest,688,Same-width dense,bs1 mean,bs1 mean,value,8.10,,
+tab:latency_retest,688,Same-width dense,bs1 mean,bs1 mean,value,7.88,,
+tab:latency_retest,688,Same-width dense,bs1 p99,bs1 p99,value,8.80,,
+tab:latency_retest,688,Same-width dense,bs8,bs8,value,2.76,,
+tab:latency_retest,688,Same-width dense,bs8,bs8,value,2.75,,
+tab:latency_retest,688,Same-width dense,bs32,bs32,value,3.16,,
+tab:latency_retest,688,Same-width dense,bs32,bs32,value,3.15,,
+tab:latency_retest,689,YOLO26s,bs1 mean,bs1 mean,value,9.08,,
+tab:latency_retest,689,YOLO26s,bs1 mean,bs1 mean,value,8.86,,
+tab:latency_retest,689,YOLO26s,bs1 p99,bs1 p99,value,10.32,,
+tab:latency_retest,689,YOLO26s,bs8,bs8,value,1.97,,
+tab:latency_retest,689,YOLO26s,bs8,bs8,value,1.96,,
+tab:latency_retest,689,YOLO26s,bs32,bs32,value,1.97,,
+tab:latency_retest,689,YOLO26s,bs32,bs32,value,1.97,,
+tab:latency_retest,690,FBRT-YOLO-S,bs1 mean,bs1 mean,value,6.53,,
+tab:latency_retest,690,FBRT-YOLO-S,bs1 mean,bs1 mean,value,6.57,,
+tab:latency_retest,690,FBRT-YOLO-S,bs1 p99,bs1 p99,value,7.27,,
+tab:latency_retest,690,FBRT-YOLO-S,bs8,bs8,value,2.04,,
+tab:latency_retest,690,FBRT-YOLO-S,bs8,bs8,value,2.00,,
+tab:latency_retest,690,FBRT-YOLO-S,bs32,bs32,value,2.27,,
+tab:latency_retest,690,FBRT-YOLO-S,bs32,bs32,value,2.27,,
+tab:budget_latency,701,Fixed r=0.25,Mean,Mean,value,142.36,,
+tab:budget_latency,701,Fixed r=0.25,p95,p95,value,154.41,,
+tab:budget_latency,701,Fixed r=0.25,p99,p99,value,160.54,,
+tab:budget_latency,702,Per-image,Mean,Mean,value,127.90,,
+tab:budget_latency,702,Per-image,p95,p95,value,150.25,,
+tab:budget_latency,702,Per-image,p99,p99,value,158.73,,
+tab:budget_latency,703,"Per-image, cap 0.25",Mean,Mean,value,126.99,,
+tab:budget_latency,703,"Per-image, cap 0.25",p95,p95,value,144.01,,
+tab:budget_latency,703,"Per-image, cap 0.25",p99,p99,value,156.66,,
+tab:budget_latency,704,Fixed r=1,Mean,Mean,value,298.93,,
+tab:budget_latency,704,Fixed r=1,p95,p95,value,323.77,,
+tab:budget_latency,704,Fixed r=1,p99,p99,value,334.15,,
+tab:budget_latency,705,Same-width dense,Mean,Mean,value,191.56,,
+tab:budget_latency,705,Same-width dense,p95,p95,value,210.80,,
+tab:budget_latency,705,Same-width dense,p99,p99,value,220.98,,
+tab:budget_latency,706,"Dense P_2, no P_5",Mean,Mean,value,155.20,,
+tab:budget_latency,706,"Dense P_2, no P_5",p95,p95,value,169.44,,
+tab:budget_latency,706,"Dense P_2, no P_5",p99,p99,value,175.38,,
+tab:budget_latency,707,YOLO26s,Mean,Mean,value,108.76,,
+tab:budget_latency,707,YOLO26s,p95,p95,value,118.04,,
+tab:budget_latency,707,YOLO26s,p99,p99,value,122.69,,
+tab:plugin,741,YOLOv8s,Params (M),Params (M),value,11.13,,
+tab:plugin,741,YOLOv8s,GFLOPs,GFLOPs,value,28.45,,
+tab:plugin,741,YOLOv8s,mAP_50,mAP_50,value,31.68,,
+tab:plugin,741,YOLOv8s,mAP_50:95,mAP_50:95,value,17.90,,
+tab:plugin,741,YOLOv8s,AP_s,AP_s,value,8.79,,
+tab:plugin,741,YOLOv8s,,NA-AP_tiny,value,5.21,,
+tab:plugin,741,YOLOv8s,DRR,DRR,value,0.351,,
+tab:plugin,742,YOLOv8s + OSHP,Params (M),Params (M),value,11.25,,
+tab:plugin,742,YOLOv8s + OSHP,GFLOPs,GFLOPs,value,30.82,,
+tab:plugin,742,YOLOv8s + OSHP,mAP_50,mAP_50,value,33.58,,
+tab:plugin,742,YOLOv8s + OSHP,mAP_50:95,mAP_50:95,value,19.06,,
+tab:plugin,742,YOLOv8s + OSHP,AP_s,AP_s,value,10.05,,
+tab:plugin,742,YOLOv8s + OSHP,,NA-AP_tiny,value,7.23,,
+tab:plugin,742,YOLOv8s + OSHP,DRR,DRR,value,0.412,,
+tab:plugin,744,YOLO11s,Params (M),Params (M),value,9.42,,
+tab:plugin,744,YOLO11s,GFLOPs,GFLOPs,value,21.44,,
+tab:plugin,744,YOLO11s,mAP_50,mAP_50,value,31.73,,
+tab:plugin,744,YOLO11s,mAP_50:95,mAP_50:95,value,17.90,,
+tab:plugin,744,YOLO11s,AP_s,AP_s,value,9.02,,
+tab:plugin,744,YOLO11s,,NA-AP_tiny,value,5.39,,
+tab:plugin,744,YOLO11s,DRR,DRR,value,0.344,,
+tab:plugin,745,YOLO11s + OSHP,Params (M),Params (M),value,9.54,,
+tab:plugin,745,YOLO11s + OSHP,GFLOPs,GFLOPs,value,23.89,,
+tab:plugin,745,YOLO11s + OSHP,mAP_50,mAP_50,value,34.04,,
+tab:plugin,745,YOLO11s + OSHP,mAP_50:95,mAP_50:95,value,19.28,,
+tab:plugin,745,YOLO11s + OSHP,AP_s,AP_s,value,10.38,,
+tab:plugin,745,YOLO11s + OSHP,,NA-AP_tiny,value,7.32,,
+tab:plugin,745,YOLO11s + OSHP,DRR,DRR,value,0.404,,
+tab:plugin,747,YOLO26s,Params (M),Params (M),value,9.47,,
+tab:plugin,747,YOLO26s,GFLOPs,GFLOPs,value,20.78,,
+tab:plugin,747,YOLO26s,mAP_50,mAP_50,value,32.31,,
+tab:plugin,747,YOLO26s,mAP_50:95,mAP_50:95,value,18.13,,
+tab:plugin,747,YOLO26s,AP_s,AP_s,value,9.77,,
+tab:plugin,747,YOLO26s,,NA-AP_tiny,value,6.47,,
+tab:plugin,747,YOLO26s,DRR,DRR,value,0.397,,
+tab:plugin,748,YOLO26s + OSHP,Params (M),Params (M),value,9.53,,
+tab:plugin,748,YOLO26s + OSHP,GFLOPs,GFLOPs,value,21.91,,
+tab:plugin,748,YOLO26s + OSHP,mAP_50,mAP_50,value,33.71,,
+tab:plugin,748,YOLO26s + OSHP,mAP_50:95,mAP_50:95,value,18.90,,
+tab:plugin,748,YOLO26s + OSHP,AP_s,AP_s,value,10.39,,
+tab:plugin,748,YOLO26s + OSHP,,NA-AP_tiny,value,7.49,,
+tab:plugin,748,YOLO26s + OSHP,DRR,DRR,value,0.419,,
+tab:plugin,749,YOLO26s + dense P_2,Params (M),Params (M),value,9.41,,
+tab:plugin,749,YOLO26s + dense P_2,GFLOPs,GFLOPs,value,24.35,,
+tab:plugin,749,YOLO26s + dense P_2,mAP_50,mAP_50,value,34.12,,
+tab:plugin,749,YOLO26s + dense P_2,mAP_50:95,mAP_50:95,value,19.08,,
+tab:plugin,749,YOLO26s + dense P_2,AP_s,AP_s,value,10.50,,
+tab:plugin,749,YOLO26s + dense P_2,,NA-AP_tiny,value,7.61,,
+tab:plugin,749,YOLO26s + dense P_2,DRR,DRR,value,0.417,,
+tab:ablation,759,YOLO26s,Params (M),Params (M),value,9.47,,
+tab:ablation,759,YOLO26s,GFLOPs,GFLOPs,value,20.78,,
+tab:ablation,759,YOLO26s,mAP_50,mAP_50,value,32.31,,
+tab:ablation,759,YOLO26s,mAP_50:95,mAP_50:95,value,18.13,,
+tab:ablation,759,YOLO26s,AP_s,AP_s,value,9.77,,
+tab:ablation,759,YOLO26s,,NA-AP_tiny,value,6.47,,
+tab:ablation,759,YOLO26s,DRR,DRR,value,0.397,,
+tab:ablation,761,"Dense P_2, no P_5",Params (M),Params (M),value,2.59,,
+tab:ablation,761,"Dense P_2, no P_5",GFLOPs,GFLOPs,value,19.49,,
+tab:ablation,761,"Dense P_2, no P_5",mAP_50,mAP_50,value,35.14,,
+tab:ablation,761,"Dense P_2, no P_5",mAP_50:95,mAP_50:95,value,19.74,,
+tab:ablation,761,"Dense P_2, no P_5",AP_s,AP_s,value,11.05,,
+tab:ablation,761,"Dense P_2, no P_5",,NA-AP_tiny,value,7.98,,
+tab:ablation,761,"Dense P_2, no P_5",DRR,DRR,value,0.436,,
+tab:ablation,762,"OSHP, no P_5",Params (M),Params (M),value,2.58,,
+tab:ablation,762,"OSHP, no P_5",GFLOPs,GFLOPs,value,16.94,,
+tab:ablation,762,"OSHP, no P_5",mAP_50,mAP_50,value,34.74,,
+tab:ablation,762,"OSHP, no P_5",mAP_50:95,mAP_50:95,value,19.65,,
+tab:ablation,762,"OSHP, no P_5",AP_s,AP_s,value,10.63,,
+tab:ablation,762,"OSHP, no P_5",,NA-AP_tiny,value,7.35,,
+tab:ablation,762,"OSHP, no P_5",DRR,DRR,value,0.417,,
+tab:ablation,764,Random windows,Params (M),Params (M),value,2.77,,
+tab:ablation,764,Random windows,GFLOPs,GFLOPs,value,20.60,,
+tab:ablation,764,Random windows,mAP_50,mAP_50,value,33.74,,
+tab:ablation,764,Random windows,mAP_50:95,mAP_50:95,value,19.11,,
+tab:ablation,764,Random windows,AP_s,AP_s,value,10.01,,
+tab:ablation,764,Random windows,,NA-AP_tiny,value,6.37,,
+tab:ablation,764,Random windows,DRR,DRR,value,0.389,,
+tab:ablation,765,OWS-YOLO,Params (M),Params (M),value,2.77,,
+tab:ablation,765,OWS-YOLO,GFLOPs,GFLOPs,value,20.60,,
+tab:ablation,765,OWS-YOLO,mAP_50,mAP_50,value,36.32,,
+tab:ablation,765,OWS-YOLO,mAP_50:95,mAP_50:95,value,20.63,,
+tab:ablation,765,OWS-YOLO,AP_s,AP_s,value,11.92,,
+tab:ablation,765,OWS-YOLO,,NA-AP_tiny,value,9.24,,
+tab:ablation,765,OWS-YOLO,DRR,DRR,value,0.457,,
+tab:capacity,784,YOLO26s,GFLOPs,GFLOPs,value,20.78,,
+tab:capacity,784,YOLO26s,mAP_50:95,mAP_50:95,mean,18.38,0.11,
+tab:capacity,784,YOLO26s,mAP_50:95,mAP_50:95,sd,0.11,,18.38
+tab:capacity,784,YOLO26s,,NA-AP_tiny,mean,6.45,0.42,
+tab:capacity,784,YOLO26s,,NA-AP_tiny,sd,0.42,,6.45
+tab:capacity,784,YOLO26s,DRR,DRR,mean,0.397,0.009,
+tab:capacity,784,YOLO26s,DRR,DRR,sd,0.009,,0.397
+tab:capacity,785,FBRT-YOLO-S,GFLOPs,GFLOPs,value,22.85,,
+tab:capacity,785,FBRT-YOLO-S,mAP_50:95,mAP_50:95,mean,18.24,0.15,
+tab:capacity,785,FBRT-YOLO-S,mAP_50:95,mAP_50:95,sd,0.15,,18.24
+tab:capacity,785,FBRT-YOLO-S,,NA-AP_tiny,mean,5.31,0.26,
+tab:capacity,785,FBRT-YOLO-S,,NA-AP_tiny,sd,0.26,,5.31
+tab:capacity,785,FBRT-YOLO-S,DRR,DRR,mean,0.381,0.006,
+tab:capacity,785,FBRT-YOLO-S,DRR,DRR,sd,0.006,,0.381
+tab:capacity,786,Same-width dense,GFLOPs,GFLOPs,value,28.03,,
+tab:capacity,786,Same-width dense,mAP_50:95,mAP_50:95,mean,21.04,0.13,
+tab:capacity,786,Same-width dense,mAP_50:95,mAP_50:95,sd,0.13,,21.04
+tab:capacity,786,Same-width dense,,NA-AP_tiny,mean,9.12,0.26,
+tab:capacity,786,Same-width dense,,NA-AP_tiny,sd,0.26,,9.12
+tab:capacity,786,Same-width dense,DRR,DRR,mean,0.464,0.011,
+tab:capacity,786,Same-width dense,DRR,DRR,sd,0.011,,0.464
+tab:capacity,787,"Equal-GFLOPs dense, C_w=72",GFLOPs,GFLOPs,value,20.15,,
+tab:capacity,787,"Equal-GFLOPs dense, C_w=72",mAP_50:95,mAP_50:95,mean,20.19,0.16,
+tab:capacity,787,"Equal-GFLOPs dense, C_w=72",mAP_50:95,mAP_50:95,sd,0.16,,20.19
+tab:capacity,787,"Equal-GFLOPs dense, C_w=72",,NA-AP_tiny,mean,8.07,0.11,
+tab:capacity,787,"Equal-GFLOPs dense, C_w=72",,NA-AP_tiny,sd,0.11,,8.07
+tab:capacity,787,"Equal-GFLOPs dense, C_w=72",DRR,DRR,mean,0.435,0.007,
+tab:capacity,787,"Equal-GFLOPs dense, C_w=72",DRR,DRR,sd,0.007,,0.435
+tab:capacity,788,"Equal-GFLOPs dense, C_w=76",GFLOPs,GFLOPs,value,20.59,,
+tab:capacity,788,"Equal-GFLOPs dense, C_w=76",mAP_50:95,mAP_50:95,mean,20.29,0.12,
+tab:capacity,788,"Equal-GFLOPs dense, C_w=76",mAP_50:95,mAP_50:95,sd,0.12,,20.29
+tab:capacity,788,"Equal-GFLOPs dense, C_w=76",,NA-AP_tiny,mean,7.89,0.16,
+tab:capacity,788,"Equal-GFLOPs dense, C_w=76",,NA-AP_tiny,sd,0.16,,7.89
+tab:capacity,788,"Equal-GFLOPs dense, C_w=76",DRR,DRR,mean,0.431,0.007,
+tab:capacity,788,"Equal-GFLOPs dense, C_w=76",DRR,DRR,sd,0.007,,0.431
+tab:capacity,789,"Equal-GFLOPs dense, C_w=82",GFLOPs,GFLOPs,value,21.16,,
+tab:capacity,789,"Equal-GFLOPs dense, C_w=82",mAP_50:95,mAP_50:95,mean,20.32,0.24,
+tab:capacity,789,"Equal-GFLOPs dense, C_w=82",mAP_50:95,mAP_50:95,sd,0.24,,20.32
+tab:capacity,789,"Equal-GFLOPs dense, C_w=82",,NA-AP_tiny,mean,8.35,0.50,
+tab:capacity,789,"Equal-GFLOPs dense, C_w=82",,NA-AP_tiny,sd,0.50,,8.35
+tab:capacity,789,"Equal-GFLOPs dense, C_w=82",DRR,DRR,mean,0.432,0.011,
+tab:capacity,789,"Equal-GFLOPs dense, C_w=82",DRR,DRR,sd,0.011,,0.432
+tab:capacity,790,OWS-YOLO (occupancy / occupancy),GFLOPs,GFLOPs,value,20.60,,
+tab:capacity,790,OWS-YOLO (occupancy / occupancy),mAP_50:95,mAP_50:95,mean,20.87,0.19,
+tab:capacity,790,OWS-YOLO (occupancy / occupancy),mAP_50:95,mAP_50:95,sd,0.19,,20.87
+tab:capacity,790,OWS-YOLO (occupancy / occupancy),,NA-AP_tiny,mean,9.23,0.34,
+tab:capacity,790,OWS-YOLO (occupancy / occupancy),,NA-AP_tiny,sd,0.34,,9.23
+tab:capacity,790,OWS-YOLO (occupancy / occupancy),DRR,DRR,mean,0.457,0.001,
+tab:capacity,790,OWS-YOLO (occupancy / occupancy),DRR,DRR,sd,0.001,,0.457
+tab:capacity,790,OWS-YOLO (occupancy / occupancy),Recall (\%),Recall (\%),value,89.1,,
+tab:selectors,793,occupancy / random,GFLOPs,GFLOPs,value,20.60,,
+tab:selectors,793,occupancy / random,mAP_50:95,mAP_50:95,mean,18.84,0.21,
+tab:selectors,793,occupancy / random,mAP_50:95,mAP_50:95,sd,0.21,,18.84
+tab:selectors,793,occupancy / random,,NA-AP_tiny,mean,5.76,0.15,
+tab:selectors,793,occupancy / random,,NA-AP_tiny,sd,0.15,,5.76
+tab:selectors,793,occupancy / random,Recall (\%),Recall (\%),value,25.1,,
+tab:selectors,794,random / occupancy,GFLOPs,GFLOPs,value,20.60,,
+tab:selectors,794,random / occupancy,mAP_50:95,mAP_50:95,mean,19.95,0.09,
+tab:selectors,794,random / occupancy,mAP_50:95,mAP_50:95,sd,0.09,,19.95
+tab:selectors,794,random / occupancy,,NA-AP_tiny,mean,7.67,0.16,
+tab:selectors,794,random / occupancy,,NA-AP_tiny,sd,0.16,,7.67
+tab:selectors,794,random / occupancy,Recall (\%),Recall (\%),value,88.9,,
+tab:selectors,795,random / random,GFLOPs,GFLOPs,value,20.60,,
+tab:selectors,795,random / random,mAP_50:95,mAP_50:95,mean,19.37,0.10,
+tab:selectors,795,random / random,mAP_50:95,mAP_50:95,sd,0.10,,19.37
+tab:selectors,795,random / random,,NA-AP_tiny,mean,6.26,0.19,
+tab:selectors,795,random / random,,NA-AP_tiny,sd,0.19,,6.26
+tab:selectors,795,random / random,Recall (\%),Recall (\%),value,25.1,,
+tab:selectors,796,occupancy / P_3 scores,GFLOPs,GFLOPs,value,20.60,,
+tab:selectors,796,occupancy / P_3 scores,mAP_50:95,mAP_50:95,mean,20.83,0.19,
+tab:selectors,796,occupancy / P_3 scores,mAP_50:95,mAP_50:95,sd,0.19,,20.83
+tab:selectors,796,occupancy / P_3 scores,,NA-AP_tiny,mean,9.17,0.34,
+tab:selectors,796,occupancy / P_3 scores,,NA-AP_tiny,sd,0.34,,9.17
+tab:selectors,796,occupancy / P_3 scores,Recall (\%),Recall (\%),value,83.2,,
+tab:selectors,797,occupancy / GT occupancy,GFLOPs,GFLOPs,value,20.60,,
+tab:selectors,797,occupancy / GT occupancy,mAP_50:95,mAP_50:95,mean,20.90,0.18,
+tab:selectors,797,occupancy / GT occupancy,mAP_50:95,mAP_50:95,sd,0.18,,20.90
+tab:selectors,797,occupancy / GT occupancy,,NA-AP_tiny,mean,9.25,0.34,
+tab:selectors,797,occupancy / GT occupancy,,NA-AP_tiny,sd,0.34,,9.25
+tab:selectors,797,occupancy / GT occupancy,Recall (\%),Recall (\%),value,95.6,,
+tab:bootstrap,824,VisDrone | YOLO26s,mAP_50:95,Delta mAP_50:95,value,+2.49,,
+tab:bootstrap,824,VisDrone | YOLO26s,95\% interval,95\% interval,value,+2.11,,
+tab:bootstrap,824,VisDrone | YOLO26s,95\% interval,95\% interval,value,+2.88,,
+tab:bootstrap,824,VisDrone | YOLO26s,,Delta NA-AP_tiny,value,+2.78,,
+tab:bootstrap,824,VisDrone | YOLO26s,95\% interval,95\% interval,value,+1.91,,
+tab:bootstrap,824,VisDrone | YOLO26s,95\% interval,95\% interval,value,+3.76,,
+tab:bootstrap,825,"VisDrone | Random training, occupancy inference",mAP_50:95,Delta mAP_50:95,value,+0.92,,
+tab:bootstrap,825,"VisDrone | Random training, occupancy inference",95\% interval,95\% interval,value,+0.60,,
+tab:bootstrap,825,"VisDrone | Random training, occupancy inference",95\% interval,95\% interval,value,+1.24,,
+tab:bootstrap,825,"VisDrone | Random training, occupancy inference",,Delta NA-AP_tiny,value,+1.56,,
+tab:bootstrap,825,"VisDrone | Random training, occupancy inference",95\% interval,95\% interval,value,+0.89,,
+tab:bootstrap,825,"VisDrone | Random training, occupancy inference",95\% interval,95\% interval,value,+2.34,,
+tab:bootstrap,826,"VisDrone | Dense P_2, no P_5",mAP_50:95,Delta mAP_50:95,value,+0.88,,
+tab:bootstrap,826,"VisDrone | Dense P_2, no P_5",95\% interval,95\% interval,value,+0.60,,
+tab:bootstrap,826,"VisDrone | Dense P_2, no P_5",95\% interval,95\% interval,value,+1.18,,
+tab:bootstrap,826,"VisDrone | Dense P_2, no P_5",,Delta NA-AP_tiny,value,+1.27,,
+tab:bootstrap,826,"VisDrone | Dense P_2, no P_5",95\% interval,95\% interval,value,+0.43,,
+tab:bootstrap,826,"VisDrone | Dense P_2, no P_5",95\% interval,95\% interval,value,+2.15,,
+tab:bootstrap,827,VisDrone | Same-width dense branch,mAP_50:95,Delta mAP_50:95,value,-0.17,,
+tab:bootstrap,827,VisDrone | Same-width dense branch,95\% interval,95\% interval,value,-0.49,,
+tab:bootstrap,827,VisDrone | Same-width dense branch,95\% interval,95\% interval,value,+0.13,,
+tab:bootstrap,827,VisDrone | Same-width dense branch,,Delta NA-AP_tiny,value,+0.11,,
+tab:bootstrap,827,VisDrone | Same-width dense branch,95\% interval,95\% interval,value,-0.53,,
+tab:bootstrap,827,VisDrone | Same-width dense branch,95\% interval,95\% interval,value,+0.85,,
+tab:bootstrap,828,AI-TOD-v2 | YOLO26s,mAP_50:95,Delta mAP_50:95,value,-0.30,,
+tab:bootstrap,828,AI-TOD-v2 | YOLO26s,95\% interval,95\% interval,value,-1.02,,
+tab:bootstrap,828,AI-TOD-v2 | YOLO26s,95\% interval,95\% interval,value,+0.33,,
+tab:bootstrap,828,AI-TOD-v2 | YOLO26s,,Delta NA-AP_tiny,value,+0.07,,
+tab:bootstrap,828,AI-TOD-v2 | YOLO26s,95\% interval,95\% interval,value,-1.20,,
+tab:bootstrap,828,AI-TOD-v2 | YOLO26s,95\% interval,95\% interval,value,+1.33,,
+tab:bootstrap,829,TT100K-45 | YOLO26s,mAP_50:95,Delta mAP_50:95,value,+2.23,,
+tab:bootstrap,829,TT100K-45 | YOLO26s,95\% interval,95\% interval,value,+1.36,,
+tab:bootstrap,829,TT100K-45 | YOLO26s,95\% interval,95\% interval,value,+3.15,,
+tab:bootstrap,829,TT100K-45 | YOLO26s,,Delta NA-AP_tiny,value,+0.46,,
+tab:bootstrap,829,TT100K-45 | YOLO26s,95\% interval,95\% interval,value,-2.74,,
+tab:bootstrap,829,TT100K-45 | YOLO26s,95\% interval,95\% interval,value,+3.93,,
+tab:bootstrap,830,"TT100K-45 | Dense P_2, no P_5",mAP_50:95,Delta mAP_50:95,value,+1.89,,
+tab:bootstrap,830,"TT100K-45 | Dense P_2, no P_5",95\% interval,95\% interval,value,+1.14,,
+tab:bootstrap,830,"TT100K-45 | Dense P_2, no P_5",95\% interval,95\% interval,value,+2.71,,
+tab:bootstrap,830,"TT100K-45 | Dense P_2, no P_5",,Delta NA-AP_tiny,value,+5.86,,
+tab:bootstrap,830,"TT100K-45 | Dense P_2, no P_5",95\% interval,95\% interval,value,+2.85,,
+tab:bootstrap,830,"TT100K-45 | Dense P_2, no P_5",95\% interval,95\% interval,value,+7.98,,
+tab:delta,841,YOLO26s,=0.5,=0.5,value,5.10,,
+tab:delta,841,YOLO26s,=1,=1,value,6.47,,
+tab:delta,841,YOLO26s,=2,=2,value,14.38,,
+tab:delta,842,Random windows,=0.5,=0.5,value,5.00,,
+tab:delta,842,Random windows,=1,=1,value,6.37,,
+tab:delta,842,Random windows,=2,=2,value,14.20,,
+tab:delta,843,"Dense P_2, no P_5",=0.5,=0.5,value,6.07,,
+tab:delta,843,"Dense P_2, no P_5",=1,=1,value,7.98,,
+tab:delta,843,"Dense P_2, no P_5",=2,=2,value,16.16,,
+tab:delta,844,OWS-YOLO,=0.5,=0.5,value,6.73,,
+tab:delta,844,OWS-YOLO,=1,=1,value,9.24,,
+tab:delta,844,OWS-YOLO,=2,=2,value,17.92,,
+tab:drr_check,855,VisDrone | YOLO26s,Original,Original,value,0.397,,
+tab:drr_check,855,VisDrone | YOLO26s,Separate,Separate,value,0.379,,
+tab:drr_check,855,VisDrone | YOLO26s,Tertiles,Tertiles,value,0.401,,
+tab:drr_check,855,VisDrone | YOLO26s,Both,Both,value,0.378,,
+tab:drr_check,856,VisDrone | OWS-YOLO,Original,Original,value,0.457,,
+tab:drr_check,856,VisDrone | OWS-YOLO,Separate,Separate,value,0.438,,
+tab:drr_check,856,VisDrone | OWS-YOLO,Tertiles,Tertiles,value,0.463,,
+tab:drr_check,856,VisDrone | OWS-YOLO,Both,Both,value,0.438,,
+tab:drr_check,857,AI-TOD-v2 | YOLO26s,Original,Original,value,1.042,,
+tab:drr_check,857,AI-TOD-v2 | YOLO26s,Separate,Separate,value,0.927,,
+tab:drr_check,857,AI-TOD-v2 | YOLO26s,Tertiles,Tertiles,value,1.075,,
+tab:drr_check,857,AI-TOD-v2 | YOLO26s,Both,Both,value,0.946,,
+tab:drr_check,858,AI-TOD-v2 | OWS-YOLO,Original,Original,value,1.152,,
+tab:drr_check,858,AI-TOD-v2 | OWS-YOLO,Separate,Separate,value,1.005,,
+tab:drr_check,858,AI-TOD-v2 | OWS-YOLO,Tertiles,Tertiles,value,1.175,,
+tab:drr_check,858,AI-TOD-v2 | OWS-YOLO,Both,Both,value,1.012,,
+tab:window,902,"VisDrone, random",<16 px,<16 px,value,25.2,,
+tab:window,902,"VisDrone, random",vt,vt,value,25.7,,
+tab:window,902,"VisDrone, random",t,t,value,24.9,,
+tab:window,902,"VisDrone, random",s,s,value,25.1,,
+tab:window,902,"VisDrone, random",m,m,value,25.3,,
+tab:window,903,"VisDrone, occupancy",<16 px,<16 px,value,89.1,,
+tab:window,903,"VisDrone, occupancy",vt,vt,value,79.6,,
+tab:window,903,"VisDrone, occupancy",t,t,value,94.5,,
+tab:window,903,"VisDrone, occupancy",s,s,value,96.1,,
+tab:window,903,"VisDrone, occupancy",m,m,value,87.0,,
+tab:window,904,"AI-TOD-v2, occupancy",<16 px,<16 px,value,97.3,,
+tab:window,904,"AI-TOD-v2, occupancy",vt,vt,value,96.6,,
+tab:window,904,"AI-TOD-v2, occupancy",t,t,value,97.4,,
+tab:window,904,"AI-TOD-v2, occupancy",s,s,value,96.3,,
+tab:window,904,"AI-TOD-v2, occupancy",m,m,value,86.9,,
+tab:window,905,"TT100K-45, occupancy",<16 px,<16 px,value,99.7,,
+tab:window,905,"TT100K-45, occupancy",vt,vt,value,96.7,,
+tab:window,905,"TT100K-45, occupancy",t,t,value,99.8,,
+tab:window,905,"TT100K-45, occupancy",s,s,value,99.9,,
+tab:window,905,"TT100K-45, occupancy",m,m,value,95.3,,
+tab:budget_levels,917,VisDrone,r=0.05,r=0.05,value,29.81,,
+tab:budget_levels,917,VisDrone,r=0.1,r=0.1,value,38.39,,
+tab:budget_levels,917,VisDrone,r=0.25,r=0.25,value,30.48,,
+tab:budget_levels,917,VisDrone,r=0.5,r=0.5,value,1.32,,
+tab:budget_levels,918,AI-TOD-v2,r=0.05,r=0.05,value,84.41,,
+tab:budget_levels,918,AI-TOD-v2,r=0.1,r=0.1,value,9.01,,
+tab:budget_levels,918,AI-TOD-v2,r=0.25,r=0.25,value,6.05,,
+tab:budget_levels,918,AI-TOD-v2,r=0.5,r=0.5,value,0.53,,
+tab:budget_levels,919,TT100K-45,r=0.05,r=0.05,value,100.00,,
+tab:budget_levels,919,TT100K-45,r=0.1,r=0.1,value,0.00,,
+tab:budget_levels,919,TT100K-45,r=0.25,r=0.25,value,0.00,,
+tab:budget_levels,919,TT100K-45,r=0.5,r=0.5,value,0.00,,
+tab:adaptive,930,VisDrone,Mean r,Mean r,value,0.136,,
+tab:adaptive,930,VisDrone,GFLOPs,GFLOPs,value,20.60,,
+tab:adaptive,930,VisDrone,GFLOPs,GFLOPs,value,18.43,,
+tab:adaptive,930,VisDrone,Saving (\%),Saving (\%),value,10.5,,
+tab:adaptive,930,VisDrone,mAP_50,DeltamAP_50,value,-0.02,,
+tab:adaptive,930,VisDrone,mAP_50:95,DeltamAP_50:95,value,-0.01,,
+tab:adaptive,931,AI-TOD-v2,Mean r,Mean r,value,0.069,,
+tab:adaptive,931,AI-TOD-v2,GFLOPs,GFLOPs,value,33.07,,
+tab:adaptive,931,AI-TOD-v2,GFLOPs,GFLOPs,value,27.70,,
+tab:adaptive,931,AI-TOD-v2,Saving (\%),Saving (\%),value,16.2,,
+tab:adaptive,931,AI-TOD-v2,mAP_50,DeltamAP_50,value,-0.07,,
+tab:adaptive,931,AI-TOD-v2,mAP_50:95,DeltamAP_50:95,value,-0.01,,
+tab:adaptive,932,TT100K-45,Mean r,Mean r,value,0.050,,
+tab:adaptive,932,TT100K-45,GFLOPs,GFLOPs,value,20.76,,
+tab:adaptive,932,TT100K-45,GFLOPs,GFLOPs,value,16.88,,
+tab:adaptive,932,TT100K-45,Saving (\%),Saving (\%),value,18.7,,
+tab:adaptive,932,TT100K-45,mAP_50,DeltamAP_50,value,-0.01,,
+tab:adaptive,932,TT100K-45,mAP_50:95,DeltamAP_50:95,value,0.00,,

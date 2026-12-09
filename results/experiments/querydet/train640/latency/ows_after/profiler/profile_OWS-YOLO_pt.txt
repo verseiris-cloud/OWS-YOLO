@@ -1,0 +1,31 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                           aten::conv2d         2.74%       2.447ms        67.28%      60.115ms      66.060us       0.000us         0.00%      18.559ms      20.394us           910  
+                                      aten::convolution         3.08%       2.756ms        64.54%      57.668ms      63.372us       0.000us         0.00%      18.559ms      20.394us           910  
+                                     aten::_convolution         9.17%       8.196ms        61.46%      54.913ms      60.344us       0.000us         0.00%      18.559ms      20.394us           910  
+                                aten::cudnn_convolution        21.22%      18.965ms        31.87%      28.477ms      34.310us      15.491ms        63.62%      15.508ms      18.684us           830  
+void implicit_convolve_sgemm<float, float, 128, 5, 5...         0.00%       0.000us         0.00%       0.000us       0.000us       4.699ms        19.30%       4.699ms      19.578us           240  
+_5x_cudnn_ampere_scudnn_winograd_128x128_ldg1_ldg4_r...         0.00%       0.000us         0.00%       0.000us       0.000us       2.474ms        10.16%       2.474ms      11.780us           210  
+void precomputed_convolve_sgemm<float, 512, 6, 7, 4,...         0.00%       0.000us         0.00%       0.000us       0.000us       2.386ms         9.80%       2.386ms      21.686us           110  
+void at::native::elementwise_kernel<128, 2, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us       2.289ms         9.40%       2.289ms       2.692us           850  
+                                             aten::add_         7.84%       7.001ms        13.68%      12.225ms      14.729us       2.254ms         9.26%       2.254ms       2.715us           830  
+                                            aten::silu_         5.34%       4.772ms        10.52%       9.404ms      11.903us       1.766ms         7.25%       1.766ms       2.235us           790  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       1.766ms         7.25%       1.766ms       2.235us           790  
+       _5x_cudnn_ampere_scudnn_128x128_relu_small_nn_v1         0.00%       0.000us         0.00%       0.000us       0.000us       1.595ms         6.55%       1.595ms      19.940us            80  
+                                           aten::matmul         0.26%     230.520us         2.67%       2.389ms     119.425us       0.000us         0.00%       1.540ms      76.988us            20  
+                                              aten::bmm         1.93%       1.721ms         2.12%       1.897ms      94.867us       1.540ms         6.32%       1.540ms      76.988us            20  
+                                ampere_sgemm_128x128_tn         0.00%       0.000us         0.00%       0.000us       0.000us       1.362ms         5.59%       1.362ms     136.177us            10  
+_5x_cudnn_ampere_scudnn_winograd_128x128_ldg1_ldg4_r...         0.00%       0.000us         0.00%       0.000us       0.000us       1.285ms         5.28%       1.285ms      14.273us            90  
+        _5x_cudnn_ampere_scudnn_128x64_relu_small_nn_v1         0.00%       0.000us         0.00%       0.000us       0.000us       1.165ms         4.79%       1.165ms      23.302us            50  
+                                              aten::cat         2.57%       2.296ms         3.96%       3.542ms      17.710us     811.281us         3.33%     811.281us       4.056us           200  
+                                aten::_conv_depthwise2d         0.82%     729.549us         2.34%       2.093ms      26.159us     736.403us         3.02%     736.403us       9.205us            80  
+void at::native::(anonymous namespace)::conv_depthwi...         0.00%       0.000us         0.00%       0.000us       0.000us     736.403us         3.02%     736.403us       9.205us            80  
+void at::native::(anonymous namespace)::CatArrayBatc...         0.00%       0.000us         0.00%       0.000us       0.000us     515.247us         2.12%     515.247us       3.435us           150  
+       _5x_cudnn_ampere_scudnn_128x64_relu_medium_nn_v1         0.00%       0.000us         0.00%       0.000us       0.000us     476.233us         1.96%     476.233us      23.812us            20  
+void cudnn::winograd::generateWinogradTilesKernel<0,...         0.00%       0.000us         0.00%       0.000us       0.000us     473.613us         1.95%     473.613us       1.579us           300  
+void implicit_convolve_sgemm<float, float, 512, 6, 8...         0.00%       0.000us         0.00%       0.000us       0.000us     386.699us         1.59%     386.699us      38.670us            10  
+                                            aten::copy_         0.87%     774.665us         1.60%       1.426ms      15.843us     332.999us         1.37%     332.999us       3.700us            90  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 89.350ms
+Self CUDA time total: 24.348ms

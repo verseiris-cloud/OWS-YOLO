@@ -1,0 +1,43 @@
+{
+ "params_M": 39.481919,
+ "gflops_mean_20imgs_long640": 135.76399104,
+ "gflops_list": [
+  135.76399104,
+  135.76399104,
+  135.76399104,
+  135.76399104,
+  135.76399104,
+  135.76399104,
+  135.76399104,
+  135.76399104,
+  135.76399104,
+  135.76399104,
+  135.76399104,
+  135.76399104,
+  135.76399104,
+  135.76399104,
+  135.76399104,
+  135.76399104,
+  135.76399104,
+  135.76399104,
+  135.76399104,
+  135.76399104
+ ],
+ "note": "fvcore counts one fused multiply-add as one flop; ops fvcore cannot trace (e.g. spconv sparse query convs) are not counted",
+ "unsupported_ops": {
+  "aten::sub": 29,
+  "aten::div": 26,
+  "aten::add": 46,
+  "aten::mul": 75,
+  "aten::pad": 1,
+  "aten::max_pool2d": 1,
+  "aten::add_": 16,
+  "prim::CallFunction": 13,
+  "aten::meshgrid": 6,
+  "aten::sigmoid_": 6,
+  "aten::sort": 6,
+  "aten::exp": 12,
+  "aten::reciprocal": 2,
+  "aten::mul_": 2
+ }
+}

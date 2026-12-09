@@ -1,0 +1,1020 @@
+{
+  "started_utc": "2026-11-09T10:36:51.287908+00:00",
+  "python": "3.12.3",
+  "torch": "2.11.0+cu128",
+  "torchvision": "0.26.0+cu128",
+  "ultralytics": "8.4.190",
+  "cuda": "12.8",
+  "cudnn": 91900,
+  "gpu_start": {
+    "name": "NVIDIA GeForce RTX 4090",
+    "driver_version": "580.119.02",
+    "temperature.gpu": "40",
+    "clocks.sm": "210",
+    "clocks.mem": "405",
+    "power.draw": "36.47",
+    "power.limit": "450.00",
+    "utilization.gpu": "0",
+    "memory.used": "4"
+  },
+  "script_sha256": "e38512d126cc08de0e62c3eaeffe475a6d6d37aec33871936808857d8687b40b",
+  "nms_source": "third_party/ultralytics/ultralytics/utils/nms.py",
+  "nms_sha256": "386cd0e3e38fddef5d434fbcfd58264bedfa37295534e9a2b7174a3436d4db62",
+  "weights_sha256": {
+    "OWS fixed r=0.25": "692c62a152e2b07dc0734303001ff008f2cd3b0341bbae8d8bbb96f86ab75b24",
+    "OWS adaptive": "692c62a152e2b07dc0734303001ff008f2cd3b0341bbae8d8bbb96f86ab75b24",
+    "OWS adaptive cap0.25": "692c62a152e2b07dc0734303001ff008f2cd3b0341bbae8d8bbb96f86ab75b24",
+    "OWS fixed r=1": "692c62a152e2b07dc0734303001ff008f2cd3b0341bbae8d8bbb96f86ab75b24",
+    "Same-width dense": "f2ba89b1007950ed3af06b6b7cdd9949c23a4ef03d8564065a8a97fadaf6013a"
+  },
+  "device": "cuda:0",
+  "suite": "budget",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127
+  ],
+  "cpu_model": "AMD EPYC 7502 32-Core Processor",
+  "budget_implementation": "density output hook; reuse density projection; selection and host decision included in timer",
+  "protocol": {
+    "precision": "FP32",
+    "tf32": false,
+    "fused": true,
+    "batch": 1,
+    "input": [
+      640,
+      640
+    ],
+    "head": "one-to-many",
+    "conf": 0.25,
+    "iou": 0.7,
+    "max_det": 500,
+    "multi_label": true,
+    "nms_backend": "torchvision.ops.nms",
+    "python_fallback": "raises RuntimeError",
+    "threads": 4,
+    "interop_threads": 1,
+    "images": 1610,
+    "passes": 3,
+    "warmup_per_model": 50,
+    "blocks": 10,
+    "block_rewarm": 5,
+    "timed": "forward + full postprocessing; synchronization at boundaries only",
+    "excluded": "image loading, preprocessing, host-to-device transfer",
+    "diagnostic_images": 50
+  },
+  "images_sha256": "ed2a796623ba28c96be136781a2cc8135ba0924456cbe8f0f3b9f768f212243b",
+  "timing_order": [
+    {
+      "round": 0,
+      "block": 0,
+      "order": [
+        "OWS fixed r=0.25",
+        "OWS adaptive",
+        "OWS adaptive cap0.25",
+        "OWS fixed r=1",
+        "Same-width dense"
+      ]
+    },
+    {
+      "round": 0,
+      "block": 1,
+      "order": [
+        "OWS adaptive",
+        "OWS adaptive cap0.25",
+        "OWS fixed r=1",
+        "Same-width dense",
+        "OWS fixed r=0.25"
+      ]
+    },
+    {
+      "round": 0,
+      "block": 2,
+      "order": [
+        "OWS adaptive cap0.25",
+        "OWS fixed r=1",
+        "Same-width dense",
+        "OWS fixed r=0.25",
+        "OWS adaptive"
+      ]
+    },
+    {
+      "round": 0,
+      "block": 3,
+      "order": [
+        "OWS fixed r=1",
+        "Same-width dense",
+        "OWS fixed r=0.25",
+        "OWS adaptive",
+        "OWS adaptive cap0.25"
+      ]
+    },
+    {
+      "round": 0,
+      "block": 4,
+      "order": [
+        "Same-width dense",
+        "OWS fixed r=0.25",
+        "OWS adaptive",
+        "OWS adaptive cap0.25",
+        "OWS fixed r=1"
+      ]
+    },
+    {
+      "round": 0,
+      "block": 5,
+      "order": [
+        "OWS fixed r=0.25",
+        "OWS adaptive",
+        "OWS adaptive cap0.25",
+        "OWS fixed r=1",
+        "Same-width dense"
+      ]
+    },
+    {
+      "round": 0,
+      "block": 6,
+      "order": [
+        "OWS adaptive",
+        "OWS adaptive cap0.25",
+        "OWS fixed r=1",
+        "Same-width dense",
+        "OWS fixed r=0.25"
+      ]
+    },
+    {
+      "round": 0,
+      "block": 7,
+      "order": [
+        "OWS adaptive cap0.25",
+        "OWS fixed r=1",
+        "Same-width dense",
+        "OWS fixed r=0.25",
+        "OWS adaptive"
+      ]
+    },
+    {
+      "round": 0,
+      "block": 8,
+      "order": [
+        "OWS fixed r=1",
+        "Same-width dense",
+        "OWS fixed r=0.25",
+        "OWS adaptive",
+        "OWS adaptive cap0.25"
+      ]
+    },
+    {
+      "round": 0,
+      "block": 9,
+      "order": [
+        "Same-width dense",
+        "OWS fixed r=0.25",
+        "OWS adaptive",
+        "OWS adaptive cap0.25",
+        "OWS fixed r=1"
+      ]
+    },
+    {
+      "round": 1,
+      "block": 0,
+      "order": [
+        "OWS adaptive",
+        "OWS adaptive cap0.25",
+        "OWS fixed r=1",
+        "Same-width dense",
+        "OWS fixed r=0.25"
+      ]
+    },
+    {
+      "round": 1,
+      "block": 1,
+      "order": [
+        "OWS adaptive cap0.25",
+        "OWS fixed r=1",
+        "Same-width dense",
+        "OWS fixed r=0.25",
+        "OWS adaptive"
+      ]
+    },
+    {
+      "round": 1,
+      "block": 2,
+      "order": [
+        "OWS fixed r=1",
+        "Same-width dense",
+        "OWS fixed r=0.25",
+        "OWS adaptive",
+        "OWS adaptive cap0.25"
+      ]
+    },
+    {
+      "round": 1,
+      "block": 3,
+      "order": [
+        "Same-width dense",
+        "OWS fixed r=0.25",
+        "OWS adaptive",
+        "OWS adaptive cap0.25",
+        "OWS fixed r=1"
+      ]
+    },
+    {
+      "round": 1,
+      "block": 4,
+      "order": [
+        "OWS fixed r=0.25",
+        "OWS adaptive",
+        "OWS adaptive cap0.25",
+        "OWS fixed r=1",
+        "Same-width dense"
+      ]
+    },
+    {
+      "round": 1,
+      "block": 5,
+      "order": [
+        "OWS adaptive",
+        "OWS adaptive cap0.25",
+        "OWS fixed r=1",
+        "Same-width dense",
+        "OWS fixed r=0.25"
+      ]
+    },
+    {
+      "round": 1,
+      "block": 6,
+      "order": [
+        "OWS adaptive cap0.25",
+        "OWS fixed r=1",
+        "Same-width dense",
+        "OWS fixed r=0.25",
+        "OWS adaptive"
+      ]
+    },
+    {
+      "round": 1,
+      "block": 7,
+      "order": [
+        "OWS fixed r=1",
+        "Same-width dense",
+        "OWS fixed r=0.25",
+        "OWS adaptive",
+        "OWS adaptive cap0.25"
+      ]
+    },
+    {
+      "round": 1,
+      "block": 8,
+      "order": [
+        "Same-width dense",
+        "OWS fixed r=0.25",
+        "OWS adaptive",
+        "OWS adaptive cap0.25",
+        "OWS fixed r=1"
+      ]
+    },
+    {
+      "round": 1,
+      "block": 9,
+      "order": [
+        "OWS fixed r=0.25",
+        "OWS adaptive",
+        "OWS adaptive cap0.25",
+        "OWS fixed r=1",
+        "Same-width dense"
+      ]
+    },
+    {
+      "round": 2,
+      "block": 0,
+      "order": [
+        "OWS adaptive cap0.25",
+        "OWS fixed r=1",
+        "Same-width dense",
+        "OWS fixed r=0.25",
+        "OWS adaptive"
+      ]
+    },
+    {
+      "round": 2,
+      "block": 1,
+      "order": [
+        "OWS fixed r=1",
+        "Same-width dense",
+        "OWS fixed r=0.25",
+        "OWS adaptive",
+        "OWS adaptive cap0.25"
+      ]
+    },
+    {
+      "round": 2,
+      "block": 2,
+      "order": [
+        "Same-width dense",
+        "OWS fixed r=0.25",
+        "OWS adaptive",
+        "OWS adaptive cap0.25",
+        "OWS fixed r=1"
+      ]
+    },
+    {
+      "round": 2,
+      "block": 3,
+      "order": [
+        "OWS fixed r=0.25",
+        "OWS adaptive",
+        "OWS adaptive cap0.25",
+        "OWS fixed r=1",
+        "Same-width dense"
+      ]
+    },
+    {
+      "round": 2,
+      "block": 4,
+      "order": [
+        "OWS adaptive",
+        "OWS adaptive cap0.25",
+        "OWS fixed r=1",
+        "Same-width dense",
+        "OWS fixed r=0.25"
+      ]
+    },
+    {
+      "round": 2,
+      "block": 5,
+      "order": [
+        "OWS adaptive cap0.25",
+        "OWS fixed r=1",
+        "Same-width dense",
+        "OWS fixed r=0.25",
+        "OWS adaptive"
+      ]
+    },
+    {
+      "round": 2,
+      "block": 6,
+      "order": [
+        "OWS fixed r=1",
+        "Same-width dense",
+        "OWS fixed r=0.25",
+        "OWS adaptive",
+        "OWS adaptive cap0.25"
+      ]
+    },
+    {
+      "round": 2,
+      "block": 7,
+      "order": [
+        "Same-width dense",
+        "OWS fixed r=0.25",
+        "OWS adaptive",
+        "OWS adaptive cap0.25",
+        "OWS fixed r=1"
+      ]
+    },
+    {
+      "round": 2,
+      "block": 8,
+      "order": [
+        "OWS fixed r=0.25",
+        "OWS adaptive",
+        "OWS adaptive cap0.25",
+        "OWS fixed r=1",
+        "Same-width dense"
+      ]
+    },
+    {
+      "round": 2,
+      "block": 9,
+      "order": [
+        "OWS adaptive",
+        "OWS adaptive cap0.25",
+        "OWS fixed r=1",
+        "Same-width dense",
+        "OWS fixed r=0.25"
+      ]
+    }
+  ],
+  "telemetry": [
+    {
+      "round": 0,
+      "block": 0,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "51",
+      "clocks.sm": "2685",
+      "clocks.mem": "10251",
+      "power.draw": "197.53",
+      "power.limit": "450.00",
+      "utilization.gpu": "41",
+      "memory.used": "808"
+    },
+    {
+      "round": 0,
+      "block": 1,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "51",
+      "clocks.sm": "2685",
+      "clocks.mem": "10251",
+      "power.draw": "159.21",
+      "power.limit": "450.00",
+      "utilization.gpu": "33",
+      "memory.used": "808"
+    },
+    {
+      "round": 0,
+      "block": 2,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "51",
+      "clocks.sm": "2520",
+      "clocks.mem": "10251",
+      "power.draw": "150.09",
+      "power.limit": "450.00",
+      "utilization.gpu": "34",
+      "memory.used": "808"
+    },
+    {
+      "round": 0,
+      "block": 3,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "51",
+      "clocks.sm": "2520",
+      "clocks.mem": "10251",
+      "power.draw": "133.31",
+      "power.limit": "450.00",
+      "utilization.gpu": "38",
+      "memory.used": "808"
+    },
+    {
+      "round": 0,
+      "block": 4,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "56",
+      "clocks.sm": "2685",
+      "clocks.mem": "10251",
+      "power.draw": "215.86",
+      "power.limit": "450.00",
+      "utilization.gpu": "51",
+      "memory.used": "808"
+    },
+    {
+      "round": 0,
+      "block": 5,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "55",
+      "clocks.sm": "2685",
+      "clocks.mem": "10251",
+      "power.draw": "198.02",
+      "power.limit": "450.00",
+      "utilization.gpu": "44",
+      "memory.used": "808"
+    },
+    {
+      "round": 0,
+      "block": 6,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "54",
+      "clocks.sm": "2685",
+      "clocks.mem": "10251",
+      "power.draw": "175.16",
+      "power.limit": "450.00",
+      "utilization.gpu": "37",
+      "memory.used": "808"
+    },
+    {
+      "round": 0,
+      "block": 7,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "53",
+      "clocks.sm": "2520",
+      "clocks.mem": "10251",
+      "power.draw": "146.34",
+      "power.limit": "450.00",
+      "utilization.gpu": "37",
+      "memory.used": "808"
+    },
+    {
+      "round": 0,
+      "block": 8,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "53",
+      "clocks.sm": "2520",
+      "clocks.mem": "10251",
+      "power.draw": "133.62",
+      "power.limit": "450.00",
+      "utilization.gpu": "36",
+      "memory.used": "808"
+    },
+    {
+      "round": 0,
+      "block": 9,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "57",
+      "clocks.sm": "2670",
+      "clocks.mem": "10251",
+      "power.draw": "217.99",
+      "power.limit": "450.00",
+      "utilization.gpu": "50",
+      "memory.used": "808"
+    },
+    {
+      "round": 1,
+      "block": 0,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "55",
+      "clocks.sm": "2685",
+      "clocks.mem": "10251",
+      "power.draw": "170.71",
+      "power.limit": "450.00",
+      "utilization.gpu": "38",
+      "memory.used": "808"
+    },
+    {
+      "round": 1,
+      "block": 1,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "54",
+      "clocks.sm": "2520",
+      "clocks.mem": "10251",
+      "power.draw": "158.05",
+      "power.limit": "450.00",
+      "utilization.gpu": "35",
+      "memory.used": "808"
+    },
+    {
+      "round": 1,
+      "block": 2,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "54",
+      "clocks.sm": "2520",
+      "clocks.mem": "10251",
+      "power.draw": "135.15",
+      "power.limit": "450.00",
+      "utilization.gpu": "38",
+      "memory.used": "808"
+    },
+    {
+      "round": 1,
+      "block": 3,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "58",
+      "clocks.sm": "2670",
+      "clocks.mem": "10251",
+      "power.draw": "201.55",
+      "power.limit": "450.00",
+      "utilization.gpu": "50",
+      "memory.used": "808"
+    },
+    {
+      "round": 1,
+      "block": 4,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "57",
+      "clocks.sm": "2670",
+      "clocks.mem": "10251",
+      "power.draw": "194.78",
+      "power.limit": "450.00",
+      "utilization.gpu": "44",
+      "memory.used": "808"
+    },
+    {
+      "round": 1,
+      "block": 5,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "56",
+      "clocks.sm": "2670",
+      "clocks.mem": "10251",
+      "power.draw": "164.66",
+      "power.limit": "450.00",
+      "utilization.gpu": "36",
+      "memory.used": "808"
+    },
+    {
+      "round": 1,
+      "block": 6,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "54",
+      "clocks.sm": "2520",
+      "clocks.mem": "10251",
+      "power.draw": "137.12",
+      "power.limit": "450.00",
+      "utilization.gpu": "34",
+      "memory.used": "808"
+    },
+    {
+      "round": 1,
+      "block": 7,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "54",
+      "clocks.sm": "2520",
+      "clocks.mem": "10251",
+      "power.draw": "132.66",
+      "power.limit": "450.00",
+      "utilization.gpu": "32",
+      "memory.used": "808"
+    },
+    {
+      "round": 1,
+      "block": 8,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "58",
+      "clocks.sm": "2670",
+      "clocks.mem": "10251",
+      "power.draw": "206.86",
+      "power.limit": "450.00",
+      "utilization.gpu": "49",
+      "memory.used": "808"
+    },
+    {
+      "round": 1,
+      "block": 9,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "57",
+      "clocks.sm": "2670",
+      "clocks.mem": "10251",
+      "power.draw": "196.32",
+      "power.limit": "450.00",
+      "utilization.gpu": "43",
+      "memory.used": "808"
+    },
+    {
+      "round": 2,
+      "block": 0,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "54",
+      "clocks.sm": "2520",
+      "clocks.mem": "10251",
+      "power.draw": "153.96",
+      "power.limit": "450.00",
+      "utilization.gpu": "37",
+      "memory.used": "808"
+    },
+    {
+      "round": 2,
+      "block": 1,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "54",
+      "clocks.sm": "2520",
+      "clocks.mem": "10251",
+      "power.draw": "135.62",
+      "power.limit": "450.00",
+      "utilization.gpu": "35",
+      "memory.used": "808"
+    },
+    {
+      "round": 2,
+      "block": 2,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "59",
+      "clocks.sm": "2670",
+      "clocks.mem": "10251",
+      "power.draw": "216.72",
+      "power.limit": "450.00",
+      "utilization.gpu": "50",
+      "memory.used": "808"
+    },
+    {
+      "round": 2,
+      "block": 3,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "57",
+      "clocks.sm": "2670",
+      "clocks.mem": "10251",
+      "power.draw": "195.98",
+      "power.limit": "450.00",
+      "utilization.gpu": "42",
+      "memory.used": "808"
+    },
+    {
+      "round": 2,
+      "block": 4,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "56",
+      "clocks.sm": "2670",
+      "clocks.mem": "10251",
+      "power.draw": "174.83",
+      "power.limit": "450.00",
+      "utilization.gpu": "37",
+      "memory.used": "808"
+    },
+    {
+      "round": 2,
+      "block": 5,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "54",
+      "clocks.sm": "2520",
+      "clocks.mem": "10251",
+      "power.draw": "146.20",
+      "power.limit": "450.00",
+      "utilization.gpu": "36",
+      "memory.used": "808"
+    },
+    {
+      "round": 2,
+      "block": 6,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "54",
+      "clocks.sm": "2520",
+      "clocks.mem": "10251",
+      "power.draw": "133.42",
+      "power.limit": "450.00",
+      "utilization.gpu": "34",
+      "memory.used": "808"
+    },
+    {
+      "round": 2,
+      "block": 7,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "59",
+      "clocks.sm": "2670",
+      "clocks.mem": "10251",
+      "power.draw": "211.11",
+      "power.limit": "450.00",
+      "utilization.gpu": "47",
+      "memory.used": "808"
+    },
+    {
+      "round": 2,
+      "block": 8,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "57",
+      "clocks.sm": "2670",
+      "clocks.mem": "10251",
+      "power.draw": "205.94",
+      "power.limit": "450.00",
+      "utilization.gpu": "44",
+      "memory.used": "808"
+    },
+    {
+      "round": 2,
+      "block": 9,
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "56",
+      "clocks.sm": "2670",
+      "clocks.mem": "10251",
+      "power.draw": "172.32",
+      "power.limit": "450.00",
+      "utilization.gpu": "38",
+      "memory.used": "808"
+    }
+  ],
+  "preflight": {
+    "OWS fixed r=0.25": {
+      "shape": [
+        1,
+        14,
+        33600
+      ],
+      "calls": [
+        {
+          "device": "cuda:0",
+          "dtype": "torch.float32",
+          "candidates": 345
+        }
+      ],
+      "detections": 57,
+      "params_fused": 2766331
+    },
+    "OWS adaptive": {
+      "shape": [
+        1,
+        14,
+        33600
+      ],
+      "calls": [
+        {
+          "device": "cuda:0",
+          "dtype": "torch.float32",
+          "candidates": 336
+        }
+      ],
+      "detections": 57,
+      "params_fused": 2766331
+    },
+    "OWS adaptive cap0.25": {
+      "shape": [
+        1,
+        14,
+        33600
+      ],
+      "calls": [
+        {
+          "device": "cuda:0",
+          "dtype": "torch.float32",
+          "candidates": 336
+        }
+      ],
+      "detections": 57,
+      "params_fused": 2766331
+    },
+    "OWS fixed r=1": {
+      "shape": [
+        1,
+        14,
+        33600
+      ],
+      "calls": [
+        {
+          "device": "cuda:0",
+          "dtype": "torch.float32",
+          "candidates": 345
+        }
+      ],
+      "detections": 57,
+      "params_fused": 2766331
+    },
+    "Same-width dense": {
+      "shape": [
+        1,
+        14,
+        33600
+      ],
+      "calls": [
+        {
+          "device": "cuda:0",
+          "dtype": "torch.float32",
+          "candidates": 334
+        }
+      ],
+      "detections": 64,
+      "params_fused": 2766331
+    }
+  },
+  "budget_equivalence": {
+    "OWS adaptive": {
+      "r": 0.1,
+      "max_difference": 0.0
+    },
+    "OWS adaptive cap0.25": {
+      "r": 0.1,
+      "max_difference": 0.0
+    }
+  },
+  "gpu_end": {
+    "name": "NVIDIA GeForce RTX 4090",
+    "driver_version": "580.119.02",
+    "temperature.gpu": "57",
+    "clocks.sm": "2670",
+    "clocks.mem": "10251",
+    "power.draw": "184.54",
+    "power.limit": "450.00",
+    "utilization.gpu": "43",
+    "memory.used": "808"
+  },
+  "finished_utc": "2026-11-09T10:40:16.774915+00:00"
+}

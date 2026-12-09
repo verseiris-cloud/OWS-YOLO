@@ -1,0 +1,2718 @@
+{
+  "meta": {
+    "started_utc": "2026-12-06T15:27:11.948005+00:00",
+    "python": "3.12.3",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "ultralytics": "8.4.190",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "gpu_start": {
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "33",
+      "clocks.sm": "210",
+      "clocks.mem": "405",
+      "power.draw": "29.46",
+      "power.limit": "450.00",
+      "utilization.gpu": "0",
+      "memory.used": "4"
+    },
+    "script_sha256": "bf5043456d9f8557b47f8f9f92898df3008d65986c0d997f49c3cc2b746001db",
+    "nms_source": "third_party/ultralytics/ultralytics/utils/nms.py",
+    "nms_sha256": "49a415a8189fccb216b72bb34070911c969cd2439cde1b9fbeee0ae3255ceed1",
+    "weights_sha256": {
+      "OWS fixed r=0.25": "692c62a152e2b07dc0734303001ff008f2cd3b0341bbae8d8bbb96f86ab75b24",
+      "OWS adaptive": "692c62a152e2b07dc0734303001ff008f2cd3b0341bbae8d8bbb96f86ab75b24",
+      "OWS adaptive cap0.25": "692c62a152e2b07dc0734303001ff008f2cd3b0341bbae8d8bbb96f86ab75b24",
+      "OWS fixed r=1": "692c62a152e2b07dc0734303001ff008f2cd3b0341bbae8d8bbb96f86ab75b24",
+      "Same-width dense": "f2ba89b1007950ed3af06b6b7cdd9949c23a4ef03d8564065a8a97fadaf6013a",
+      "YOLO26s": "807bb23d17cbded64d5942bf419f5798f7b86d1ae83cd26a0f2a9b86caaac462",
+      "Narrow dense P2": "709c8dd854f755353670dc59c0a73d510bb8e53dda285a5628da52df54280586"
+    },
+    "device": "cpu",
+    "suite": "budget7",
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cpu_model": "AMD EPYC 7K62 48-Core Processor",
+    "budget_implementation": "density output hook; reuse density projection; selection and host decision included in timer",
+    "protocol": {
+      "precision": "FP32",
+      "tf32": false,
+      "fused": true,
+      "batch": 1,
+      "input": [
+        640,
+        640
+      ],
+      "head": "one-to-many",
+      "conf": 0.25,
+      "iou": 0.7,
+      "max_det": 500,
+      "multi_label": true,
+      "nms_backend": "torchvision.ops.nms",
+      "python_fallback": "raises RuntimeError",
+      "threads": 4,
+      "interop_threads": 1,
+      "images": 500,
+      "passes": 3,
+      "warmup_per_model": 50,
+      "blocks": 10,
+      "block_rewarm": 5,
+      "timed": "forward + full postprocessing; synchronization at boundaries only",
+      "excluded": "image loading, preprocessing, host-to-device transfer",
+      "diagnostic_images": 50
+    },
+    "images_sha256": "c79c606d3216daeb370e25013455aee2050c14ccd777d0436e0f0f92a274c810",
+    "timing_order": [
+      {
+        "round": 0,
+        "block": 0,
+        "order": [
+          "OWS fixed r=0.25",
+          "OWS adaptive",
+          "OWS adaptive cap0.25",
+          "OWS fixed r=1",
+          "Same-width dense",
+          "YOLO26s",
+          "Narrow dense P2"
+        ]
+      },
+      {
+        "round": 0,
+        "block": 1,
+        "order": [
+          "OWS adaptive",
+          "OWS adaptive cap0.25",
+          "OWS fixed r=1",
+          "Same-width dense",
+          "YOLO26s",
+          "Narrow dense P2",
+          "OWS fixed r=0.25"
+        ]
+      },
+      {
+        "round": 0,
+        "block": 2,
+        "order": [
+          "OWS adaptive cap0.25",
+          "OWS fixed r=1",
+          "Same-width dense",
+          "YOLO26s",
+          "Narrow dense P2",
+          "OWS fixed r=0.25",
+          "OWS adaptive"
+        ]
+      },
+      {
+        "round": 0,
+        "block": 3,
+        "order": [
+          "OWS fixed r=1",
+          "Same-width dense",
+          "YOLO26s",
+          "Narrow dense P2",
+          "OWS fixed r=0.25",
+          "OWS adaptive",
+          "OWS adaptive cap0.25"
+        ]
+      },
+      {
+        "round": 0,
+        "block": 4,
+        "order": [
+          "Same-width dense",
+          "YOLO26s",
+          "Narrow dense P2",
+          "OWS fixed r=0.25",
+          "OWS adaptive",
+          "OWS adaptive cap0.25",
+          "OWS fixed r=1"
+        ]
+      },
+      {
+        "round": 0,
+        "block": 5,
+        "order": [
+          "YOLO26s",
+          "Narrow dense P2",
+          "OWS fixed r=0.25",
+          "OWS adaptive",
+          "OWS adaptive cap0.25",
+          "OWS fixed r=1",
+          "Same-width dense"
+        ]
+      },
+      {
+        "round": 0,
+        "block": 6,
+        "order": [
+          "Narrow dense P2",
+          "OWS fixed r=0.25",
+          "OWS adaptive",
+          "OWS adaptive cap0.25",
+          "OWS fixed r=1",
+          "Same-width dense",
+          "YOLO26s"
+        ]
+      },
+      {
+        "round": 0,
+        "block": 7,
+        "order": [
+          "OWS fixed r=0.25",
+          "OWS adaptive",
+          "OWS adaptive cap0.25",
+          "OWS fixed r=1",
+          "Same-width dense",
+          "YOLO26s",
+          "Narrow dense P2"
+        ]
+      },
+      {
+        "round": 0,
+        "block": 8,
+        "order": [
+          "OWS adaptive",
+          "OWS adaptive cap0.25",
+          "OWS fixed r=1",
+          "Same-width dense",
+          "YOLO26s",
+          "Narrow dense P2",
+          "OWS fixed r=0.25"
+        ]
+      },
+      {
+        "round": 0,
+        "block": 9,
+        "order": [
+          "OWS adaptive cap0.25",
+          "OWS fixed r=1",
+          "Same-width dense",
+          "YOLO26s",
+          "Narrow dense P2",
+          "OWS fixed r=0.25",
+          "OWS adaptive"
+        ]
+      },
+      {
+        "round": 1,
+        "block": 0,
+        "order": [
+          "OWS adaptive",
+          "OWS adaptive cap0.25",
+          "OWS fixed r=1",
+          "Same-width dense",
+          "YOLO26s",
+          "Narrow dense P2",
+          "OWS fixed r=0.25"
+        ]
+      },
+      {
+        "round": 1,
+        "block": 1,
+        "order": [
+          "OWS adaptive cap0.25",
+          "OWS fixed r=1",
+          "Same-width dense",
+          "YOLO26s",
+          "Narrow dense P2",
+          "OWS fixed r=0.25",
+          "OWS adaptive"
+        ]
+      },
+      {
+        "round": 1,
+        "block": 2,
+        "order": [
+          "OWS fixed r=1",
+          "Same-width dense",
+          "YOLO26s",
+          "Narrow dense P2",
+          "OWS fixed r=0.25",
+          "OWS adaptive",
+          "OWS adaptive cap0.25"
+        ]
+      },
+      {
+        "round": 1,
+        "block": 3,
+        "order": [
+          "Same-width dense",
+          "YOLO26s",
+          "Narrow dense P2",
+          "OWS fixed r=0.25",
+          "OWS adaptive",
+          "OWS adaptive cap0.25",
+          "OWS fixed r=1"
+        ]
+      },
+      {
+        "round": 1,
+        "block": 4,
+        "order": [
+          "YOLO26s",
+          "Narrow dense P2",
+          "OWS fixed r=0.25",
+          "OWS adaptive",
+          "OWS adaptive cap0.25",
+          "OWS fixed r=1",
+          "Same-width dense"
+        ]
+      },
+      {
+        "round": 1,
+        "block": 5,
+        "order": [
+          "Narrow dense P2",
+          "OWS fixed r=0.25",
+          "OWS adaptive",
+          "OWS adaptive cap0.25",
+          "OWS fixed r=1",
+          "Same-width dense",
+          "YOLO26s"
+        ]
+      },
+      {
+        "round": 1,
+        "block": 6,
+        "order": [
+          "OWS fixed r=0.25",
+          "OWS adaptive",
+          "OWS adaptive cap0.25",
+          "OWS fixed r=1",
+          "Same-width dense",
+          "YOLO26s",
+          "Narrow dense P2"
+        ]
+      },
+      {
+        "round": 1,
+        "block": 7,
+        "order": [
+          "OWS adaptive",
+          "OWS adaptive cap0.25",
+          "OWS fixed r=1",
+          "Same-width dense",
+          "YOLO26s",
+          "Narrow dense P2",
+          "OWS fixed r=0.25"
+        ]
+      },
+      {
+        "round": 1,
+        "block": 8,
+        "order": [
+          "OWS adaptive cap0.25",
+          "OWS fixed r=1",
+          "Same-width dense",
+          "YOLO26s",
+          "Narrow dense P2",
+          "OWS fixed r=0.25",
+          "OWS adaptive"
+        ]
+      },
+      {
+        "round": 1,
+        "block": 9,
+        "order": [
+          "OWS fixed r=1",
+          "Same-width dense",
+          "YOLO26s",
+          "Narrow dense P2",
+          "OWS fixed r=0.25",
+          "OWS adaptive",
+          "OWS adaptive cap0.25"
+        ]
+      },
+      {
+        "round": 2,
+        "block": 0,
+        "order": [
+          "OWS adaptive cap0.25",
+          "OWS fixed r=1",
+          "Same-width dense",
+          "YOLO26s",
+          "Narrow dense P2",
+          "OWS fixed r=0.25",
+          "OWS adaptive"
+        ]
+      },
+      {
+        "round": 2,
+        "block": 1,
+        "order": [
+          "OWS fixed r=1",
+          "Same-width dense",
+          "YOLO26s",
+          "Narrow dense P2",
+          "OWS fixed r=0.25",
+          "OWS adaptive",
+          "OWS adaptive cap0.25"
+        ]
+      },
+      {
+        "round": 2,
+        "block": 2,
+        "order": [
+          "Same-width dense",
+          "YOLO26s",
+          "Narrow dense P2",
+          "OWS fixed r=0.25",
+          "OWS adaptive",
+          "OWS adaptive cap0.25",
+          "OWS fixed r=1"
+        ]
+      },
+      {
+        "round": 2,
+        "block": 3,
+        "order": [
+          "YOLO26s",
+          "Narrow dense P2",
+          "OWS fixed r=0.25",
+          "OWS adaptive",
+          "OWS adaptive cap0.25",
+          "OWS fixed r=1",
+          "Same-width dense"
+        ]
+      },
+      {
+        "round": 2,
+        "block": 4,
+        "order": [
+          "Narrow dense P2",
+          "OWS fixed r=0.25",
+          "OWS adaptive",
+          "OWS adaptive cap0.25",
+          "OWS fixed r=1",
+          "Same-width dense",
+          "YOLO26s"
+        ]
+      },
+      {
+        "round": 2,
+        "block": 5,
+        "order": [
+          "OWS fixed r=0.25",
+          "OWS adaptive",
+          "OWS adaptive cap0.25",
+          "OWS fixed r=1",
+          "Same-width dense",
+          "YOLO26s",
+          "Narrow dense P2"
+        ]
+      },
+      {
+        "round": 2,
+        "block": 6,
+        "order": [
+          "OWS adaptive",
+          "OWS adaptive cap0.25",
+          "OWS fixed r=1",
+          "Same-width dense",
+          "YOLO26s",
+          "Narrow dense P2",
+          "OWS fixed r=0.25"
+        ]
+      },
+      {
+        "round": 2,
+        "block": 7,
+        "order": [
+          "OWS adaptive cap0.25",
+          "OWS fixed r=1",
+          "Same-width dense",
+          "YOLO26s",
+          "Narrow dense P2",
+          "OWS fixed r=0.25",
+          "OWS adaptive"
+        ]
+      },
+      {
+        "round": 2,
+        "block": 8,
+        "order": [
+          "OWS fixed r=1",
+          "Same-width dense",
+          "YOLO26s",
+          "Narrow dense P2",
+          "OWS fixed r=0.25",
+          "OWS adaptive",
+          "OWS adaptive cap0.25"
+        ]
+      },
+      {
+        "round": 2,
+        "block": 9,
+        "order": [
+          "Same-width dense",
+          "YOLO26s",
+          "Narrow dense P2",
+          "OWS fixed r=0.25",
+          "OWS adaptive",
+          "OWS adaptive cap0.25",
+          "OWS fixed r=1"
+        ]
+      }
+    ],
+    "telemetry": [
+      {
+        "round": 0,
+        "block": 0,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.119.02",
+        "temperature.gpu": "34",
+        "clocks.sm": "210",
+        "clocks.mem": "405",
+        "power.draw": "28.56",
+        "power.limit": "450.00",
+        "utilization.gpu": "0",
+        "memory.used": "4"
+      },
+      {
+        "round": 0,
+        "block": 1,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.119.02",
+        "temperature.gpu": "35",
+        "clocks.sm": "210",
+        "clocks.mem": "405",
+        "power.draw": "29.16",
+        "power.limit": "450.00",
+        "utilization.gpu": "0",
+        "memory.used": "4"
+      },
+      {
+        "round": 0,
+        "block": 2,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.119.02",
+        "temperature.gpu": "36",
+        "clocks.sm": "210",
+        "clocks.mem": "405",
+        "power.draw": "29.54",
+        "power.limit": "450.00",
+        "utilization.gpu": "0",
+        "memory.used": "4"
+      },
+      {
+        "round": 0,
+        "block": 3,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.119.02",
+        "temperature.gpu": "35",
+        "clocks.sm": "210",
+        "clocks.mem": "405",
+        "power.draw": "28.82",
+        "power.limit": "450.00",
+        "utilization.gpu": "0",
+        "memory.used": "4"
+      },
+      {
+        "round": 0,
+        "block": 4,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.119.02",
+        "temperature.gpu": "35",
+        "clocks.sm": "210",
+        "clocks.mem": "405",
+        "power.draw": "29.30",
+        "power.limit": "450.00",
+        "utilization.gpu": "0",
+        "memory.used": "4"
+      },
+      {
+        "round": 0,
+        "block": 5,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.119.02",
+        "temperature.gpu": "34",
+        "clocks.sm": "210",
+        "clocks.mem": "405",
+        "power.draw": "28.74",
+        "power.limit": "450.00",
+        "utilization.gpu": "0",
+        "memory.used": "4"
+      },
+      {
+        "round": 0,
+        "block": 6,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.119.02",
+        "temperature.gpu": "34",
+        "clocks.sm": "210",
+        "clocks.mem": "405",
+        "power.draw": "28.56",
+        "power.limit": "450.00",
+        "utilization.gpu": "0",
+        "memory.used": "4"
+      },
+      {
+        "round": 0,
+        "block": 7,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.119.02",
+        "temperature.gpu": "33",
+        "clocks.sm": "210",
+        "clocks.mem": "405",
+        "power.draw": "29.08",
+        "power.limit": "450.00",
+        "utilization.gpu": "0",
+        "memory.used": "4"
+      },
+      {
+        "round": 0,
+        "block": 8,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.119.02",
+        "temperature.gpu": "34",
+        "clocks.sm": "210",
+        "clocks.mem": "405",
+        "power.draw": "28.99",
+        "power.limit": "450.00",
+        "utilization.gpu": "0",
+        "memory.used": "4"
+      },
+      {
+        "round": 0,
+        "block": 9,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.119.02",
+        "temperature.gpu": "34",
+        "clocks.sm": "210",
+        "clocks.mem": "405",
+        "power.draw": "28.55",
+        "power.limit": "450.00",
+        "utilization.gpu": "0",
+        "memory.used": "4"
+      },
+      {
+        "round": 1,
+        "block": 0,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.119.02",
+        "temperature.gpu": "35",
+        "clocks.sm": "210",
+        "clocks.mem": "405",
+        "power.draw": "28.87",
+        "power.limit": "450.00",
+        "utilization.gpu": "0",
+        "memory.used": "4"
+      },
+      {
+        "round": 1,
+        "block": 1,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.119.02",
+        "temperature.gpu": "35",
+        "clocks.sm": "210",
+        "clocks.mem": "405",
+        "power.draw": "28.82",
+        "power.limit": "450.00",
+        "utilization.gpu": "0",
+        "memory.used": "4"
+      },
+      {
+        "round": 1,
+        "block": 2,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.119.02",
+        "temperature.gpu": "35",
+        "clocks.sm": "210",
+        "clocks.mem": "405",
+        "power.draw": "28.90",
+        "power.limit": "450.00",
+        "utilization.gpu": "0",
+        "memory.used": "4"
+      },
+      {
+        "round": 1,
+        "block": 3,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.119.02",
+        "temperature.gpu": "36",
+        "clocks.sm": "210",
+        "clocks.mem": "405",
+        "power.draw": "28.85",
+        "power.limit": "450.00",
+        "utilization.gpu": "0",
+        "memory.used": "4"
+      },
+      {
+        "round": 1,
+        "block": 4,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.119.02",
+        "temperature.gpu": "35",
+        "clocks.sm": "210",
+        "clocks.mem": "405",
+        "power.draw": "28.66",
+        "power.limit": "450.00",
+        "utilization.gpu": "0",
+        "memory.used": "4"
+      },
+      {
+        "round": 1,
+        "block": 5,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.119.02",
+        "temperature.gpu": "34",
+        "clocks.sm": "210",
+        "clocks.mem": "405",
+        "power.draw": "29.12",
+        "power.limit": "450.00",
+        "utilization.gpu": "0",
+        "memory.used": "4"
+      },
+      {
+        "round": 1,
+        "block": 6,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.119.02",
+        "temperature.gpu": "33",
+        "clocks.sm": "210",
+        "clocks.mem": "405",
+        "power.draw": "29.30",
+        "power.limit": "450.00",
+        "utilization.gpu": "0",
+        "memory.used": "4"
+      },
+      {
+        "round": 1,
+        "block": 7,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.119.02",
+        "temperature.gpu": "33",
+        "clocks.sm": "210",
+        "clocks.mem": "405",
+        "power.draw": "29.49",
+        "power.limit": "450.00",
+        "utilization.gpu": "0",
+        "memory.used": "4"
+      },
+      {
+        "round": 1,
+        "block": 8,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.119.02",
+        "temperature.gpu": "33",
+        "clocks.sm": "210",
+        "clocks.mem": "405",
+        "power.draw": "29.08",
+        "power.limit": "450.00",
+        "utilization.gpu": "0",
+        "memory.used": "4"
+      },
+      {
+        "round": 1,
+        "block": 9,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.119.02",
+        "temperature.gpu": "33",
+        "clocks.sm": "210",
+        "clocks.mem": "405",
+        "power.draw": "29.11",
+        "power.limit": "450.00",
+        "utilization.gpu": "0",
+        "memory.used": "4"
+      },
+      {
+        "round": 2,
+        "block": 0,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.119.02",
+        "temperature.gpu": "34",
+        "clocks.sm": "210",
+        "clocks.mem": "405",
+        "power.draw": "29.32",
+        "power.limit": "450.00",
+        "utilization.gpu": "0",
+        "memory.used": "4"
+      },
+      {
+        "round": 2,
+        "block": 1,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.119.02",
+        "temperature.gpu": "34",
+        "clocks.sm": "210",
+        "clocks.mem": "405",
+        "power.draw": "28.76",
+        "power.limit": "450.00",
+        "utilization.gpu": "0",
+        "memory.used": "4"
+      },
+      {
+        "round": 2,
+        "block": 2,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.119.02",
+        "temperature.gpu": "34",
+        "clocks.sm": "210",
+        "clocks.mem": "405",
+        "power.draw": "28.82",
+        "power.limit": "450.00",
+        "utilization.gpu": "0",
+        "memory.used": "4"
+      },
+      {
+        "round": 2,
+        "block": 3,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.119.02",
+        "temperature.gpu": "35",
+        "clocks.sm": "210",
+        "clocks.mem": "405",
+        "power.draw": "28.51",
+        "power.limit": "450.00",
+        "utilization.gpu": "0",
+        "memory.used": "4"
+      },
+      {
+        "round": 2,
+        "block": 4,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.119.02",
+        "temperature.gpu": "36",
+        "clocks.sm": "210",
+        "clocks.mem": "405",
+        "power.draw": "29.00",
+        "power.limit": "450.00",
+        "utilization.gpu": "0",
+        "memory.used": "4"
+      },
+      {
+        "round": 2,
+        "block": 5,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.119.02",
+        "temperature.gpu": "36",
+        "clocks.sm": "210",
+        "clocks.mem": "405",
+        "power.draw": "28.57",
+        "power.limit": "450.00",
+        "utilization.gpu": "0",
+        "memory.used": "4"
+      },
+      {
+        "round": 2,
+        "block": 6,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.119.02",
+        "temperature.gpu": "35",
+        "clocks.sm": "210",
+        "clocks.mem": "405",
+        "power.draw": "29.03",
+        "power.limit": "450.00",
+        "utilization.gpu": "0",
+        "memory.used": "4"
+      },
+      {
+        "round": 2,
+        "block": 7,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.119.02",
+        "temperature.gpu": "34",
+        "clocks.sm": "210",
+        "clocks.mem": "405",
+        "power.draw": "28.95",
+        "power.limit": "450.00",
+        "utilization.gpu": "0",
+        "memory.used": "4"
+      },
+      {
+        "round": 2,
+        "block": 8,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.119.02",
+        "temperature.gpu": "33",
+        "clocks.sm": "210",
+        "clocks.mem": "405",
+        "power.draw": "29.09",
+        "power.limit": "450.00",
+        "utilization.gpu": "0",
+        "memory.used": "4"
+      },
+      {
+        "round": 2,
+        "block": 9,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.119.02",
+        "temperature.gpu": "33",
+        "clocks.sm": "210",
+        "clocks.mem": "405",
+        "power.draw": "29.67",
+        "power.limit": "450.00",
+        "utilization.gpu": "0",
+        "memory.used": "4"
+      }
+    ],
+    "preflight": {
+      "OWS fixed r=0.25": {
+        "shape": [
+          1,
+          14,
+          33600
+        ],
+        "calls": [
+          {
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "candidates": 345
+          }
+        ],
+        "detections": 57,
+        "params_fused": 2766331
+      },
+      "OWS adaptive": {
+        "shape": [
+          1,
+          14,
+          33600
+        ],
+        "calls": [
+          {
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "candidates": 336
+          }
+        ],
+        "detections": 57,
+        "params_fused": 2766331
+      },
+      "OWS adaptive cap0.25": {
+        "shape": [
+          1,
+          14,
+          33600
+        ],
+        "calls": [
+          {
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "candidates": 336
+          }
+        ],
+        "detections": 57,
+        "params_fused": 2766331
+      },
+      "OWS fixed r=1": {
+        "shape": [
+          1,
+          14,
+          33600
+        ],
+        "calls": [
+          {
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "candidates": 345
+          }
+        ],
+        "detections": 57,
+        "params_fused": 2766331
+      },
+      "Same-width dense": {
+        "shape": [
+          1,
+          14,
+          33600
+        ],
+        "calls": [
+          {
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "candidates": 334
+          }
+        ],
+        "detections": 64,
+        "params_fused": 2766331
+      },
+      "YOLO26s": {
+        "shape": [
+          1,
+          14,
+          8400
+        ],
+        "calls": [
+          {
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "candidates": 279
+          }
+        ],
+        "detections": 57,
+        "params_fused": 9469050
+      },
+      "Narrow dense P2": {
+        "shape": [
+          1,
+          14,
+          33600
+        ],
+        "calls": [
+          {
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "candidates": 300
+          }
+        ],
+        "detections": 50,
+        "params_fused": 2591642
+      }
+    },
+    "budget_equivalence": {
+      "OWS adaptive": {
+        "r": 0.1,
+        "max_difference": 0.0
+      },
+      "OWS adaptive cap0.25": {
+        "r": 0.1,
+        "max_difference": 0.0
+      }
+    },
+    "gpu_end": {
+      "name": "NVIDIA GeForce RTX 4090",
+      "driver_version": "580.119.02",
+      "temperature.gpu": "34",
+      "clocks.sm": "210",
+      "clocks.mem": "405",
+      "power.draw": "29.03",
+      "power.limit": "450.00",
+      "utilization.gpu": "0",
+      "memory.used": "4"
+    },
+    "finished_utc": "2026-12-06T16:01:16.107205+00:00"
+  },
+  "models": {
+    "OWS fixed r=0.25": {
+      "rounds": [
+        {
+          "p50": 139.3093065,
+          "p95": 147.74509225,
+          "p99": 159.84099887,
+          "mean": 140.61291647
+        },
+        {
+          "p50": 141.778463,
+          "p95": 163.82376154999997,
+          "p99": 176.18769822,
+          "mean": 145.662255046
+        },
+        {
+          "p50": 140.241207,
+          "p95": 154.41163755,
+          "p99": 160.53533589,
+          "mean": 142.357084294
+        }
+      ],
+      "median_of_rounds": {
+        "p50": 140.241207,
+        "p95": 154.41163755,
+        "p99": 160.53533589,
+        "mean": 142.357084294
+      },
+      "fps": 7.024588940967425,
+      "round_mean_range_ms": 5.049338576000025
+    },
+    "OWS adaptive": {
+      "rounds": [
+        {
+          "p50": 122.2352825,
+          "p95": 142.99066824999997,
+          "p99": 155.79407548999998,
+          "mean": 125.834411286
+        },
+        {
+          "p50": 124.903869,
+          "p95": 150.2515033,
+          "p99": 167.80531752999994,
+          "mean": 129.477196918
+        },
+        {
+          "p50": 123.072424,
+          "p95": 150.87747535,
+          "p99": 158.73499001000002,
+          "mean": 127.901769652
+        }
+      ],
+      "median_of_rounds": {
+        "p50": 123.072424,
+        "p95": 150.2515033,
+        "p99": 158.73499001000002,
+        "mean": 127.901769652
+      },
+      "fps": 7.818500109270091,
+      "round_mean_range_ms": 3.642785631999999
+    },
+    "OWS adaptive cap0.25": {
+      "rounds": [
+        {
+          "p50": 122.7729925,
+          "p95": 145.2778293,
+          "p99": 156.03322157,
+          "mean": 126.99376116799999
+        },
+        {
+          "p50": 124.2819985,
+          "p95": 143.99386105,
+          "p99": 156.66067342999997,
+          "mean": 128.025264996
+        },
+        {
+          "p50": 122.51791850000001,
+          "p95": 144.01323745,
+          "p99": 158.64677519,
+          "mean": 126.667159432
+        }
+      ],
+      "median_of_rounds": {
+        "p50": 122.7729925,
+        "p95": 144.01323745,
+        "p99": 156.66067342999997,
+        "mean": 126.99376116799999
+      },
+      "fps": 7.874402575391876,
+      "round_mean_range_ms": 1.3581055639999988
+    },
+    "OWS fixed r=1": {
+      "rounds": [
+        {
+          "p50": 294.2114875,
+          "p95": 323.7680918,
+          "p99": 334.1455657,
+          "mean": 298.93387624
+        },
+        {
+          "p50": 296.6487475,
+          "p95": 334.2524252999999,
+          "p99": 362.51230868,
+          "mean": 304.230679354
+        },
+        {
+          "p50": 294.7683845,
+          "p95": 322.09018375,
+          "p99": 332.47613931999996,
+          "mean": 298.72316536799997
+        }
+      ],
+      "median_of_rounds": {
+        "p50": 294.7683845,
+        "p95": 323.7680918,
+        "p99": 334.1455657,
+        "mean": 298.93387624
+      },
+      "fps": 3.3452214000568703,
+      "round_mean_range_ms": 5.507513986000049
+    },
+    "Same-width dense": {
+      "rounds": [
+        {
+          "p50": 190.2592535,
+          "p95": 215.6912386,
+          "p99": 220.97970798999995,
+          "mean": 193.682586804
+        },
+        {
+          "p50": 188.514523,
+          "p95": 205.7361989,
+          "p99": 214.46294956999998,
+          "mean": 191.540832652
+        },
+        {
+          "p50": 188.12938350000002,
+          "p95": 210.80049085,
+          "p99": 223.04768658999998,
+          "mean": 191.557437276
+        }
+      ],
+      "median_of_rounds": {
+        "p50": 188.514523,
+        "p95": 210.80049085,
+        "p99": 220.97970798999995,
+        "mean": 191.557437276
+      },
+      "fps": 5.220366351838268,
+      "round_mean_range_ms": 2.1417541520000043
+    },
+    "YOLO26s": {
+      "rounds": [
+        {
+          "p50": 106.663045,
+          "p95": 117.2633474,
+          "p99": 121.91599267999999,
+          "mean": 108.03581050599999
+        },
+        {
+          "p50": 107.2671455,
+          "p95": 118.0355909,
+          "p99": 122.69143412,
+          "mean": 108.82596716
+        },
+        {
+          "p50": 106.92008150000001,
+          "p95": 118.686634,
+          "p99": 123.94361892,
+          "mean": 108.75839038
+        }
+      ],
+      "median_of_rounds": {
+        "p50": 106.92008150000001,
+        "p95": 118.0355909,
+        "p99": 122.69143412,
+        "mean": 108.75839038
+      },
+      "fps": 9.194692901448953,
+      "round_mean_range_ms": 0.7901566540000147
+    },
+    "Narrow dense P2": {
+      "rounds": [
+        {
+          "p50": 154.17217399999998,
+          "p95": 171.65114289999997,
+          "p99": 181.13776095999998,
+          "mean": 156.323935172
+        },
+        {
+          "p50": 152.7275625,
+          "p95": 169.09690165,
+          "p99": 175.37541292,
+          "mean": 155.201632018
+        },
+        {
+          "p50": 152.5141245,
+          "p95": 169.4368551,
+          "p99": 173.45769127,
+          "mean": 154.69918468
+        }
+      ],
+      "median_of_rounds": {
+        "p50": 152.7275625,
+        "p95": 169.4368551,
+        "p99": 175.37541292,
+        "mean": 155.201632018
+      },
+      "fps": 6.443231214759532,
+      "round_mean_range_ms": 1.624750492000004
+    }
+  },
+  "diagnostic": {
+    "OWS fixed r=0.25": {
+      "forward": {
+        "p50": 139.193508,
+        "p95": 142.6784491,
+        "p99": 143.06386924,
+        "mean": 139.34615866
+      },
+      "nms": {
+        "p50": 0.787952,
+        "p95": 1.2568320499999992,
+        "p99": 2.4573949399999964,
+        "mean": 0.8925694399999999
+      },
+      "raw_forward_nms_ms": [
+        [
+          140.001517,
+          0.786772
+        ],
+        [
+          137.965033,
+          0.800973
+        ],
+        [
+          138.162591,
+          0.71507
+        ],
+        [
+          139.496556,
+          0.764821
+        ],
+        [
+          138.834038,
+          0.774212
+        ],
+        [
+          139.267897,
+          0.73344
+        ],
+        [
+          140.197164,
+          0.71646
+        ],
+        [
+          138.912491,
+          0.689999
+        ],
+        [
+          142.633546,
+          0.697979
+        ],
+        [
+          138.501215,
+          0.736691
+        ],
+        [
+          137.444011,
+          0.74168
+        ],
+        [
+          140.382303,
+          0.691048
+        ],
+        [
+          140.211695,
+          0.72284
+        ],
+        [
+          143.121505,
+          0.857776
+        ],
+        [
+          139.983346,
+          0.753041
+        ],
+        [
+          140.269988,
+          0.73237
+        ],
+        [
+          138.048126,
+          0.784693
+        ],
+        [
+          143.003881,
+          0.742751
+        ],
+        [
+          139.196053,
+          0.861956
+        ],
+        [
+          138.221093,
+          0.754321
+        ],
+        [
+          137.90327,
+          0.703529
+        ],
+        [
+          141.641393,
+          0.73044
+        ],
+        [
+          139.091269,
+          0.750001
+        ],
+        [
+          139.387731,
+          0.71501
+        ],
+        [
+          137.914911,
+          0.761421
+        ],
+        [
+          138.044585,
+          0.695009
+        ],
+        [
+          139.720375,
+          1.016102
+        ],
+        [
+          139.050487,
+          1.548374
+        ],
+        [
+          138.62954,
+          0.938198
+        ],
+        [
+          138.926833,
+          0.789132
+        ],
+        [
+          138.726774,
+          0.853715
+        ],
+        [
+          139.301487,
+          0.763002
+        ],
+        [
+          138.813308,
+          0.756271
+        ],
+        [
+          137.584606,
+          0.991521
+        ],
+        [
+          139.471465,
+          1.090754
+        ],
+        [
+          139.525197,
+          0.797532
+        ],
+        [
+          139.190963,
+          0.934578
+        ],
+        [
+          138.137459,
+          0.9532
+        ],
+        [
+          139.942864,
+          0.994031
+        ],
+        [
+          139.068867,
+          1.386167
+        ],
+        [
+          137.832137,
+          3.330768
+        ],
+        [
+          137.937712,
+          0.799913
+        ],
+        [
+          142.715188,
+          1.098756
+        ],
+        [
+          139.271586,
+          0.926978
+        ],
+        [
+          139.775766,
+          0.924279
+        ],
+        [
+          138.459242,
+          0.845945
+        ],
+        [
+          139.916934,
+          0.855875
+        ],
+        [
+          139.574409,
+          0.871746
+        ],
+        [
+          138.364699,
+          0.873686
+        ],
+        [
+          139.532827,
+          0.873646
+        ]
+      ]
+    },
+    "OWS adaptive": {
+      "forward": {
+        "p50": 121.12724750000001,
+        "p95": 141.33511385,
+        "p99": 159.53527570999995,
+        "mean": 125.21968138
+      },
+      "nms": {
+        "p50": 0.7968630000000001,
+        "p95": 1.2543905999999991,
+        "p99": 2.609435679999996,
+        "mean": 0.8961186200000002
+      },
+      "raw_forward_nms_ms": [
+        [
+          125.629303,
+          0.786252
+        ],
+        [
+          120.637657,
+          0.796973
+        ],
+        [
+          119.72265,
+          0.72776
+        ],
+        [
+          117.510789,
+          0.74623
+        ],
+        [
+          117.56647,
+          0.759992
+        ],
+        [
+          115.992955,
+          0.734041
+        ],
+        [
+          118.123373,
+          0.800673
+        ],
+        [
+          117.354332,
+          0.711989
+        ],
+        [
+          117.235587,
+          0.70858
+        ],
+        [
+          116.818859,
+          0.756202
+        ],
+        [
+          115.633471,
+          0.745721
+        ],
+        [
+          116.217424,
+          0.702579
+        ],
+        [
+          116.153721,
+          0.72285
+        ],
+        [
+          121.130998,
+          0.865326
+        ],
+        [
+          115.575888,
+          0.764161
+        ],
+        [
+          115.689583,
+          0.7205
+        ],
+        [
+          140.380291,
+          0.781992
+        ],
+        [
+          121.549924,
+          0.735931
+        ],
+        [
+          139.12609,
+          0.850445
+        ],
+        [
+          120.70416,
+          0.73665
+        ],
+        [
+          119.914577,
+          0.698719
+        ],
+        [
+          122.223112,
+          0.697478
+        ],
+        [
+          121.123497,
+          0.74119
+        ],
+        [
+          120.863286,
+          0.705179
+        ],
+        [
+          120.118445,
+          0.754282
+        ],
+        [
+          116.59112,
+          0.689908
+        ],
+        [
+          141.414164,
+          1.004251
+        ],
+        [
+          139.461333,
+          1.528813
+        ],
+        [
+          120.446029,
+          0.931629
+        ],
+        [
+          122.004473,
+          0.885487
+        ],
+        [
+          121.464891,
+          0.839675
+        ],
+        [
+          121.890568,
+          0.755261
+        ],
+        [
+          115.841599,
+          0.763231
+        ],
+        [
+          121.047753,
+          0.996972
+        ],
+        [
+          139.522296,
+          1.102155
+        ],
+        [
+          121.367617,
+          0.796753
+        ],
+        [
+          138.497143,
+          0.918098
+        ],
+        [
+          143.197007,
+          0.96608
+        ],
+        [
+          141.238497,
+          0.942388
+        ],
+        [
+          139.605369,
+          1.378947
+        ],
+        [
+          175.232828,
+          3.647681
+        ],
+        [
+          122.157139,
+          0.800493
+        ],
+        [
+          121.465701,
+          1.065374
+        ],
+        [
+          120.639887,
+          0.912408
+        ],
+        [
+          137.94335,
+          0.924368
+        ],
+        [
+          124.252126,
+          0.831355
+        ],
+        [
+          121.425819,
+          0.810563
+        ],
+        [
+          121.398617,
+          0.857576
+        ],
+        [
+          139.577878,
+          0.864806
+        ],
+        [
+          120.304423,
+          0.839964
+        ]
+      ]
+    },
+    "OWS adaptive cap0.25": {
+      "forward": {
+        "p50": 121.352546,
+        "p95": 140.45895485,
+        "p99": 141.89727828,
+        "mean": 124.86611082000002
+      },
+      "nms": {
+        "p50": 0.8063535,
+        "p95": 1.2408665499999991,
+        "p99": 2.476386369999996,
+        "mean": 0.89493936
+      },
+      "raw_forward_nms_ms": [
+        [
+          121.309824,
+          0.814603
+        ],
+        [
+          120.231149,
+          0.824064
+        ],
+        [
+          115.4,
+          0.73869
+        ],
+        [
+          117.32523,
+          0.755801
+        ],
+        [
+          116.967425,
+          0.744461
+        ],
+        [
+          120.607206,
+          0.7234
+        ],
+        [
+          115.40364,
+          0.740191
+        ],
+        [
+          115.689403,
+          0.693138
+        ],
+        [
+          117.065419,
+          0.677918
+        ],
+        [
+          117.933034,
+          0.748961
+        ],
+        [
+          121.92859,
+          0.742261
+        ],
+        [
+          116.152631,
+          0.701939
+        ],
+        [
+          117.734227,
+          0.71825
+        ],
+        [
+          121.038593,
+          0.847975
+        ],
+        [
+          115.846979,
+          0.773752
+        ],
+        [
+          115.704243,
+          0.712699
+        ],
+        [
+          138.828476,
+          0.792353
+        ],
+        [
+          129.880318,
+          0.842514
+        ],
+        [
+          139.382049,
+          0.848055
+        ],
+        [
+          122.91314,
+          0.788542
+        ],
+        [
+          116.169642,
+          0.71699
+        ],
+        [
+          125.374531,
+          0.782862
+        ],
+        [
+          122.181689,
+          0.761002
+        ],
+        [
+          120.360295,
+          0.71473
+        ],
+        [
+          120.768542,
+          0.752991
+        ],
+        [
+          121.547824,
+          0.694659
+        ],
+        [
+          140.090379,
+          0.99301
+        ],
+        [
+          138.722093,
+          1.543093
+        ],
+        [
+          120.076233,
+          0.95415
+        ],
+        [
+          126.032689,
+          0.792783
+        ],
+        [
+          121.21077,
+          0.828184
+        ],
+        [
+          120.232189,
+          0.762212
+        ],
+        [
+          115.505455,
+          0.768972
+        ],
+        [
+          121.629007,
+          1.005482
+        ],
+        [
+          139.344428,
+          1.090485
+        ],
+        [
+          123.916671,
+          0.812984
+        ],
+        [
+          138.753743,
+          0.922708
+        ],
+        [
+          140.741036,
+          0.992351
+        ],
+        [
+          141.672864,
+          0.946399
+        ],
+        [
+          138.551425,
+          1.363906
+        ],
+        [
+          140.114189,
+          3.37308
+        ],
+        [
+          122.039074,
+          0.806133
+        ],
+        [
+          123.534655,
+          1.046883
+        ],
+        [
+          121.2273,
+          0.924598
+        ],
+        [
+          142.112892,
+          0.939179
+        ],
+        [
+          120.744531,
+          0.846395
+        ],
+        [
+          121.805353,
+          0.806574
+        ],
+        [
+          121.395268,
+          0.861455
+        ],
+        [
+          139.104547,
+          0.871866
+        ],
+        [
+          121.004651,
+          0.841285
+        ]
+      ]
+    },
+    "OWS fixed r=1": {
+      "forward": {
+        "p50": 293.76904049999996,
+        "p95": 298.60739705,
+        "p99": 306.60312891,
+        "mean": 294.57879679999996
+      },
+      "nms": {
+        "p50": 0.8184484999999999,
+        "p95": 1.2602234999999995,
+        "p99": 2.6306653799999955,
+        "mean": 0.9109366999999999
+      },
+      "raw_forward_nms_ms": [
+        [
+          294.749316,
+          0.800263
+        ],
+        [
+          297.156636,
+          0.875016
+        ],
+        [
+          293.206022,
+          0.7137
+        ],
+        [
+          296.600933,
+          0.74069
+        ],
+        [
+          296.435147,
+          0.754651
+        ],
+        [
+          294.151691,
+          0.734601
+        ],
+        [
+          293.719094,
+          0.74621
+        ],
+        [
+          297.917977,
+          0.696629
+        ],
+        [
+          293.244784,
+          0.683929
+        ],
+        [
+          292.450902,
+          0.764381
+        ],
+        [
+          293.649151,
+          0.760961
+        ],
+        [
+          294.894661,
+          0.696089
+        ],
+        [
+          296.04721,
+          0.7429
+        ],
+        [
+          291.906898,
+          0.877266
+        ],
+        [
+          301.621989,
+          0.784172
+        ],
+        [
+          291.535704,
+          0.699918
+        ],
+        [
+          299.171468,
+          0.782943
+        ],
+        [
+          292.698801,
+          0.815094
+        ],
+        [
+          296.416325,
+          0.829254
+        ],
+        [
+          291.093804,
+          0.744501
+        ],
+        [
+          292.472012,
+          0.7212
+        ],
+        [
+          292.606707,
+          0.763411
+        ],
+        [
+          291.689449,
+          0.758601
+        ],
+        [
+          293.818987,
+          0.72893
+        ],
+        [
+          291.521312,
+          0.951839
+        ],
+        [
+          293.583057,
+          0.690148
+        ],
+        [
+          291.875517,
+          1.010351
+        ],
+        [
+          296.064889,
+          1.546284
+        ],
+        [
+          291.569654,
+          0.939399
+        ],
+        [
+          292.651669,
+          0.796573
+        ],
+        [
+          297.397725,
+          0.831444
+        ],
+        [
+          291.855605,
+          0.764421
+        ],
+        [
+          294.087567,
+          0.765222
+        ],
+        [
+          311.38893,
+          1.074455
+        ],
+        [
+          296.284668,
+          1.133256
+        ],
+        [
+          295.496346,
+          0.831894
+        ],
+        [
+          297.677655,
+          0.933419
+        ],
+        [
+          292.151907,
+          0.97356
+        ],
+        [
+          294.012424,
+          0.96316
+        ],
+        [
+          292.93216,
+          1.364106
+        ],
+        [
+          292.528522,
+          3.672522
+        ],
+        [
+          294.937352,
+          0.868336
+        ],
+        [
+          290.142125,
+          1.027402
+        ],
+        [
+          296.903403,
+          0.959139
+        ],
+        [
+          291.891116,
+          0.930779
+        ],
+        [
+          296.127601,
+          0.863726
+        ],
+        [
+          293.41722,
+          0.821803
+        ],
+        [
+          295.928952,
+          0.898197
+        ],
+        [
+          291.97517,
+          0.860985
+        ],
+        [
+          295.281626,
+          0.859105
+        ]
+      ]
+    },
+    "Same-width dense": {
+      "forward": {
+        "p50": 185.91698050000002,
+        "p95": 190.4975039,
+        "p99": 192.19363168,
+        "mean": 186.59459550000003
+      },
+      "nms": {
+        "p50": 0.8600355,
+        "p95": 1.2874200499999993,
+        "p99": 2.5460874199999965,
+        "mean": 0.9521847800000001
+      },
+      "raw_forward_nms_ms": [
+        [
+          185.537671,
+          0.826214
+        ],
+        [
+          187.194688,
+          0.860156
+        ],
+        [
+          189.385919,
+          0.770561
+        ],
+        [
+          185.474218,
+          0.783702
+        ],
+        [
+          186.897436,
+          0.790803
+        ],
+        [
+          184.793429,
+          0.801613
+        ],
+        [
+          185.473158,
+          0.750751
+        ],
+        [
+          186.72511,
+          0.710109
+        ],
+        [
+          188.642698,
+          0.72577
+        ],
+        [
+          185.833412,
+          0.776982
+        ],
+        [
+          188.994722,
+          0.953169
+        ],
+        [
+          185.990959,
+          0.73256
+        ],
+        [
+          186.568462,
+          0.748261
+        ],
+        [
+          186.158486,
+          0.897077
+        ],
+        [
+          185.328651,
+          0.838745
+        ],
+        [
+          185.863954,
+          0.74482
+        ],
+        [
+          186.02997,
+          0.828664
+        ],
+        [
+          185.599822,
+          0.812164
+        ],
+        [
+          186.478369,
+          0.905627
+        ],
+        [
+          185.360782,
+          0.783743
+        ],
+        [
+          184.530858,
+          0.748821
+        ],
+        [
+          190.39735,
+          0.817333
+        ],
+        [
+          188.45404,
+          0.784322
+        ],
+        [
+          185.008208,
+          0.757561
+        ],
+        [
+          186.480079,
+          0.859915
+        ],
+        [
+          190.579448,
+          0.753961
+        ],
+        [
+          184.747987,
+          1.040902
+        ],
+        [
+          191.85052,
+          1.643978
+        ],
+        [
+          184.669603,
+          0.994361
+        ],
+        [
+          184.917944,
+          0.838364
+        ],
+        [
+          188.147707,
+          0.886747
+        ],
+        [
+          184.623732,
+          0.829204
+        ],
+        [
+          184.709586,
+          0.804933
+        ],
+        [
+          188.414478,
+          1.107686
+        ],
+        [
+          188.390837,
+          1.131577
+        ],
+        [
+          184.252467,
+          0.955219
+        ],
+        [
+          187.519601,
+          0.992491
+        ],
+        [
+          185.918325,
+          1.114986
+        ],
+        [
+          188.633667,
+          0.97199
+        ],
+        [
+          192.523288,
+          1.414928
+        ],
+        [
+          183.569628,
+          3.41282
+        ],
+        [
+          185.740058,
+          0.893567
+        ],
+        [
+          185.915636,
+          1.100025
+        ],
+        [
+          185.377903,
+          0.97884
+        ],
+        [
+          185.276798,
+          0.990881
+        ],
+        [
+          188.418408,
+          0.908087
+        ],
+        [
+          185.131763,
+          0.949069
+        ],
+        [
+          185.828881,
+          1.042473
+        ],
+        [
+          186.409814,
+          0.927129
+        ],
+        [
+          184.959245,
+          0.915578
+        ]
+      ]
+    },
+    "YOLO26s": {
+      "forward": {
+        "p50": 105.88898,
+        "p95": 109.49629525,
+        "p99": 110.46335171999999,
+        "mean": 106.21069934
+      },
+      "nms": {
+        "p50": 0.6351165,
+        "p95": 0.826985,
+        "p99": 1.2650430399999988,
+        "mean": 0.67447006
+      },
+      "raw_forward_nms_ms": [
+        [
+          105.841114,
+          0.668117
+        ],
+        [
+          109.87252,
+          0.761491
+        ],
+        [
+          106.925708,
+          0.586414
+        ],
+        [
+          105.743159,
+          0.583935
+        ],
+        [
+          106.054143,
+          0.610205
+        ],
+        [
+          106.418007,
+          0.588735
+        ],
+        [
+          108.127327,
+          0.556033
+        ],
+        [
+          107.062944,
+          0.529692
+        ],
+        [
+          106.407247,
+          0.559933
+        ],
+        [
+          105.179286,
+          0.591655
+        ],
+        [
+          105.981639,
+          0.556403
+        ],
+        [
+          107.005011,
+          0.555633
+        ],
+        [
+          106.213719,
+          0.605164
+        ],
+        [
+          105.377974,
+          0.686949
+        ],
+        [
+          104.753589,
+          0.783692
+        ],
+        [
+          105.198897,
+          0.550923
+        ],
+        [
+          106.302362,
+          0.589885
+        ],
+        [
+          107.011741,
+          0.603595
+        ],
+        [
+          109.036465,
+          0.680808
+        ],
+        [
+          105.281101,
+          0.566143
+        ],
+        [
+          105.670147,
+          0.546422
+        ],
+        [
+          106.339684,
+          0.607245
+        ],
+        [
+          105.950398,
+          0.557613
+        ],
+        [
+          105.868474,
+          0.563373
+        ],
+        [
+          105.086562,
+          0.616195
+        ],
+        [
+          104.926595,
+          0.748461
+        ],
+        [
+          106.375685,
+          0.760541
+        ],
+        [
+          106.635696,
+          0.96103
+        ],
+        [
+          105.577993,
+          0.680398
+        ],
+        [
+          104.946966,
+          0.816134
+        ],
+        [
+          105.76186,
+          0.638887
+        ],
+        [
+          105.651415,
+          0.628876
+        ],
+        [
+          105.99671,
+          0.626356
+        ],
+        [
+          105.741959,
+          0.740901
+        ],
+        [
+          106.116905,
+          0.761831
+        ],
+        [
+          105.124924,
+          0.628096
+        ],
+        [
+          105.390365,
+          0.727599
+        ],
+        [
+          106.440408,
+          0.661898
+        ],
+        [
+          105.909486,
+          0.655297
+        ],
+        [
+          105.52627,
+          0.825214
+        ],
+        [
+          105.834233,
+          1.557134
+        ],
+        [
+          104.80339,
+          0.828434
+        ],
+        [
+          105.360493,
+          0.71664
+        ],
+        [
+          106.322583,
+          0.670998
+        ],
+        [
+          110.447403,
+          0.678388
+        ],
+        [
+          105.492829,
+          0.657157
+        ],
+        [
+          104.961637,
+          0.628356
+        ],
+        [
+          105.007519,
+          0.690959
+        ],
+        [
+          106.99375,
+          0.696319
+        ],
+        [
+          110.478675,
+          0.631346
+        ]
+      ]
+    },
+    "Narrow dense P2": {
+      "forward": {
+        "p50": 152.5984355,
+        "p95": 161.63898315,
+        "p99": 174.41776055999998,
+        "mean": 152.87974075999998
+      },
+      "nms": {
+        "p50": 0.7866474999999999,
+        "p95": 1.3172862999999997,
+        "p99": 3.4715196499999976,
+        "mean": 0.9340797200000001
+      },
+      "raw_forward_nms_ms": [
+        [
+          148.836165,
+          0.757562
+        ],
+        [
+          153.468656,
+          0.789513
+        ],
+        [
+          140.775263,
+          0.703339
+        ],
+        [
+          150.096348,
+          0.72127
+        ],
+        [
+          150.332027,
+          0.783782
+        ],
+        [
+          149.68506,
+          0.73043
+        ],
+        [
+          151.187122,
+          0.705089
+        ],
+        [
+          152.320879,
+          0.678618
+        ],
+        [
+          149.973652,
+          0.688288
+        ],
+        [
+          153.705687,
+          0.73525
+        ],
+        [
+          183.285955,
+          0.708259
+        ],
+        [
+          153.077089,
+          0.690499
+        ],
+        [
+          151.800488,
+          0.703009
+        ],
+        [
+          154.857103,
+          0.871686
+        ],
+        [
+          154.406684,
+          0.742981
+        ],
+        [
+          142.232653,
+          0.668148
+        ],
+        [
+          149.93902,
+          0.774372
+        ],
+        [
+          156.73548,
+          4.1123
+        ],
+        [
+          154.815231,
+          0.854885
+        ],
+        [
+          152.702664,
+          0.73145
+        ],
+        [
+          153.014207,
+          0.735111
+        ],
+        [
+          157.143837,
+          0.72384
+        ],
+        [
+          152.647873,
+          0.805643
+        ],
+        [
+          150.108958,
+          0.682348
+        ],
+        [
+          155.99163,
+          0.73512
+        ],
+        [
+          151.910662,
+          0.660307
+        ],
+        [
+          152.136431,
+          0.96543
+        ],
+        [
+          155.723839,
+          1.378597
+        ],
+        [
+          151.182682,
+          0.892956
+        ],
+        [
+          152.245426,
+          0.774102
+        ],
+        [
+          141.905779,
+          0.846195
+        ],
+        [
+          150.577747,
+          0.761141
+        ],
+        [
+          154.980338,
+          0.764341
+        ],
+        [
+          160.528097,
+          1.023432
+        ],
+        [
+          152.548998,
+          1.031102
+        ],
+        [
+          152.85483,
+          0.774002
+        ],
+        [
+          153.218526,
+          0.897127
+        ],
+        [
+          157.46047,
+          1.072104
+        ],
+        [
+          165.187599,
+          0.958779
+        ],
+        [
+          162.54789,
+          1.242351
+        ],
+        [
+          153.463005,
+          2.804585
+        ],
+        [
+          143.689022,
+          0.851055
+        ],
+        [
+          150.233332,
+          1.064544
+        ],
+        [
+          152.285486,
+          0.863206
+        ],
+        [
+          153.650223,
+          0.95539
+        ],
+        [
+          153.10842,
+          0.836365
+        ],
+        [
+          142.135778,
+          0.853796
+        ],
+        [
+          150.67404,
+          0.919538
+        ],
+        [
+          154.519819,
+          0.872666
+        ],
+        [
+          152.078868,
+          0.808083
+        ]
+      ]
+    }
+  }
+}

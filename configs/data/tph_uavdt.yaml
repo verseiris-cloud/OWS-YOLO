@@ -1,0 +1,6 @@
+# transfer test of TPH-YOLOv5 (Table 6): UAVDT test set with the 10 VisDrone class names (outputs mapped by tools/transfer/xds_conv.py)
+train: xds/ds_v5/uavdt/images/test
+val: xds/ds_v5/uavdt/images/test
+test: xds/ds_v5/uavdt/images/test
+nc: 10
+names: ['pedestrian', 'people', 'bicycle', 'car', 'van', 'truck', 'tricycle', 'awning-tricycle', 'bus', 'motor']

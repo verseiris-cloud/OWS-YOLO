@@ -1,0 +1,114 @@
+{
+  "OWS-YOLO_ft2": [
+    {
+      "tag": "ows_ft2_s0",
+      "protocol": "native UAVDT classes (fine-tuned)",
+      "class_aware_mAP50": 37.875,
+      "class_aware_mAP50_95": 21.765,
+      "ignored_dets": 385975,
+      "AP70_python": 53.771,
+      "official_devkit_AP70": 53.77,
+      "iou_curve": {
+        "AP50": 80.56,
+        "AP55": 77.69,
+        "AP60": 72.755,
+        "AP65": 64.937,
+        "AP70": 53.771,
+        "AP75": 40.091
+      },
+      "devkit_txt_dir": "runs/uavdt/devkit_txts/ows_ft2_s0"
+    },
+    {
+      "tag": "ows_ft2_s1",
+      "protocol": "native UAVDT classes (fine-tuned)",
+      "class_aware_mAP50": 39.595,
+      "class_aware_mAP50_95": 22.973,
+      "ignored_dets": 470361,
+      "AP70_python": 53.085,
+      "official_devkit_AP70": 53.09,
+      "iou_curve": {
+        "AP50": 79.326,
+        "AP55": 76.492,
+        "AP60": 71.697,
+        "AP65": 63.985,
+        "AP70": 53.085,
+        "AP75": 39.954
+      },
+      "devkit_txt_dir": "runs/uavdt/devkit_txts/ows_ft2_s1"
+    },
+    {
+      "tag": "ows_ft2_s2",
+      "protocol": "native UAVDT classes (fine-tuned)",
+      "class_aware_mAP50": 39.449,
+      "class_aware_mAP50_95": 22.706,
+      "ignored_dets": 454900,
+      "AP70_python": 53.009,
+      "official_devkit_AP70": 53.01,
+      "iou_curve": {
+        "AP50": 80.041,
+        "AP55": 77.36,
+        "AP60": 72.473,
+        "AP65": 64.487,
+        "AP70": 53.009,
+        "AP75": 38.99
+      },
+      "devkit_txt_dir": "runs/uavdt/devkit_txts/ows_ft2_s2"
+    }
+  ],
+  "YOLO26s_ft2": [
+    {
+      "tag": "y26s_ft2_s0",
+      "protocol": "native UAVDT classes (fine-tuned)",
+      "class_aware_mAP50": 37.02,
+      "class_aware_mAP50_95": 21.743,
+      "ignored_dets": 246164,
+      "AP70_python": 52.852,
+      "official_devkit_AP70": 52.85,
+      "iou_curve": {
+        "AP50": 77.707,
+        "AP55": 74.561,
+        "AP60": 69.919,
+        "AP65": 62.935,
+        "AP70": 52.852,
+        "AP75": 39.732
+      },
+      "devkit_txt_dir": "runs/uavdt/devkit_txts/y26s_ft2_s0"
+    },
+    {
+      "tag": "y26s_ft2_s1",
+      "protocol": "native UAVDT classes (fine-tuned)",
+      "class_aware_mAP50": 38.234,
+      "class_aware_mAP50_95": 22.18,
+      "ignored_dets": 245791,
+      "AP70_python": 51.157,
+      "official_devkit_AP70": 51.16,
+      "iou_curve": {
+        "AP50": 77.159,
+        "AP55": 73.535,
+        "AP60": 68.294,
+        "AP65": 60.973,
+        "AP70": 51.157,
+        "AP75": 39.144
+      },
+      "devkit_txt_dir": "runs/uavdt/devkit_txts/y26s_ft2_s1"
+    },
+    {
+      "tag": "y26s_ft2_s2",
+      "protocol": "native UAVDT classes (fine-tuned)",
+      "class_aware_mAP50": 36.349,
+      "class_aware_mAP50_95": 20.617,
+      "ignored_dets": 242087,
+      "AP70_python": 49.745,
+      "official_devkit_AP70": 49.74,
+      "iou_curve": {
+        "AP50": 77.221,
+        "AP55": 73.68,
+        "AP60": 68.329,
+        "AP65": 60.385,
+        "AP70": 49.745,
+        "AP75": 36.641
+      },
+      "devkit_txt_dir": "runs/uavdt/devkit_txts/y26s_ft2_s2"
+    }
+  ]
+}

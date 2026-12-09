@@ -1,0 +1,184 @@
+[
+  {
+    "tag": "vis_ows_ref_s0",
+    "protocol": "paper transfer (xds_conv: car+van->car, truck, bus; merge NMS 0.7; ignore; max_det 500)",
+    "AP70_python": 35.9,
+    "official_devkit_AP70": 35.89,
+    "iou_curve": {
+      "AP50": 67.956,
+      "AP55": 62.295,
+      "AP60": 54.727,
+      "AP65": 45.763,
+      "AP70": 35.898,
+      "AP75": 25.125
+    },
+    "conv_stats": {
+      "in": "runs/finetuned_uavdt/stage/vis_ows_ref_s0/predictions.json",
+      "raw": 7588354,
+      "mapped": 4643508,
+      "ignored": 2255237,
+      "merge_nms_or_cap": 482850,
+      "kept": 1905421,
+      "images_with_dets": 16577,
+      "uavdt_AP70": 0.359,
+      "n_gt": 375884
+    },
+    "devkit_txt_dir": "runs/finetuned_uavdt/devkit_txts/vis_ows_ref_s0"
+  },
+  {
+    "tag": "vis_halo2_s0",
+    "protocol": "paper transfer (xds_conv: car+van->car, truck, bus; merge NMS 0.7; ignore; max_det 500)",
+    "AP70_python": 35.41,
+    "official_devkit_AP70": 35.42,
+    "iou_curve": {
+      "AP50": 67.52,
+      "AP55": 61.837,
+      "AP60": 54.207,
+      "AP65": 45.221,
+      "AP70": 35.414,
+      "AP75": 24.494
+    },
+    "conv_stats": {
+      "in": "runs/finetuned_uavdt/stage/vis_halo2_s0/predictions.json",
+      "raw": 7526111,
+      "mapped": 4728146,
+      "ignored": 2303693,
+      "merge_nms_or_cap": 536935,
+      "kept": 1887518,
+      "images_with_dets": 16592,
+      "uavdt_AP70": 0.3541,
+      "n_gt": 375884
+    },
+    "devkit_txt_dir": "runs/finetuned_uavdt/devkit_txts/vis_halo2_s0"
+  },
+  {
+    "tag": "vis_halo2_s1",
+    "protocol": "paper transfer (xds_conv: car+van->car, truck, bus; merge NMS 0.7; ignore; max_det 500)",
+    "AP70_python": 35.02,
+    "official_devkit_AP70": 35.02,
+    "iou_curve": {
+      "AP50": 67.696,
+      "AP55": 61.851,
+      "AP60": 54.038,
+      "AP65": 44.921,
+      "AP70": 35.018,
+      "AP75": 24.183
+    },
+    "conv_stats": {
+      "in": "runs/finetuned_uavdt/stage/vis_halo2_s1/predictions.json",
+      "raw": 7736011,
+      "mapped": 4765731,
+      "ignored": 2324615,
+      "merge_nms_or_cap": 514891,
+      "kept": 1926225,
+      "images_with_dets": 16592,
+      "uavdt_AP70": 0.3502,
+      "n_gt": 375884
+    },
+    "devkit_txt_dir": "runs/finetuned_uavdt/devkit_txts/vis_halo2_s1"
+  },
+  {
+    "tag": "vis_halo2_s2",
+    "protocol": "paper transfer (xds_conv: car+van->car, truck, bus; merge NMS 0.7; ignore; max_det 500)",
+    "AP70_python": 35.37,
+    "official_devkit_AP70": 35.37,
+    "iou_curve": {
+      "AP50": 69.363,
+      "AP55": 63.272,
+      "AP60": 55.002,
+      "AP65": 45.387,
+      "AP70": 35.371,
+      "AP75": 24.441
+    },
+    "conv_stats": {
+      "in": "runs/finetuned_uavdt/stage/vis_halo2_s2/predictions.json",
+      "raw": 7606561,
+      "mapped": 4722234,
+      "ignored": 2292652,
+      "merge_nms_or_cap": 513522,
+      "kept": 1916060,
+      "images_with_dets": 16592,
+      "uavdt_AP70": 0.3537,
+      "n_gt": 375884
+    },
+    "devkit_txt_dir": "runs/finetuned_uavdt/devkit_txts/vis_halo2_s2"
+  },
+  {
+    "tag": "vis_iou_aw_s0",
+    "protocol": "paper transfer (xds_conv: car+van->car, truck, bus; merge NMS 0.7; ignore; max_det 500)",
+    "AP70_python": 36.96,
+    "official_devkit_AP70": 36.96,
+    "iou_curve": {
+      "AP50": 69.591,
+      "AP55": 63.995,
+      "AP60": 56.222,
+      "AP65": 46.963,
+      "AP70": 36.964,
+      "AP75": 25.867
+    },
+    "conv_stats": {
+      "in": "runs/finetuned_uavdt/stage/vis_iou_aw_s0/predictions.json",
+      "raw": 8296000,
+      "mapped": 5059840,
+      "ignored": 2326545,
+      "merge_nms_or_cap": 591669,
+      "kept": 2141626,
+      "images_with_dets": 16592,
+      "uavdt_AP70": 0.3696,
+      "n_gt": 375884
+    },
+    "devkit_txt_dir": "runs/finetuned_uavdt/devkit_txts/vis_iou_aw_s0"
+  },
+  {
+    "tag": "vis_iou_aw_s1",
+    "protocol": "paper transfer (xds_conv: car+van->car, truck, bus; merge NMS 0.7; ignore; max_det 500)",
+    "AP70_python": 36.69,
+    "official_devkit_AP70": 36.69,
+    "iou_curve": {
+      "AP50": 69.264,
+      "AP55": 63.633,
+      "AP60": 55.876,
+      "AP65": 46.731,
+      "AP70": 36.689,
+      "AP75": 25.58
+    },
+    "conv_stats": {
+      "in": "runs/finetuned_uavdt/stage/vis_iou_aw_s1/predictions.json",
+      "raw": 8296000,
+      "mapped": 5087599,
+      "ignored": 2340630,
+      "merge_nms_or_cap": 586806,
+      "kept": 2160163,
+      "images_with_dets": 16592,
+      "uavdt_AP70": 0.3669,
+      "n_gt": 375884
+    },
+    "devkit_txt_dir": "runs/finetuned_uavdt/devkit_txts/vis_iou_aw_s1"
+  },
+  {
+    "tag": "vis_iou_aw_s2",
+    "protocol": "paper transfer (xds_conv: car+van->car, truck, bus; merge NMS 0.7; ignore; max_det 500)",
+    "AP70_python": 35.84,
+    "official_devkit_AP70": 35.84,
+    "iou_curve": {
+      "AP50": 67.581,
+      "AP55": 62.121,
+      "AP60": 54.654,
+      "AP65": 45.735,
+      "AP70": 35.841,
+      "AP75": 24.941
+    },
+    "conv_stats": {
+      "in": "runs/finetuned_uavdt/stage/vis_iou_aw_s2/predictions.json",
+      "raw": 8296000,
+      "mapped": 4907472,
+      "ignored": 2281553,
+      "merge_nms_or_cap": 581448,
+      "kept": 2044471,
+      "images_with_dets": 16592,
+      "uavdt_AP70": 0.3584,
+      "n_gt": 375884
+    },
+    "devkit_txt_dir": "runs/finetuned_uavdt/devkit_txts/vis_iou_aw_s2"
+  }
+]

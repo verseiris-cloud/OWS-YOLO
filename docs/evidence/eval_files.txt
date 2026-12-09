@@ -1,0 +1,4 @@
+main_tables/test_eval_fp32/eval_test_fp32_aitod_tt100k.csv
+main_tables/test_eval_fp32/eval_test_fp32_visdrone.csv
+budget/r_sweep_eval/eval_test_r_w_aitod_tt100k.csv
+budget/r_sweep_eval/eval_test_r_w_visdrone.csv

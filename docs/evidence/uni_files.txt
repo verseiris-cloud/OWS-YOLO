@@ -1,0 +1,9 @@
+experiments/equal_gflops/unified_score_report.json
+experiments/aitod/apm/p5sem/unified_score_report.json
+experiments/aitod/apm/resample/unified_score_report.json
+experiments/copypaste_distill/scored/unified_score_report.json
+experiments/aitod/controls/plain/unified_score_report.json
+experiments/aitod/diagnostics/scored/unified_score_report.json
+experiments/aitod/controls/p2nop5_densew/unified_score_report.json
+experiments/copypaste_distill/boxcp/unified_score_report.json
+experiments/aitod/scoring/unified_score_report.json

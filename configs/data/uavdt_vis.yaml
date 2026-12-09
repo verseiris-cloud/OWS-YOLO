@@ -1,0 +1,16 @@
+# transfer test: UAVDT test set with the 10 VisDrone classes (model outputs unchanged, mapped afterwards by xds_conv.py); labels are the 3 UAVDT classes, validator metrics here are not used
+path: datasets/UAVDT
+train: images/test
+val: images/test
+test: images/test
+names:
+  0: pedestrian
+  1: people
+  2: bicycle
+  3: car
+  4: van
+  5: truck
+  6: tricycle
+  7: awning-tricycle
+  8: bus
+  9: motor

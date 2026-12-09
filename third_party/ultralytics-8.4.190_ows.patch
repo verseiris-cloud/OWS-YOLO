@@ -1,0 +1,633 @@
+diff --git a/ultralytics/nn/modules/__init__.py b/ultralytics/nn/modules/__init__.py
+index f8abd8a..1582e32 100644
+--- a/ultralytics/nn/modules/__init__.py
++++ b/ultralytics/nn/modules/__init__.py
+@@ -49,6 +49,7 @@ from .block import (
+     GhostBottleneck,
+     HGBlock,
+     HGStem,
++    P5Sem,
+     ImagePoolingAttn,
+     MaxSigmoidAttnBlock,
+     Proto,
+@@ -80,6 +81,7 @@ from .head import (
+     OBB26,
+     Classify,
+     Depth,
++    DSHPDetect,
+     Detect,
+     LRPCHead,
+     Pose,
+@@ -148,6 +150,7 @@ __all__ = (
+     "Conv",
+     "Conv2",
+     "ConvTranspose",
++    "DSHPDetect",
+     "DWConv",
+     "DWConvTranspose2d",
+     "DeformableTransformerDecoder",
+@@ -161,6 +164,7 @@ __all__ = (
+     "HGStem",
+     "ImagePoolingAttn",
+     "Index",
++    "P5Sem",
+     "LRPCHead",
+     "LayerNorm2d",
+     "LightConv",
+diff --git a/ultralytics/nn/modules/block.py b/ultralytics/nn/modules/block.py
+index fb18043..f72f01b 100644
+--- a/ultralytics/nn/modules/block.py
++++ b/ultralytics/nn/modules/block.py
+@@ -47,6 +47,7 @@ __all__ = (
+     "HGBlock",
+     "HGStem",
+     "ImagePoolingAttn",
++    "P5Sem",
+     "Proto",
+     "RepC3",
+     "RepNCSPELAN4",
+@@ -960,6 +961,28 @@ class ADown(nn.Module):
+         return torch.cat((x1, x2), 1)
+ 
+ 
++class P5Sem(nn.Module):
++    """Lightweight stride-32 semantic enhancement for stride-16 (no-P5) backbones.
++
++    Downsamples P4 to stride-32, runs a single C3k2 block at reduced channels `cm`, projects back to `c1` at stride-32
++    (zero-initialized so pretrained P4 features are preserved at epoch 0), and adds the nearest-upsampled residual to P4.
++    """
++
++    def __init__(self, c1: int, c2: int, cm: int = 128, c3k: bool = True):
++        """Initialize P5Sem module."""
++        super().__init__()
++        self.down = Conv(c1, cm, 3, 2)
++        self.body = C3k2(cm, cm, 1, c3k)
++        self.proj = nn.Conv2d(cm, c2, 1, 1, bias=True)
++        nn.init.zeros_(self.proj.weight)
++        nn.init.zeros_(self.proj.bias)
++
++    def forward(self, x: torch.Tensor) -> torch.Tensor:
++        """Return P4 enhanced with stride-32 semantic residual."""
++        p5 = self.proj(self.body(self.down(x)))
++        return x + F.interpolate(p5, size=x.shape[-2:], mode="nearest")
++
++
+ class SPPELAN(nn.Module):
+     """SPP-ELAN."""
+ 
+diff --git a/ultralytics/nn/modules/head.py b/ultralytics/nn/modules/head.py
+index 2b4ae0b..a7533f4 100644
+--- a/ultralytics/nn/modules/head.py
++++ b/ultralytics/nn/modules/head.py
+@@ -15,7 +15,7 @@ from ultralytics.utils import LOGGER
+ from ultralytics.utils.tal import dist2bbox, dist2rbox, make_anchors
+ from ultralytics.utils.torch_utils import TORCH_1_11, fuse_conv_and_bn, smart_inference_mode
+ 
+-from .block import DFL, SAVPE, BNContrastiveHead, ContrastiveHead, Proto, Proto26, RealNVP, Residual, SwiGLUFFN
++from .block import DFL, SAVPE, BNContrastiveHead, C3k2, ContrastiveHead, Proto, Proto26, RealNVP, Residual, SwiGLUFFN
+ from .conv import Conv, DWConv
+ from .transformer import MLP, DeformableTransformerDecoder, DeformableTransformerDecoderLayer
+ from .utils import bias_init_with_prob
+@@ -23,6 +23,7 @@ from .utils import bias_init_with_prob
+ __all__ = (
+     "OBB",
+     "Classify",
++    "DSHPDetect",
+     "Depth",
+     "Detect",
+     "Pose",
+@@ -295,6 +296,265 @@ class Detect(nn.Module):
+                 setattr(self, name[8:] if end2end else name, None)
+ 
+ 
++class DSHPDetect(Detect):
++    """Detect head with a density-guided sparse P2 (stride 4) branch for tiny objects.
++
++    The P3-P5 heads are those of the base detector. A density head on P3 scores win x win P2-cell windows for the
++    presence of tiny objects; only the top-r fraction of windows (with a halo of context) is gathered, run through a
++    C3k2 block on cat(upsampled P3, B2) and the P2 heads, then scattered back to the P2 anchor grid. Anchors outside the
++    selected windows output a fixed empty prediction, so they carry no gradient and never reach the top-k at inference.
++
++    Inputs are [B2, P3, P4, P5]: B2 is the stride-4 backbone feature, P3-P5 the neck outputs used by the base head.
++    """
++
++    rand = False  # select windows at random (ablation)
++    occ_px = 32  # occupancy target: windows holding the center of an object below this many input pixels
++    dense = False  # run the window branch densely on the whole P2 plane (no selection, no halo; ablation)
++    iou_aware = False  # optional IoU-aware branch blending predicted IoU into confidence
++    iou_alpha = 0.5  # confidence exponent for IoU-aware blending: cls^(1-a) * iou^a
++    fast_mode = "orig"  # "orig" (reference) | "pt" (cached flat index) | "triton" (fused CUDA kernels)
++    pad = (0, 0)  # P2 rows and columns added so the windows tile the grid (stride-16 models)
++
++    def __init__(
++        self,
++        nc: int = 80,
++        reg_max: int = 16,
++        end2end: bool = False,
++        ch: tuple = (),
++        r: float = 0.25,
++        win: int = 8,
++        halo: int = 1,
++        rand: bool = False,
++        cw: float = 0.5,
++        n: int = 1,
++        occ: int = 32,
++        dense: bool = False,
++        iou_aware: bool = False,
++    ):
++        """Initialize the head.
++
++        Args:
++            nc (int): Number of classes.
++            reg_max (int): Maximum number of DFL channels.
++            end2end (bool): Whether to use end-to-end NMS-free detection.
++            ch (tuple): Channels of B2, P3, P4 and P5.
++            r (float): Fraction of P2 windows processed per image.
++            win (int): Window side in P2 cells. When it does not divide the P2 grid (stride-16 models pad images to
++                4 cells only), B2 and P3 are zero-padded for the window branch and the extra cells cropped after scatter.
++            halo (int): Context cells added on each side of a window.
++            rand (bool): Select windows uniformly at random instead of by density (ablation); the density head and its
++                loss are kept.
++            cw (float): Width of the window branch and the P2 heads as a fraction of the P3 width.
++            n (int): Number of C3k blocks in the window branch.
++            occ (int): Size threshold in input pixels (sqrt of box area) below which an object makes its window a
++                positive density target (ablation of the occupancy definition; default 32).
++            dense (bool): Run the window branch densely on the whole P2 plane (no selection, no halo; ablation).
++            iou_aware (bool): Add a lightweight IoU prediction head per level.
++        """
++        ch = tuple(ch)
++        super().__init__(nc, reg_max, end2end, ch[1:])
++        self.r, self.win, self.halo, self.rand = r, win, halo, rand
++        self.occ_px = occ
++        self.dense = dense
++        self.iou_aware = iou_aware
++        c = int(ch[1] * cw)  # P2 width; the default 0.5 is that of the -p2 configs
++        self.cv = C3k2(ch[0] + ch[1], c, n, True)
++        self.dens = nn.Sequential(DWConv(ch[1], ch[1], 3), nn.Conv2d(ch[1], 1, 1))
++        c2, c3 = max((16, c // 4, self.reg_max * 4)), max(c, min(self.nc, 100))
++        self.cv2.insert(0, nn.Sequential(Conv(c, c2, 3), Conv(c2, c2, 3), nn.Conv2d(c2, 4 * self.reg_max, 1)))
++        self.cv3.insert(
++            0,
++            nn.Sequential(
++                nn.Sequential(DWConv(c, c, 3), Conv(c, c3, 1)),
++                nn.Sequential(DWConv(c3, c3, 3), Conv(c3, c3, 1)),
++                nn.Conv2d(c3, self.nc, 1),
++            ),
++        )
++        if end2end:
++            self.one2one_cv2.insert(0, copy.deepcopy(self.cv2[0]))
++            self.one2one_cv3.insert(0, copy.deepcopy(self.cv3[0]))
++        if iou_aware:
++            iou_ch = (c, *ch[1:])
++            self.cv_iou = nn.ModuleList(nn.Conv2d(ci, 1, 1) for ci in iou_ch)
++            if end2end:
++                self.one2one_cv_iou = copy.deepcopy(self.cv_iou)
++        self.nl = len(ch)
++        self.stride = torch.zeros(self.nl)
++        self.p2 = self.density = self.windows = None
++        self._idx_cache = {}  # cached flat window-to-cell index tables keyed by (h, w, pad, win, halo, device)
++
++    def _get_idx_tables(
++        self, h: int, w: int, device: torch.device
++    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
++        """Return cached (b2_idx, p3_idx, scat_idx) tables for all windows on an (h, w) P2 grid (pt mode)."""
++        key = (h, w, self.pad, self.win, self.halo, device)
++        cache = getattr(self, "_idx_cache", None)
++        if cache is None:
++            cache = self._idx_cache = {}
++        if key not in cache:
++            hp, wp = h + self.pad[0], w + self.pad[1]
++            gh, gw = hp // self.win, wp // self.win
++            n_win = gh * gw
++            wids = torch.arange(n_win, device=device)
++            wy, wx = wids // gw, wids % gw
++            p = self.win + 2 * self.halo
++            r_p = torch.arange(p, device=device) - self.halo
++            ys_p = wy[:, None] * self.win + r_p
++            xs_p = wx[:, None] * self.win + r_p
++            pad1 = self.halo
++            b2_idx = ((ys_p + pad1)[:, :, None] * (wp + 2 * pad1) + (xs_p + pad1)[:, None, :]).reshape(n_win, p * p)
++            pad2 = -(-self.halo // 2)
++            yp2, xp2 = (ys_p + 2 * pad2) // 2, (xs_p + 2 * pad2) // 2
++            p3_idx = (yp2[:, :, None] * (wp // 2 + 2 * pad2) + xp2[:, None, :]).reshape(n_win, p * p)
++            r_w = torch.arange(self.win, device=device)
++            ys_w = wy[:, None] * self.win + r_w
++            xs_w = wx[:, None] * self.win + r_w
++            scat_idx = (ys_w[:, :, None] * wp + xs_w[:, None, :]).reshape(n_win, self.win * self.win)
++            cache[key] = (b2_idx, p3_idx, scat_idx)
++        return cache[key]
++
++    def _window_cells(self, n: int, h: int) -> tuple[torch.Tensor, torch.Tensor]:
++        """Return P2 rows and columns (B, K, n) covered by the selected windows, extended by h cells on each side."""
++        r = torch.arange(n, device=self.windows.device) - h
++        gw = (self.p2.shape[-1] + self.pad[1]) // self.win
++        return (self.windows // gw)[..., None] * self.win + r, (self.windows % gw)[..., None] * self.win + r
++
++    def _gather_cells(self, f: torch.Tensor, s: int, ys: torch.Tensor, xs: torch.Tensor) -> torch.Tensor:
++        """Read map f, whose cells span s x s P2 cells, at P2 rows ys and columns xs (B, K, p) into (B, C, K*p*p)."""
++        pad = -(-self.halo // s)
++        # rows/cols in the padded map; shifting first keeps operands >= 0, where ONNX's truncating Div equals floor
++        yp, xp = (ys + s * pad) // s, (xs + s * pad) // s
++        idx = (yp[..., None] * (f.shape[-1] + 2 * pad) + xp[..., None, :]).flatten(1)
++        f = F.pad(f, (pad,) * 4).flatten(2)
++        return f.gather(2, idx[:, None].expand(-1, f.shape[1], -1))
++
++    def _gather_windows(self, x: list[torch.Tensor]) -> torch.Tensor:
++        """Gather the selected windows with halo from cat(upsampled P3, B2) into a (B*K, C, p, p) batch."""
++        mode = getattr(self, "fast_mode", "orig")
++        p = self.win + 2 * self.halo
++        if mode == "triton" and x[0].is_cuda:
++            from .dshp_triton import fused_gather_b2_p3
++
++            gw = (self.p2.shape[-1] + self.pad[1]) // self.win
++            return fused_gather_b2_p3(self.p2, x[1], self.windows, gw, self.win, self.halo)
++        if mode == "pt":
++            b, k = self.windows.shape
++            h, w = self.p2.shape[-2:]
++            b2_tbl, p3_tbl, _ = self._get_idx_tables(h, w, self.windows.device)
++            pad1, pad2 = self.halo, -(-self.halo // 2)
++            b2_flat = F.pad(x[0], (pad1,) * 4).flatten(2)
++            p3_flat = F.pad(x[1], (pad2,) * 4).flatten(2)
++            idx_b2 = b2_tbl[self.windows].reshape(b, k * p * p)
++            idx_p3 = p3_tbl[self.windows].reshape(b, k * p * p)
++            if b == 1:
++                p3 = p3_flat[0].index_select(1, idx_p3[0]).view(x[1].shape[1], k, p, p).transpose(0, 1)
++                b2 = b2_flat[0].index_select(1, idx_b2[0]).view(x[0].shape[1], k, p, p).transpose(0, 1)
++                return torch.cat((p3, b2), 1)
++            p3 = p3_flat.gather(2, idx_p3[:, None].expand(-1, x[1].shape[1], -1))
++            b2 = b2_flat.gather(2, idx_b2[:, None].expand(-1, x[0].shape[1], -1))
++            p3 = p3.view(b, x[1].shape[1], k, p, p).transpose(1, 2).flatten(0, 1)
++            b2 = b2.view(b, x[0].shape[1], k, p, p).transpose(1, 2).flatten(0, 1)
++            return torch.cat((p3, b2), 1)
++        ys, xs = self._window_cells(p, self.halo)
++        p3 = self._gather_cells(x[1], 2, ys, xs)  # nearest upsampling of P3: P2 cell y reads P3 cell y // 2
++        out = (p3, self._gather_cells(x[0], 1, ys, xs))
++        return torch.cat([f.view(*f.shape[:2], -1, p, p).transpose(1, 2).flatten(0, 1) for f in out], 1)
++
++    def _scatter_windows(self, y: torch.Tensor, fill: float) -> torch.Tensor:
++        """Crop the halo of (B*K, C, p, p) window outputs and scatter them into a (B, C, H*W) P2 map."""
++        mode = getattr(self, "fast_mode", "orig")
++        b, (h, w) = self.windows.shape[0], self.p2.shape[-2:]
++        if mode == "triton" and y.is_cuda:
++            from .dshp_triton import fused_scatter_p2
++
++            gw = (w + self.pad[1]) // self.win
++            return fused_scatter_p2(y, self.windows, gw, self.win, self.halo, h, w, fill)
++        hp, wp = h + self.pad[0], w + self.pad[1]
++        y = y[..., self.halo : self.halo + self.win, self.halo : self.halo + self.win]
++        y = y.reshape(b, -1, y.shape[1], self.win**2).transpose(1, 2).flatten(2)  # (B, C, K*win*win)
++        if mode == "pt":
++            _, _, scat_tbl = self._get_idx_tables(h, w, self.windows.device)
++            idx = scat_tbl[self.windows].reshape(b, -1)
++        else:
++            ys, xs = self._window_cells(self.win, 0)
++            idx = (ys[..., None] * wp + xs[..., None, :]).flatten(1)
++        out = y.new_full((b, y.shape[1], hp * wp), fill)
++        out.scatter_(2, idx[:, None].expand_as(y), y)
++        return out.view(b, -1, hp, wp)[..., :h, :w].flatten(2) if any(self.pad) else out
++
++    def _inference(self, x: dict[str, torch.Tensor]) -> torch.Tensor:
++        """Decode boxes and optionally blend IoU-aware score into class probabilities."""
++        dbox = self._get_decode_boxes(x)
++        cls_prob = x["scores"].sigmoid()
++        if getattr(self, "iou_aware", False) and "iou_pred" in x:
++            a = float(getattr(self, "iou_alpha", 0.5))
++            iou_prob = x["iou_pred"].sigmoid().clamp(min=1e-6)
++            cls_prob = cls_prob.clamp(min=1e-6).pow(1.0 - a) * iou_prob.pow(a)
++        return torch.cat((dbox, cls_prob), 1)
++
++    def forward_head(
++        self, x: list[torch.Tensor], box_head: nn.Module | None = None, cls_head: nn.Module | None = None
++    ) -> dict[str, torch.Tensor]:
++        """Concatenate predictions of the sparse P2 windows (x[0]) and the dense P3-P5 maps."""
++        if box_head is None or cls_head is None:  # for fused inference
++            return {}
++        bs = x[1].shape[0]
++        is_o2o = box_head is getattr(self, "one2one_cv2", None)
++        iou_head = (
++            getattr(self, "one2one_cv_iou" if is_o2o else "cv_iou", None)
++            if getattr(self, "iou_aware", False)
++            else None
++        )
++        if getattr(self, "dense", False):  # dense ablation: x[0] is the whole P2 map
++            boxes = [box_head[0](x[0]).view(bs, 4 * self.reg_max, -1)]
++            scores = [cls_head[0](x[0]).view(bs, self.nc, -1)]
++            ious = [iou_head[0](x[0]).view(bs, 1, -1)] if iou_head is not None else None
++        else:
++            boxes = [self._scatter_windows(box_head[0](x[0]), 0.0)]
++            scores = [self._scatter_windows(cls_head[0](x[0]), -20.0)]  # sigmoid(-20) ~ 2e-9: never selected
++            ious = [self._scatter_windows(iou_head[0](x[0]), -20.0)] if iou_head is not None else None
++        for i in range(1, self.nl):
++            boxes.append(box_head[i](x[i]).view(bs, 4 * self.reg_max, -1))
++            scores.append(cls_head[i](x[i]).view(bs, self.nc, -1))
++            if ious is not None:
++                ious.append(iou_head[i](x[i]).view(bs, 1, -1))
++        preds = {
++            "boxes": torch.cat(boxes, -1),
++            "scores": torch.cat(scores, -1),
++            "feats": [self.p2, *x[1:]],  # B2 stands in for the P2 map: only its shape is used for anchors
++            "density": self.density,
++        }
++        if ious is not None:
++            preds["iou_pred"] = torch.cat(ious, -1)
++        return preds
++
++    def forward(self, x: list[torch.Tensor]):
++        """Select P2 windows from the density head, then run the Detect forward on [P2 windows, P3, P4, P5]."""
++        self.p2 = x[0]
++        self.pad = (-x[0].shape[-2] % self.win, -x[0].shape[-1] % self.win)
++        xw = x[:2]  # B2 and P3 as seen by the window branch
++        if any(self.pad):
++            ph, pw = self.pad
++            xw = [F.pad(x[0], (0, pw, 0, ph)), F.pad(x[1], (0, pw // 2, 0, ph // 2))]
++        self.density = F.max_pool2d(self.dens(xw[1]), self.win // 2).flatten(1)  # (B, n_windows) logits
++        k = math.ceil(self.r * self.density.shape[1])
++        scores = torch.rand_like(self.density) if self.rand else self.density.detach()
++        if getattr(self, "dense", False):  # whole plane, zero padding only at the image border
++            self.windows = None
++            w = self.cv(torch.cat([F.interpolate(x[1], size=x[0].shape[-2:], mode="nearest"), x[0]], 1))
++        else:
++            self.windows = scores.topk(k, 1).indices  # (B, K)
++            w = self.cv(self._gather_windows(xw))
++        y = super().forward([w, *x[1:]])
++        self.p2 = self.density = self.windows = None  # keep activations off
++        return y
++
++    def bias_init(self):
++        """Initialize Detect biases and set the density prior to about 10% of windows holding tiny objects."""
++        super().bias_init()
++        self.dens[-1].bias.data[:] = math.log(0.1 / 0.9)
++
++
+ class Segment(Detect):
+     """YOLO Segment head for segmentation models.
+ 
+diff --git a/ultralytics/nn/tasks.py b/ultralytics/nn/tasks.py
+index 632a545..fb9f2b1 100644
+--- a/ultralytics/nn/tasks.py
++++ b/ultralytics/nn/tasks.py
+@@ -15,6 +15,7 @@ import torch
+ from torch import nn
+ 
+ from ultralytics.nn.autobackend import check_class_names
++from ultralytics.nn.modules.fbrt import FCM, FCM_1, FCM_2, FCM_3, Down, Pzconv  # FBRT-YOLO
+ from ultralytics.nn.modules import (
+     AIFI,
+     C1,
+@@ -50,6 +51,7 @@ from ultralytics.nn.modules import (
+     ConvTranspose,
+     Depth,
+     Detect,
++    DSHPDetect,
+     DWConv,
+     DWConvTranspose2d,
+     Focus,
+@@ -58,6 +60,7 @@ from ultralytics.nn.modules import (
+     HGBlock,
+     HGStem,
+     ImagePoolingAttn,
++    P5Sem,
+     Index,
+     LRPCHead,
+     Pose,
+@@ -357,6 +360,9 @@ class BaseModel(torch.nn.Module):
+                             sp.requires_grad_(dp.requires_grad)
+                     setattr(head, attr, src.to(dst[0][-1].weight.device, dst[0][-1].weight.dtype).train(dst.training))
+                     head.bias_init()
++        if isinstance(head, Detect) and isinstance(src_head, Detect):
++            if len(model.model) != len(self.model) or head.nl != src_head.nl:
++                csd = self._align_layers(csd, model)
+ 
+         # Remap classification head rows by class-name when nc differs (e.g. Obj365 -> COCO fine-tune)
+         cls_remapped = self._remap_cls_by_names(csd, model, verbose=verbose)
+@@ -380,6 +386,56 @@ class BaseModel(torch.nn.Module):
+             if getattr(model, "is_fused", lambda: False)() and not self.is_fused():
+                 LOGGER.warning("Pretrained weights are fused for inference; train from the unfused checkpoint instead.")
+ 
++    def _align_layers(self, csd: dict[str, torch.Tensor], src_model: torch.nn.Module) -> dict[str, torch.Tensor]:
++        """Rename checkpoint keys of a base detector to this model's layout when layers or head levels were added.
++
++        Layers inserted into the base architecture (e.g. a P2 neck path) shift every later layer index, and extra head
++        levels (P2) prepended to cv2/cv3 shift the base levels. Parameterized layers are matched in order by their tensor
++        shapes (longest common subsequence), the base head levels are mapped onto this head's levels of the same stride
++        (a base level whose stride this head lacks, e.g. a removed P5, is dropped), and keys of unmatched source layers
++        are dropped so they cannot load into an unrelated layer of the same shape.
++
++        Args:
++            csd (dict): Checkpoint state_dict of `src_model`.
++            src_model (torch.nn.Module): Source detection model.
++
++        Returns:
++            (dict): State_dict with keys renamed to this model's layer and head-level indices.
++        """
++
++        def sig(layers):
++            return [tuple((k, tuple(v.shape)) for k, v in m.state_dict().items()) for m in layers]
++
++        a, b = sig(src_model.model[:-1]), sig(self.model[:-1])
++        n = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]  # LCS lengths over parameterized layers
++        for x in range(len(a) - 1, -1, -1):
++            for y in range(len(b) - 1, -1, -1):
++                n[x][y] = n[x + 1][y + 1] + 1 if a[x] and a[x] == b[y] else max(n[x + 1][y], n[x][y + 1])
++        idx, x, y = {}, 0, 0
++        while x < len(a) and y < len(b):
++            if a[x] and a[x] == b[y]:
++                idx[x], x, y = y, x + 1, y + 1
++            elif n[x + 1][y] >= n[x][y + 1]:
++                x += 1
++            else:
++                y += 1
++        i, j, k = len(a), len(b), self.model[-1].nl - src_model.model[-1].nl
++        ss, ds = src_model.model[-1].stride.tolist(), self.model[-1].stride.tolist()
++        lv = {x: ds.index(s) for x, s in enumerate(ss) if s in ds} if all(ss) and all(ds) else {x: x + k for x in range(len(ss))}
++        out = {}
++        for name, v in csd.items():
++            _, layer, rest = name.split(".", 2)
++            if int(layer) == i:
++                h = re.match(r"^((?:one2one_)?cv[23])\.(\d+)\.", rest)
++                if h and int(h[2]) not in lv:
++                    continue  # base head level with no same-stride level here
++                if h:
++                    rest = f"{h[1]}.{lv[int(h[2])]}.{rest[h.end():]}"
++                out[f"model.{j}.{rest}"] = v
++            elif int(layer) in idx:
++                out[f"model.{idx[int(layer)]}.{rest}"] = v
++        return out
++
+     def _remap_cls_by_names(self, csd: dict[str, torch.Tensor], src_model: torch.nn.Module, verbose: bool = True):
+         """Remap pretrained classification head rows to current class order by name.
+ 
+@@ -2108,6 +2164,7 @@ def parse_model(d, ch, verbose=True):
+     layers, save, c2 = [], [], ch[-1]  # layers, savelist, ch out
+     base_modules = frozenset(
+         {
++            FCM, FCM_1, FCM_2, FCM_3, Down, Pzconv,  # FBRT-YOLO: (c1, c2) like Conv
+             Classify,
+             Conv,
+             ConvTranspose,
+@@ -2129,6 +2186,7 @@ def parse_model(d, ch, verbose=True):
+             ELAN1,
+             ADown,
+             AConv,
++            P5Sem,
+             SPPELAN,
+             C2fAttn,
+             C3,
+@@ -2221,6 +2279,11 @@ def parse_model(d, ch, verbose=True):
+             args = [ch[f]]
+         elif m is Concat:
+             c2 = sum(ch[x] for x in f)
++        elif m is DSHPDetect:  # [nc, *head options] -> (nc, reg_max, end2end, ch, *head options)
++            if len(args) > 5 and isinstance(args[5], bool):  # option list in the format of the released checkpoints
++                args = [*args[:4], *args[8:11], *args[13:16]]
++            args[1:1] = [reg_max, end2end, [ch[x] for x in f]]
++            m.legacy = legacy
+         elif m in frozenset(
+             {
+                 Detect,
+diff --git a/ultralytics/utils/loss.py b/ultralytics/utils/loss.py
+index d7c7c9d..1ead8ba 100644
+--- a/ultralytics/utils/loss.py
++++ b/ultralytics/utils/loss.py
+@@ -389,6 +389,24 @@ class v8DetectionLoss:
+         )
+         self.bbox_loss = BboxLoss(m.reg_max).to(device)
+         self.proj = torch.arange(m.reg_max, dtype=torch.float, device=device)
++        self.win = getattr(m, "win", 0)  # DSHPDetect window side in P2 cells
++        self.occ_px = float(getattr(m, "occ_px", 32))  # occupancy target size threshold in input pixels
++
++    def density_loss(self, preds: dict[str, torch.Tensor], batch: dict[str, Any]) -> torch.Tensor:
++        """BCE of DSHPDetect window logits against the windows holding the center of a tiny (< 32 px) object."""
++        logits = preds["density"]  # (B, n_windows)
++        h, w = preds["feats"][0].shape[2:]  # P2 grid
++        gh, gw = -(-h // self.win), -(-w // self.win)  # windows cover the zero-padded grid when win does not divide it
++        xywh = batch["bboxes"].to(self.device)
++        s = float(self.stride[0])
++        tiny = (xywh[:, 2] * xywh[:, 3] * (h * w * s * s)).sqrt() < self.occ_px
++        idx = (
++            batch["batch_idx"].to(self.device).long() * gh * gw
++            + (xywh[:, 1] * (h / self.win)).long().clamp_(0, gh - 1) * gw
++            + (xywh[:, 0] * (w / self.win)).long().clamp_(0, gw - 1)
++        )
++        target = torch.zeros_like(logits).flatten().index_fill_(0, idx[tiny], 1.0).view_as(logits)
++        return F.binary_cross_entropy_with_logits(logits, target)
+ 
+     def preprocess(self, targets: torch.Tensor, batch_size: int, scale_tensor: torch.Tensor) -> torch.Tensor:
+         """Pad targets into a (batch_size, max_targets, 5) tensor of class and pixel xyxy boxes per image."""
+@@ -508,7 +526,23 @@ class v8DetectionLoss:
+     ) -> tuple[torch.Tensor, dict[str, torch.Tensor]]:
+         """Calculate detection loss using assigned targets."""
+         batch_size = preds["boxes"].shape[0]
+-        loss, loss_detach = self.get_assigned_targets_and_loss(preds, batch)[1:]
++        assigned, loss, loss_detach = self.get_assigned_targets_and_loss(preds, batch)
++        # DSHPDetect extras; under E2ELoss both branches carry them, so their total weight stays 1
++        if "density" in preds:
++            d = self.density_loss(preds, batch)
++            loss, loss_detach = torch.cat((loss, d[None])), {**loss_detach, "dens_loss": d.detach()}
++        if "iou_pred" in preds:
++            fg_mask, _, target_bboxes, anchor_points, stride_tensor = assigned
++            pred_iou = preds["iou_pred"].permute(0, 2, 1).squeeze(-1)  # (B, A)
++            if fg_mask.any():
++                pred_distri = preds["boxes"].permute(0, 2, 1).contiguous()
++                pred_bboxes = self.bbox_decode(anchor_points, pred_distri).detach() * stride_tensor
++                fg = fg_mask.nonzero(as_tuple=True)
++                gt_iou = bbox_iou(pred_bboxes[fg], target_bboxes[fg], xywh=False, CIoU=False).squeeze(-1).clamp(0.0, 1.0)
++                d = 0.5 * F.binary_cross_entropy_with_logits(pred_iou[fg].float(), gt_iou.float())
++            else:
++                d = pred_iou.sum() * 0.0
++            loss, loss_detach = torch.cat((loss, d[None])), {**loss_detach, "iou_loss": d.detach()}
+         return loss * batch_size, loss_detach
+ 
+ 
+diff --git a/ultralytics/utils/tal.py b/ultralytics/utils/tal.py
+index 3e45e12..6034c50 100644
+--- a/ultralytics/utils/tal.py
++++ b/ultralytics/utils/tal.py
+@@ -6,7 +6,7 @@ import torch
+ from torch import nn
+ 
+ from . import LOGGER
+-from .metrics import bbox_iou, probiou
++from .metrics import bbox_iou, probiou
+ from .ops import crop_mask, xywh2xyxy, xywhr2xyxyxyxy, xyxy2xywh
+ from .torch_utils import TORCH_1_11, autocast
+ 
+@@ -26,8 +26,25 @@ class TaskAlignedAssigner(nn.Module):
+         stride (list): List of stride values for different feature levels.
+         stride_val (int): Minimum ground-truth box side in select_candidates_in_gts; smaller sides are enlarged to it.
+         eps (float): A small value to prevent division by zero.
++        max_pairs (int | None): Above this many (image, gt, anchor) pairs the assignment runs one image at a time; None
++            sizes it to the device (see `pair_limit`).
+     """
+ 
++    # The batched path holds several (bs, n_max_boxes, num_anchors) tensors, ~16 bytes per pair. Some drivers
++    # spill them into shared system memory instead of raising OOM, which slows training ~10x without any error, so
++    # dense batches (e.g. AI-TOD images with >1000 objects) go straight to the per-image path. Assignments are identical,
++    # but the per-image path launches bs times more kernels (~17% slower training on VisDrone, batch 16, RTX 4090), so
++    # the limit scales with GPU memory.
++    max_pairs = None
++
++    def pair_limit(self, device: torch.device) -> int:
++        """Return the largest pair count assigned in one batch: `max_pairs` if set, else 1/16 of GPU memory."""
++        if self.max_pairs is not None:
++            return self.max_pairs
++        if device.type != "cuda":
++            return 2**24
++        return torch.cuda.get_device_properties(device).total_memory // 256  # 16 bytes per pair, 1/16 of memory
++
+     def __init__(
+         self,
+         topk: int = 13,
+@@ -81,7 +98,8 @@ class TaskAlignedAssigner(nn.Module):
+             target_gt_idx (torch.Tensor): Target ground truth indices with shape (bs, num_total_anchors).
+ 
+         Notes:
+-            On a CUDA out-of-memory error the assignment is retried one image at a time.
++            Batches with more than `pair_limit()` (image, gt, anchor) pairs are assigned one image at a time, and so
++            is any batch that hits a CUDA out-of-memory error.
+ 
+         References:
+             https://github.com/Nioolek/PPYOLOE_pytorch/blob/master/ppyoloe/assigner/tal_assigner.py
+@@ -97,19 +115,21 @@ class TaskAlignedAssigner(nn.Module):
+                 torch.zeros_like(pd_scores[..., 0]),
+             )
+ 
+-        try:
+-            return self._forward(pd_scores, pd_bboxes, anc_points, gt_labels, gt_bboxes, mask_gt, **extra)
+-        except RuntimeError as e:
+-            if "out of memory" not in str(e).lower():
+-                raise
+-        # Recover outside the except block so e.__traceback__ releases the failed attempt's GPU intermediates.
++        if self.bs * self.n_max_boxes * pd_scores.shape[1] <= self.pair_limit(pd_scores.device):
++            try:
++                return self._forward(pd_scores, pd_bboxes, anc_points, gt_labels, gt_bboxes, mask_gt, **extra)
++            except RuntimeError as e:
++                if "out of memory" not in str(e).lower():
++                    raise
++            # Recover outside the except block so e.__traceback__ releases the failed attempt's GPU intermediates.
++            if not self._oom_warned:
++                LOGGER.warning(
++                    f"CUDA out of memory in TaskAlignedAssigner with batch_size={self.bs} and "
++                    f"max_num_obj={self.n_max_boxes}; retrying assignment one image at a time on GPU. "
++                    "Model forward batch size is unchanged."
++                )
++                self._oom_warned = True
+         bs, n_max_boxes = self.bs, self.n_max_boxes
+-        if not self._oom_warned:
+-            LOGGER.warning(
+-                f"CUDA out of memory in TaskAlignedAssigner with batch_size={bs} and max_num_obj={n_max_boxes}; "
+-                "retrying assignment one image at a time on GPU. Model forward batch size is unchanged."
+-            )
+-            self._oom_warned = True
+         last_gt_idx = (
+             mask_gt.squeeze(-1)
+             .bool()
+@@ -232,7 +252,7 @@ class TaskAlignedAssigner(nn.Module):
+         indices = mask_gt.nonzero(as_tuple=True)
+         bbox_scores = pd_scores[indices[0], indices[2], gt_labels[indices[0], indices[1], 0].long()]
+         overlap_values = self.pair_overlaps(indices, gt_bboxes, pd_bboxes, **extra)
+-        align_values = bbox_scores.pow(self.alpha) * overlap_values.pow(self.beta)
++        align_values = bbox_scores.pow(self.alpha) * overlap_values.pow(self.beta)
+ 
+         overlaps = torch.zeros(shape, dtype=pd_bboxes.dtype, device=pd_bboxes.device)
+         align_metric = torch.zeros(shape, dtype=align_values.dtype, device=pd_scores.device)

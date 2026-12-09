@@ -1,0 +1,31 @@
+{
+  "evaluation_geometry": {
+    "vis": {
+      "percent_mean": [
+        29.813333333333333,
+        38.38666666666666,
+        30.476666666666667,
+        1.3233333333333335
+      ],
+      "source": "reevaluation/gen_vis.csv"
+    },
+    "aitod": {
+      "percent_mean": [
+        84.41,
+        9.006666666666666,
+        6.05,
+        0.5333333333333333
+      ],
+      "source": "reevaluation/gen_aitod.csv"
+    },
+    "tt100k": {
+      "percent_mean": [
+        100.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "reevaluation/gen_tt100k.csv"
+    }
+  }
+}

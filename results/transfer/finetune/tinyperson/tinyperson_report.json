@@ -1,0 +1,360 @@
+{
+  "zero_shot_640": [
+    {
+      "tag": "zs640_ows_s0",
+      "imgsz": 640,
+      "protocol": "paper TinyPerson transfer (xds_conv + tiny_metrics)",
+      "mAP50": 27.291581269704963,
+      "mAP50_95": 9.057748045747188,
+      "AP_tiny": 4.118867472598507,
+      "NA_AP": 9.369171607691753,
+      "NA_AP_tiny": 5.115736523773701,
+      "conv_stats": {
+        "in": "runs/tinyperson/stage/zs640_ows_s0/predictions.json",
+        "raw": 202160,
+        "mapped": 137822,
+        "ignored": 6738,
+        "merge_nms_or_cap": 31925,
+        "kept": 99159,
+        "images_with_dets": 780
+      }
+    },
+    {
+      "tag": "zs640_ows_s1",
+      "imgsz": 640,
+      "protocol": "paper TinyPerson transfer (xds_conv + tiny_metrics)",
+      "mAP50": 28.412774629897175,
+      "mAP50_95": 9.51949171391715,
+      "AP_tiny": 4.474243993976857,
+      "NA_AP": 9.885066380890523,
+      "NA_AP_tiny": 5.593272054265118,
+      "conv_stats": {
+        "in": "runs/tinyperson/stage/zs640_ows_s1/predictions.json",
+        "raw": 203070,
+        "mapped": 145889,
+        "ignored": 7072,
+        "merge_nms_or_cap": 32514,
+        "kept": 106303,
+        "images_with_dets": 784
+      }
+    },
+    {
+      "tag": "zs640_ows_s2",
+      "imgsz": 640,
+      "protocol": "paper TinyPerson transfer (xds_conv + tiny_metrics)",
+      "mAP50": 28.181745901436507,
+      "mAP50_95": 9.296272842083578,
+      "AP_tiny": 4.5216601479340754,
+      "NA_AP": 9.670918648107612,
+      "NA_AP_tiny": 5.608291812788573,
+      "conv_stats": {
+        "in": "runs/tinyperson/stage/zs640_ows_s2/predictions.json",
+        "raw": 210209,
+        "mapped": 137130,
+        "ignored": 6635,
+        "merge_nms_or_cap": 33492,
+        "kept": 97003,
+        "images_with_dets": 773
+      }
+    }
+  ],
+  "zero_shot_1280": [
+    {
+      "tag": "zs1280_ows_s0",
+      "imgsz": 1280,
+      "protocol": "paper TinyPerson transfer (xds_conv + tiny_metrics)",
+      "mAP50": 38.05230682986194,
+      "mAP50_95": 13.90841092696501,
+      "AP_tiny": 8.596445043642703,
+      "NA_AP": 15.989137473506421,
+      "NA_AP_tiny": 13.19089778386239,
+      "conv_stats": {
+        "in": "runs/tinyperson/stage/zs1280_ows_s0/predictions.json",
+        "raw": 252366,
+        "mapped": 177484,
+        "ignored": 9408,
+        "merge_nms_or_cap": 33246,
+        "kept": 134830,
+        "images_with_dets": 786
+      }
+    },
+    {
+      "tag": "zs1280_ows_s1",
+      "imgsz": 1280,
+      "protocol": "paper TinyPerson transfer (xds_conv + tiny_metrics)",
+      "mAP50": 42.84652213878678,
+      "mAP50_95": 15.570517852405882,
+      "AP_tiny": 10.957661126076502,
+      "NA_AP": 18.316444184438165,
+      "NA_AP_tiny": 17.35345440576697,
+      "conv_stats": {
+        "in": "runs/tinyperson/stage/zs1280_ows_s1/predictions.json",
+        "raw": 256816,
+        "mapped": 188730,
+        "ignored": 10858,
+        "merge_nms_or_cap": 33261,
+        "kept": 144611,
+        "images_with_dets": 785
+      }
+    },
+    {
+      "tag": "zs1280_ows_s2",
+      "imgsz": 1280,
+      "protocol": "paper TinyPerson transfer (xds_conv + tiny_metrics)",
+      "mAP50": 41.37225588740873,
+      "mAP50_95": 14.982831986880866,
+      "AP_tiny": 10.476175470251109,
+      "NA_AP": 17.395913822099462,
+      "NA_AP_tiny": 16.251542159035125,
+      "conv_stats": {
+        "in": "runs/tinyperson/stage/zs1280_ows_s2/predictions.json",
+        "raw": 244137,
+        "mapped": 170080,
+        "ignored": 10041,
+        "merge_nms_or_cap": 34000,
+        "kept": 126039,
+        "images_with_dets": 785
+      }
+    }
+  ],
+  "ft20_640": {
+    "OWS-YOLO": [
+      {
+        "tag": "tp_OWS-YOLO_640_s0",
+        "imgsz": 640,
+        "protocol": "paper TinyPerson transfer (xds_conv + tiny_metrics)",
+        "mAP50": 38.23789895788407,
+        "mAP50_95": 13.434845295905928,
+        "AP_tiny": 7.946699694053634,
+        "NA_AP": 14.43717587587044,
+        "NA_AP_tiny": 10.727025420614135,
+        "conv_stats": {
+          "in": "runs/tinyperson/stage/tp_OWS-YOLO_640_s0/predictions.json",
+          "raw": 177725,
+          "mapped": 177725,
+          "ignored": 8366,
+          "merge_nms_or_cap": 224,
+          "kept": 169135,
+          "images_with_dets": 786
+        }
+      },
+      {
+        "tag": "tp_OWS-YOLO_640_s1",
+        "imgsz": 640,
+        "protocol": "paper TinyPerson transfer (xds_conv + tiny_metrics)",
+        "mAP50": 38.46718786158417,
+        "mAP50_95": 13.443399420088555,
+        "AP_tiny": 8.190967896526672,
+        "NA_AP": 14.497218640718579,
+        "NA_AP_tiny": 11.032197358233205,
+        "conv_stats": {
+          "in": "runs/tinyperson/stage/tp_OWS-YOLO_640_s1/predictions.json",
+          "raw": 171878,
+          "mapped": 171878,
+          "ignored": 8075,
+          "merge_nms_or_cap": 185,
+          "kept": 163618,
+          "images_with_dets": 786
+        }
+      },
+      {
+        "tag": "tp_OWS-YOLO_640_s2",
+        "imgsz": 640,
+        "protocol": "paper TinyPerson transfer (xds_conv + tiny_metrics)",
+        "mAP50": 39.02404759082339,
+        "mAP50_95": 13.520302294262002,
+        "AP_tiny": 8.10118981908204,
+        "NA_AP": 14.560416418537955,
+        "NA_AP_tiny": 10.88981001089289,
+        "conv_stats": {
+          "in": "runs/tinyperson/stage/tp_OWS-YOLO_640_s2/predictions.json",
+          "raw": 162555,
+          "mapped": 162555,
+          "ignored": 7838,
+          "merge_nms_or_cap": 206,
+          "kept": 154511,
+          "images_with_dets": 786
+        }
+      }
+    ],
+    "YOLO26s": [
+      {
+        "tag": "tp_YOLO26s_640_s0",
+        "imgsz": 640,
+        "protocol": "paper TinyPerson transfer (xds_conv + tiny_metrics)",
+        "mAP50": 33.711581218009485,
+        "mAP50_95": 11.483889662075224,
+        "AP_tiny": 6.147301850080329,
+        "NA_AP": 12.088130620857372,
+        "NA_AP_tiny": 7.902446037407765,
+        "conv_stats": {
+          "in": "runs/tinyperson/stage/tp_YOLO26s_640_s0/predictions.json",
+          "raw": 129119,
+          "mapped": 129119,
+          "ignored": 4961,
+          "merge_nms_or_cap": 193,
+          "kept": 123965,
+          "images_with_dets": 784
+        }
+      },
+      {
+        "tag": "tp_YOLO26s_640_s1",
+        "imgsz": 640,
+        "protocol": "paper TinyPerson transfer (xds_conv + tiny_metrics)",
+        "mAP50": 34.07131007099808,
+        "mAP50_95": 11.402264653349846,
+        "AP_tiny": 6.006348166605675,
+        "NA_AP": 11.995074867631818,
+        "NA_AP_tiny": 7.665386100501287,
+        "conv_stats": {
+          "in": "runs/tinyperson/stage/tp_YOLO26s_640_s1/predictions.json",
+          "raw": 119368,
+          "mapped": 119368,
+          "ignored": 4759,
+          "merge_nms_or_cap": 139,
+          "kept": 114470,
+          "images_with_dets": 786
+        }
+      },
+      {
+        "tag": "tp_YOLO26s_640_s2",
+        "imgsz": 640,
+        "protocol": "paper TinyPerson transfer (xds_conv + tiny_metrics)",
+        "mAP50": 34.046587494199294,
+        "mAP50_95": 11.365811905763671,
+        "AP_tiny": 5.906173200767433,
+        "NA_AP": 11.887280286949236,
+        "NA_AP_tiny": 7.483176545991604,
+        "conv_stats": {
+          "in": "runs/tinyperson/stage/tp_YOLO26s_640_s2/predictions.json",
+          "raw": 117543,
+          "mapped": 117543,
+          "ignored": 4801,
+          "merge_nms_or_cap": 156,
+          "kept": 112586,
+          "images_with_dets": 786
+        }
+      }
+    ]
+  },
+  "ft20_1280": {
+    "OWS-YOLO": [
+      {
+        "tag": "tp_OWS-YOLO_1280_s0",
+        "imgsz": 1280,
+        "protocol": "paper TinyPerson transfer (xds_conv + tiny_metrics)",
+        "mAP50": 56.84120320216659,
+        "mAP50_95": 22.2217114559675,
+        "AP_tiny": 17.992344764541414,
+        "NA_AP": 26.653838865743896,
+        "NA_AP_tiny": 29.048955038198308,
+        "conv_stats": {
+          "in": "runs/tinyperson/stage/tp_OWS-YOLO_1280_s0/predictions.json",
+          "raw": 173817,
+          "mapped": 173817,
+          "ignored": 14173,
+          "merge_nms_or_cap": 233,
+          "kept": 159411,
+          "images_with_dets": 786
+        }
+      },
+      {
+        "tag": "tp_OWS-YOLO_1280_s1",
+        "imgsz": 1280,
+        "protocol": "paper TinyPerson transfer (xds_conv + tiny_metrics)",
+        "mAP50": 56.34920414664578,
+        "mAP50_95": 21.88104566011763,
+        "AP_tiny": 17.586542522948264,
+        "NA_AP": 26.335619197928683,
+        "NA_AP_tiny": 28.708875689145525,
+        "conv_stats": {
+          "in": "runs/tinyperson/stage/tp_OWS-YOLO_1280_s1/predictions.json",
+          "raw": 175088,
+          "mapped": 175088,
+          "ignored": 14748,
+          "merge_nms_or_cap": 249,
+          "kept": 160091,
+          "images_with_dets": 786
+        }
+      },
+      {
+        "tag": "tp_OWS-YOLO_1280_s2",
+        "imgsz": 1280,
+        "protocol": "paper TinyPerson transfer (xds_conv + tiny_metrics)",
+        "mAP50": 55.92193906119781,
+        "mAP50_95": 21.953821414527148,
+        "AP_tiny": 17.45556924188386,
+        "NA_AP": 26.40414710340142,
+        "NA_AP_tiny": 28.134081800979192,
+        "conv_stats": {
+          "in": "runs/tinyperson/stage/tp_OWS-YOLO_1280_s2/predictions.json",
+          "raw": 163007,
+          "mapped": 163007,
+          "ignored": 14256,
+          "merge_nms_or_cap": 186,
+          "kept": 148565,
+          "images_with_dets": 785
+        }
+      }
+    ],
+    "YOLO26s": [
+      {
+        "tag": "tp_YOLO26s_1280_s0",
+        "imgsz": 1280,
+        "protocol": "paper TinyPerson transfer (xds_conv + tiny_metrics)",
+        "mAP50": 53.64958300368584,
+        "mAP50_95": 19.932489501029302,
+        "AP_tiny": 14.937522850113897,
+        "NA_AP": 23.182792446090804,
+        "NA_AP_tiny": 23.005783881189004,
+        "conv_stats": {
+          "in": "runs/tinyperson/stage/tp_YOLO26s_1280_s0/predictions.json",
+          "raw": 135676,
+          "mapped": 135676,
+          "ignored": 9588,
+          "merge_nms_or_cap": 224,
+          "kept": 125864,
+          "images_with_dets": 785
+        }
+      },
+      {
+        "tag": "tp_YOLO26s_1280_s1",
+        "imgsz": 1280,
+        "protocol": "paper TinyPerson transfer (xds_conv + tiny_metrics)",
+        "mAP50": 54.00124918352669,
+        "mAP50_95": 20.437194072755585,
+        "AP_tiny": 15.24369019115874,
+        "NA_AP": 23.972353228102943,
+        "NA_AP_tiny": 23.94547955555829,
+        "conv_stats": {
+          "in": "runs/tinyperson/stage/tp_YOLO26s_1280_s1/predictions.json",
+          "raw": 126483,
+          "mapped": 126483,
+          "ignored": 9786,
+          "merge_nms_or_cap": 172,
+          "kept": 116525,
+          "images_with_dets": 785
+        }
+      },
+      {
+        "tag": "tp_YOLO26s_1280_s2",
+        "imgsz": 1280,
+        "protocol": "paper TinyPerson transfer (xds_conv + tiny_metrics)",
+        "mAP50": 54.24033905242077,
+        "mAP50_95": 20.63555788081674,
+        "AP_tiny": 15.295902128948512,
+        "NA_AP": 24.069729183246473,
+        "NA_AP_tiny": 23.748751116199728,
+        "conv_stats": {
+          "in": "runs/tinyperson/stage/tp_YOLO26s_1280_s2/predictions.json",
+          "raw": 133027,
+          "mapped": 133027,
+          "ignored": 9992,
+          "merge_nms_or_cap": 250,
+          "kept": 122785,
+          "images_with_dets": 786
+        }
+      }
+    ]
+  }
+}
